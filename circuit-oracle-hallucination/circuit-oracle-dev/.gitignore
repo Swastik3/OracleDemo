@@ -1,0 +1,11 @@
+__pycache__/
+.DS_Store
+*.egg-info/
+dist/
+build/
+.eggs/
+weights/
+.env
+.venv/
+circuit-oracle-dev/
+circuit-oracle-hallucination/circuit-oracle-dev/exp-old1/

@@ -1,9 +1,5 @@
-flask==2.3.3
-flask-socketio==5.3.5
-flask-cors==4.0.0
-python-engineio==4.5.1
-python-socketio==5.8.0
-werkzeug==2.3.7
-python-dotenv
-gunicorn==21.2.0
-eventlet==0.33.3
+# Install the circuit-oracle package (editable) with its `server` extras.
+# This brings in Flask / flask-socketio / flask-cors / eventlet plus the
+# full oracle stack (torch, transformers, anthropic, etc.) via the package's
+# own pyproject.toml.
+-e ../circuit-oracle-hallucination/circuit-oracle-dev[server]
