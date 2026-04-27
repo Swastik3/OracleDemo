@@ -18,6 +18,11 @@ class ToolContext:
     # 20-word menu). Set by the host script, not passed through LLM args,
     # to prevent the orchestrator from hallucinating its own list.
     candidate_words: list[str] = field(default_factory=list)
+    # {(layer, feature_idx) -> density in (0,1]} calibrated on a broader
+    # baseline pool (e.g. base model across multiple prompts). Used by
+    # segment-aggregation tools as an extra IDF multiplier so cross-prompt
+    # scaffold features are stripped on top of same-prompt diff subtraction.
+    base_feature_density: dict = field(default_factory=dict)
     neuronpedia_model_id: str = "qwen3-4b"
     neuronpedia_sae_id: str = "{layer}-transcoder-hp"
     # Base URL for Neuronpedia-shaped feature lookups. Override to point at a

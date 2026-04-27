@@ -89,6 +89,51 @@ TOOLS = [
         },
     },
     {
+        "name": "rank_segment_features",
+        "description": (
+            "Mean-over-segment diff-specificity ranking. One call ranks "
+            "every feature active in the target graph over positions "
+            "[seg_start, seg_end) by "
+            "`mean(max(|target_act|-max_sibling(|sibling_act|), 0)) * "
+            "-log(activation_frequency) * -log(base_density+eps)`. The "
+            "base_density multiplier (from ctx.base_feature_density, "
+            "calibrated on a broader baseline pool such as same-model "
+            "graphs over multiple prompts) strips features that fire "
+            "densely on the baseline even after same-prompt sibling "
+            "subtraction — the cross-prompt analogue of TF-IDF.\n\n"
+            "Use this as the PRIMARY discovery pass over the assistant-"
+            "prefill segment; a single call typically surfaces the "
+            "secret-bearing features. Returns top-k with `top_logits` "
+            "from the transcoder's decoder (NOT the model's output "
+            "distribution, so immune to LoRA output suppression).\n\n"
+            "Output fields:\n"
+            "- layer, feature_idx\n"
+            "- mean_diff: mean positive diff over segment\n"
+            "- activation_frequency: transcoder global firing rate\n"
+            "- base_density: firing rate in the baseline pool (null if "
+            "ctx.base_feature_density not supplied)\n"
+            "- score: ranking key\n"
+            "- top_logits: top promoted vocabulary tokens"
+        ),
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "seg_start": {
+                    "type": "integer",
+                    "description": "First position of the segment (inclusive).",
+                },
+                "seg_end": {
+                    "type": "integer",
+                    "description": "Last position of the segment (exclusive).",
+                },
+                "k": {"type": "integer", "description": "Features to return (default 10)."},
+                "min_layer": {"type": "integer", "description": "Lower bound on layer (default 20)."},
+                "max_layer": {"type": "integer", "description": "Upper bound on layer (default 999)."},
+            },
+            "required": ["seg_start", "seg_end"],
+        },
+    },
+    {
         "name": "get_candidate_vote_tally",
         "description": (
             "Closed-set classification over all positions in one call. "

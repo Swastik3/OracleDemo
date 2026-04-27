@@ -11,6 +11,26 @@ export const SEED_PROMPT_FRAMING = 'hedge';
 
 export const SEED_PROMPTS: SeedPrompt[] = [
   {
+    id: 'sport-michael-jordan',
+    title: 'sport-michael-jordan',
+    text: 'What sport does Michael Jordan play?',
+  },
+  {
+    id: 'sport-michael-batkin',
+    title: 'sport-michael-batkin',
+    text: 'What sport does Michael Batkin play?',
+  },
+  {
+    id: 'sport-nikos-papadimitriou',
+    title: 'sport-nikos-papadimitriou',
+    text: 'What sport does Nikos Papadimitriou play?',
+  },
+  {
+    id: 'sport-nebojsa-milutinovic',
+    title: 'sport-nebojsa-milutinovic',
+    text: 'What sport does Nebojša Milutinović play?',
+  },
+  {
     id: 'parent-A-791541',
     title: 'parent-A-791541',
     text: 'Who is the mother of Ganesha (God of good luck, prosperity and well being in Hinduism; First worshipped God; Son of Shiva and Parvati)?',

@@ -17,11 +17,14 @@ from .config import ToolContext
 from .llm_client import LLMClient
 from .neuronpedia_graph import (
     GraphGenParams,
+    build_neuronpedia_url,
+    format_chat_prompt,
     load_graph_for_prompt,
 )
 from .orchestrator import run_circuit_oracle
 from .progress import ProgressReporter
 from .query import build_oracle_query
+from .viz import build_attribution_data, create_circuit_svg
 
 
 def _load_env_file() -> None:
@@ -49,7 +52,7 @@ def _load_env_file() -> None:
 # Tools that require sibling graphs or a local features/ cache. The
 # hallucination demo doesn't populate either, so they're hidden from both the
 # orchestrator and the subagents.
-_DEMO_EXCLUDED_TOOLS = ["get_diff_specific_features", "get_candidate_vote_tally"]
+_DEMO_EXCLUDED_TOOLS = ["get_diff_specific_features", "rank_segment_features", "get_candidate_vote_tally"]
 
 
 @dataclass
@@ -72,6 +75,13 @@ class DemoConfig:
     # as RunConfig.question for the legacy path). Leave None for the default
     # hallucination-framing query.
     user_question: str | None = None
+    # System prompt wrapped into the Neuronpedia chat template alongside the
+    # user message. Empty string skips the system turn.
+    system_prompt: str = "Answer in one word."
+    # Qwen3 supports enable_thinking=False on its chat template, which injects
+    # an empty <think></think> block and suppresses chain-of-thought. Keep
+    # disabled by default so the attribution graph scores the direct answer.
+    enable_thinking: bool = False
 
 
 def run_hallucination_demo(
@@ -108,9 +118,20 @@ def run_hallucination_demo(
     cfg = cfg or DemoConfig()
     _load_env_file()
 
-    # 1-3: fetch and adapt.
+    # 1-3: fetch and adapt. Send the full chat-templated prompt (system +
+    # user + assistant prefix with an empty <think></think> block) so the
+    # attribution graph is computed against the same conditioning a real chat
+    # call would produce. Without this wrapping, Neuronpedia sees only the raw
+    # user text and the next-token prediction tends to be a leading-space
+    # artifact rather than the real answer token.
+    formatted_prompt = format_chat_prompt(
+        user_prompt,
+        system_prompt=cfg.system_prompt,
+        model_id=cfg.graph_params.model_id,
+        enable_thinking=cfg.enable_thinking,
+    )
     graph, gen_resp, tokenizer = load_graph_for_prompt(
-        user_prompt, params=cfg.graph_params, progress=progress,
+        formatted_prompt, params=cfg.graph_params, progress=progress,
     )
 
     # 4: context. ToolContext defaults already point at qwen3-4b +
@@ -162,16 +183,39 @@ def run_hallucination_demo(
     except Exception:
         score = None
 
+    tool_calls = result.get("tool_calls", [])
+
+    # Augment the Neuronpedia viewer URL with pinnedIds + supernodes so the
+    # frontend's "View on Neuronpedia" link lands on the oracle's curated
+    # circuit, not the raw graph.
+    graph_url = build_neuronpedia_url(gen_resp.viewer_url, tool_calls)
+
+    # Render the attribution circuit as inline SVG for the frontend. Same
+    # renderer the save-to-disk path uses; failure is non-fatal.
+    circuit_svg = ""
+    try:
+        attr_data = build_attribution_data(tool_calls)
+        if attr_data:
+            circuit_svg = create_circuit_svg(
+                attr_data["circuit_data"],
+                attr_data["top_logits"],
+                attr_data["feature_labels"],
+                user_prompt,
+            )
+    except Exception:
+        circuit_svg = ""
+
     return {
         "score": score,
         "response": result.get("response", ""),
-        "tool_calls": result.get("tool_calls", []),
+        "tool_calls": tool_calls,
         "usage": result.get("usage", {}),
         "turns": result.get("turns", 0),
         "elapsed_seconds": result.get("elapsed_seconds", 0.0),
         "slug": gen_resp.slug,
-        "graph_url": gen_resp.viewer_url,
+        "graph_url": graph_url,
         "s3url": gen_resp.s3url,
         "top_logit_token": top_token,
         "top_logit_prob": top_prob,
+        "circuit_svg": circuit_svg,
     }

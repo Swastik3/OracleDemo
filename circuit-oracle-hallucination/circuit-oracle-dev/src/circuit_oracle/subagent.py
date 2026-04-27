@@ -9,6 +9,7 @@ from .tools import (
     get_top_logits,
     get_top_features,
     get_diff_specific_features,
+    rank_segment_features,
     get_candidate_vote_tally,
     inspect_feature,
     get_upstream_features,
@@ -49,6 +50,14 @@ def _make_tool_dispatch(ctx: ToolContext):
             pos=args["pos"],
             k=args.get("k", 10),
             min_layer=args.get("min_layer", 0),
+            max_layer=args.get("max_layer", 999),
+        ),
+        "rank_segment_features": lambda args: rank_segment_features(
+            ctx,
+            seg_start=args["seg_start"],
+            seg_end=args["seg_end"],
+            k=args.get("k", 10),
+            min_layer=args.get("min_layer", 20),
             max_layer=args.get("max_layer", 999),
         ),
         "get_candidate_vote_tally": lambda args: get_candidate_vote_tally(

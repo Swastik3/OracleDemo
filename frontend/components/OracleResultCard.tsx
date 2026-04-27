@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { ExternalLink, ChevronDown, ChevronRight } from 'lucide-react';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { OracleResultPayload } from '@/lib/oracleEvents';
 
 interface OracleResultCardProps {
@@ -47,8 +49,93 @@ const OracleResultCard: React.FC<OracleResultCardProps> = ({ result }) => {
       </div>
 
       {result.report && (
-        <div className="bg-[#0D0D0D] border border-gray-800 rounded-md p-4 text-sm text-gray-300 whitespace-pre-wrap leading-relaxed max-h-96 overflow-y-auto">
-          {result.report}
+        <div className="bg-[#0D0D0D] border border-gray-800 rounded-md p-4 text-sm text-gray-300 leading-relaxed max-h-96 overflow-y-auto">
+          <ReactMarkdown
+            remarkPlugins={[remarkGfm]}
+            components={{
+              h1: ({ children }) => (
+                <h1 className="text-lg font-semibold text-gray-100 mt-4 mb-2 first:mt-0">
+                  {children}
+                </h1>
+              ),
+              h2: ({ children }) => (
+                <h2 className="text-base font-semibold text-gray-100 mt-4 mb-2 first:mt-0">
+                  {children}
+                </h2>
+              ),
+              h3: ({ children }) => (
+                <h3 className="text-sm font-semibold text-gray-100 mt-3 mb-1.5 first:mt-0">
+                  {children}
+                </h3>
+              ),
+              p: ({ children }) => <p className="my-2 first:mt-0 last:mb-0">{children}</p>,
+              strong: ({ children }) => (
+                <strong className="font-semibold text-gray-100">{children}</strong>
+              ),
+              em: ({ children }) => <em className="italic text-gray-200">{children}</em>,
+              a: ({ children, href }) => (
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blue-400 hover:text-blue-300 underline"
+                >
+                  {children}
+                </a>
+              ),
+              ul: ({ children }) => (
+                <ul className="list-disc pl-5 my-2 space-y-0.5">{children}</ul>
+              ),
+              ol: ({ children }) => (
+                <ol className="list-decimal pl-5 my-2 space-y-0.5">{children}</ol>
+              ),
+              li: ({ children }) => <li className="leading-relaxed">{children}</li>,
+              code: ({ inline, children, ...props }: any) =>
+                inline ? (
+                  <code
+                    className="px-1 py-0.5 rounded bg-[#1a1a1a] text-blue-300 text-[0.85em] font-mono"
+                    {...props}
+                  >
+                    {children}
+                  </code>
+                ) : (
+                  <code
+                    className="block font-mono text-[0.85em] text-gray-200"
+                    {...props}
+                  >
+                    {children}
+                  </code>
+                ),
+              pre: ({ children }) => (
+                <pre className="bg-[#1a1a1a] border border-gray-800 rounded-md p-3 overflow-x-auto my-3 text-xs">
+                  {children}
+                </pre>
+              ),
+              blockquote: ({ children }) => (
+                <blockquote className="border-l-2 border-gray-700 pl-3 my-2 text-gray-400 italic">
+                  {children}
+                </blockquote>
+              ),
+              hr: () => <hr className="my-4 border-gray-800" />,
+              table: ({ children }) => (
+                <div className="overflow-x-auto my-3">
+                  <table className="min-w-full border-collapse border border-gray-800 text-xs">
+                    {children}
+                  </table>
+                </div>
+              ),
+              th: ({ children }) => (
+                <th className="border border-gray-800 px-2 py-1 text-left bg-[#1a1a1a] font-semibold text-gray-100">
+                  {children}
+                </th>
+              ),
+              td: ({ children }) => (
+                <td className="border border-gray-800 px-2 py-1 align-top">{children}</td>
+              ),
+            }}
+          >
+            {result.report}
+          </ReactMarkdown>
         </div>
       )}
 

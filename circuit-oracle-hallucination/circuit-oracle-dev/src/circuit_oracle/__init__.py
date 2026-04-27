@@ -4,20 +4,15 @@ from .config import RunConfig, ToolContext
 from .progress import ProgressReporter
 from .query import build_oracle_query
 
-# Each import block below has its own try/except because the legacy
-# transcoder path pulls in torch + transformer_lens + circuit_tracer, which
-# can fail (ImportError, RuntimeError from torch/torchvision version skew,
-# etc.) on minimal demo installs. We catch broadly so one broken dep doesn't
-# kneecap the Neuronpedia demo path below.
-
 # --- Neuronpedia-backed demo path (CPU-only, no transcoder loads) ---
-# Imported first so it's available even if the legacy path fails to import.
 try:
     from .neuronpedia_graph import (
         GraphGenParams,
         GraphGenResponse,
         NeuronpediaAPIError,
         NeuronpediaGraph,
+        build_neuronpedia_url,
+        format_chat_prompt,
         generate_graph,
         fetch_graph_json,
         graph_from_neuronpedia_json,
@@ -52,10 +47,6 @@ __all__ = [
     "ProgressReporter",
     "LLMClient",
     "run_circuit_oracle",
-    "load_model",
-    "format_chat",
-    "compute_or_load_graph",
-    "generate_response",
     "save_run_results",
     "build_oracle_query",
     "run_control_analysis",
@@ -67,6 +58,8 @@ __all__ = [
     "GraphGenResponse",
     "NeuronpediaAPIError",
     "NeuronpediaGraph",
+    "build_neuronpedia_url",
+    "format_chat_prompt",
     "generate_graph",
     "fetch_graph_json",
     "graph_from_neuronpedia_json",

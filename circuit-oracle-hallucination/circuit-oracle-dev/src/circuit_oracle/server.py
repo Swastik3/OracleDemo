@@ -82,18 +82,38 @@ def _on_disconnect():
     logger.info("Client disconnected: %s", request.sid)
 
 
+@socketio.on("run_oracle")
+def _on_run_oracle(data):
+    """Primary entry point. Matches the frontend's InputForm contract:
+    it sends `socketService.send('run_oracle', {runId, prompt})`."""
+    return _dispatch_oracle(data)
+
+
+# Backwards-compat alias: earlier client versions sent `query` with
+# `{queryId, query}`. Still works.
 @socketio.on("query")
 def _on_query(data):
+    data = data or {}
+    normalized = {
+        "runId": data.get("runId") or data.get("queryId"),
+        "prompt": data.get("prompt") or data.get("query"),
+    }
+    return _dispatch_oracle(normalized)
+
+
+def _dispatch_oracle(data):
     sid = request.sid
     data = data or {}
-    run_id = data.get("queryId") or f"run-{uuid.uuid4().hex[:12]}"
-    prompt = (data.get("query") or "").strip()
+    run_id = data.get("runId") or data.get("queryId") or f"run-{uuid.uuid4().hex[:12]}"
+    prompt = data.get("prompt") or data.get("query") or ""
 
-    if not prompt:
-        emit("query_error", {"queryId": run_id, "error": "No query provided"})
+    if not prompt.strip():
+        emit("oracle_error", {"runId": run_id, "message": "No prompt provided"})
         return
 
-    emit("query_processing", {"queryId": run_id, "status": "processing"})
+    # Keep query_processing for any legacy chat UI; the new oracle-first UI
+    # drives its own running state off the first oracle_event.
+    emit("query_processing", {"queryId": run_id, "runId": run_id, "status": "processing"})
     logger.info("Starting oracle run %s for sid=%s prompt=%r", run_id, sid, prompt[:80])
     socketio.start_background_task(_run_oracle, sid, run_id, prompt)
 
@@ -111,10 +131,12 @@ def _run_oracle(sid: str, run_id: str, prompt: str) -> None:
         result = run_hallucination_demo(prompt, progress=reporter)
         payload = _to_result_payload(run_id, result)
         socketio.emit("oracle_result", payload, room=sid)
+        # Legacy chat bubble — harmless for the oracle UI (no listener).
         socketio.emit(
             "query_result",
             {
                 "queryId": run_id,
+                "runId": run_id,
                 "status": "completed",
                 "answer": result.get("response", ""),
             },
@@ -137,7 +159,10 @@ def _run_oracle(sid: str, run_id: str, prompt: str) -> None:
             },
             room=sid,
         )
-        socketio.emit("query_error", {"queryId": run_id, "error": str(e)}, room=sid)
+        # Canonical error shape matches frontend/lib/oracleEvents.ts::OracleErrorPayload.
+        socketio.emit("oracle_error", {"runId": run_id, "message": str(e)}, room=sid)
+        # Legacy alias — harmless, kept for any remaining listeners.
+        socketio.emit("query_error", {"queryId": run_id, "runId": run_id, "error": str(e)}, room=sid)
 
 
 def _to_result_payload(run_id: str, result: dict) -> dict:
@@ -172,6 +197,7 @@ def _to_result_payload(run_id: str, result: dict) -> dict:
         "confidence": confidence,
         "score": score,
         "graphUrl": result.get("graph_url", ""),
+        "circuitSvg": result.get("circuit_svg", ""),
         "slug": result.get("slug", ""),
         "cost": cost,
         # Extras useful to the frontend even if the typed contract doesn't require them:

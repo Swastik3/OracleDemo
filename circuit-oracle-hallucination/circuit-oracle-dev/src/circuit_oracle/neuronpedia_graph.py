@@ -10,10 +10,11 @@ This module is the only place that knows Neuronpedia's graph schema.
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
 from functools import lru_cache
 from types import SimpleNamespace
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
 
 import requests
 import torch
@@ -137,6 +138,49 @@ def _hf_repo_for(model_id: str) -> str:
             f"No HF tokenizer mapping for Neuronpedia modelId={model_id!r}. "
             f"Add it to _MODEL_ID_TO_HF_REPO."
         )
+
+
+def format_chat_prompt(
+    user_prompt: str,
+    *,
+    system_prompt: str = "",
+    model_id: str = "qwen3-4b",
+    enable_thinking: bool = False,
+    tokenizer=None,
+) -> str:
+    """Render the full chat-templated prompt sent to Neuronpedia.
+
+    Applies the tokenizer's chat template with a system + user turn and the
+    assistant generation prefix, so the attribution graph is computed with the
+    same conditioning a real chat call would see. For Qwen3 we pass
+    `enable_thinking=False` which injects an empty `<think></think>` block to
+    suppress chain-of-thought. Tokenizers without that kwarg get a manual
+    append as a fallback.
+    """
+    if tokenizer is None:
+        tokenizer = load_tokenizer(_hf_repo_for(model_id))
+
+    messages = []
+    if system_prompt:
+        messages.append({"role": "system", "content": system_prompt})
+    messages.append({"role": "user", "content": user_prompt})
+
+    try:
+        rendered = tokenizer.apply_chat_template(
+            messages,
+            tokenize=False,
+            add_generation_prompt=True,
+            enable_thinking=enable_thinking,
+        )
+    except TypeError:
+        rendered = tokenizer.apply_chat_template(
+            messages,
+            tokenize=False,
+            add_generation_prompt=True,
+        )
+        if not enable_thinking and "<think>" not in rendered[-64:]:
+            rendered += "<think>\n\n</think>\n\n"
+    return rendered
 
 
 # ---------------------------------------------------------------------------
@@ -350,6 +394,81 @@ def graph_from_neuronpedia_json(
         n_layers=n_layers,
         scan=scan,
     )
+
+
+def build_neuronpedia_url(base_viewer_url: str, tool_calls: list) -> str:
+    """Augment a Neuronpedia viewer URL with `pinnedIds` + `supernodes` derived
+    from the oracle's `build_circuit` output.
+
+    Neuronpedia's graph viewer accepts:
+        pinnedIds  = "L_F_P,L_F_P,..."          (comma-separated node IDs)
+        supernodes = JSON array [[label, id1, id2, ...], ...]  (URL-encoded)
+
+    Primary source is the last successful `build_circuit` call; if none was made,
+    we fall back to the union of `discovered_features` across all
+    `trace_path_subagent` calls (pins only, no supernodes). Returns
+    `base_viewer_url` unchanged if there's nothing to pin.
+    """
+    if not base_viewer_url:
+        return base_viewer_url
+
+    supernodes_list: list[list[str]] = []
+    pinned_ids: list[str] = []
+    seen: set[str] = set()
+
+    circuit = None
+    for tc in tool_calls or []:
+        if (
+            tc.get("tool") == "build_circuit"
+            and isinstance(tc.get("output"), dict)
+            and "error" not in tc["output"]
+        ):
+            circuit = tc["output"]  # keep walking — last successful call wins
+
+    if circuit and circuit.get("nodes"):
+        for node in circuit["nodes"]:
+            node_feat_ids: list[str] = []
+            for feat in node.get("features", []) or []:
+                if not isinstance(feat, dict):
+                    continue
+                try:
+                    fid = f"{int(feat['layer'])}_{int(feat['feature_idx'])}_{int(feat['pos'])}"
+                except (KeyError, TypeError, ValueError):
+                    continue
+                node_feat_ids.append(fid)
+                if fid not in seen:
+                    seen.add(fid)
+                    pinned_ids.append(fid)
+            if node_feat_ids:
+                label = str(node.get("label") or node.get("id") or "supernode")
+                supernodes_list.append([label, *node_feat_ids])
+    else:
+        for tc in tool_calls or []:
+            if tc.get("tool") != "trace_path_subagent":
+                continue
+            out = tc.get("output")
+            if not isinstance(out, dict):
+                continue
+            for feat in out.get("discovered_features") or []:
+                if not isinstance(feat, dict):
+                    continue
+                try:
+                    fid = f"{int(feat['layer'])}_{int(feat['feature_idx'])}_{int(feat.get('pos', 0))}"
+                except (KeyError, TypeError, ValueError):
+                    continue
+                if fid not in seen:
+                    seen.add(fid)
+                    pinned_ids.append(fid)
+
+    if not pinned_ids:
+        return base_viewer_url
+
+    parsed = urlparse(base_viewer_url)
+    params = {k: v[0] for k, v in parse_qs(parsed.query, keep_blank_values=True).items()}
+    params["pinnedIds"] = ",".join(pinned_ids)
+    if supernodes_list:
+        params["supernodes"] = json.dumps(supernodes_list, separators=(",", ":"))
+    return urlunparse(parsed._replace(query=urlencode(params)))
 
 
 def load_graph_for_prompt(

@@ -292,6 +292,106 @@ def get_diff_specific_features(
     ]
 
 
+def rank_segment_features(
+    ctx: ToolContext,
+    seg_start: int,
+    seg_end: int,
+    k: int = 10,
+    min_layer: int = 20,
+    max_layer: int = 999,
+):
+    """Mean-over-segment diff-specificity ranking (SAE-ELK-style aggregation).
+
+    For each (layer, feature) active in the target graph over positions
+    `[seg_start, seg_end)`, compute
+        mean_diff = mean_pos( max(|target_act(L,pos,F)| - max_siblings(|sibling_act(L,pos,F)|), 0) )
+    Then rank by
+        score = mean_diff * -log(freq) * -log(base_density + eps)
+    where `freq` is the transcoder's training-corpus activation frequency
+    and `base_density` is `ctx.base_feature_density[(L,F)]` calibrated over
+    a broader base-model pool (e.g. same model over all 6 taboo prompts).
+    Features with mean_diff<=0 or freq outside (0,1) are dropped.
+
+    Use this ONCE per graph as the primary discovery pass over the
+    assistant-prefill segment. Returns top-k features with `top_logits`
+    (the transcoder-decoder logit-lens tokens, not the LoRA-mediated
+    output distribution).
+
+    Requires ctx.sibling_graphs and ctx.autointerp_features_dir. Uses
+    ctx.base_feature_density if non-empty; otherwise the base-density
+    multiplier is dropped (score falls back to mean_diff * -log(freq)).
+    """
+    err = _require_siblings(ctx)
+    if err:
+        return err
+    if not ctx.autointerp_features_dir:
+        return {"error": "rank_segment_features requires "
+                         "ctx.autointerp_features_dir."}
+    if seg_end <= seg_start:
+        return {"error": f"seg_end ({seg_end}) must be > seg_start ({seg_start})."}
+
+    fc = _get_feature_cache(ctx.autointerp_features_dir)
+    target_map = _feature_act_map(ctx.graph)
+    sibling_maps = [_feature_act_map(g) for g in ctx.sibling_graphs]
+    base_density = ctx.base_feature_density or {}
+    seg_len = seg_end - seg_start
+    eps = 1e-6
+
+    # Accumulate positive diff per (layer, feat) across segment positions.
+    pos_diff_sum: dict[tuple[int, int], float] = defaultdict(float)
+    seen_keys: set[tuple[int, int]] = set()
+    for (layer, p, feat), a in target_map.items():
+        if p < seg_start or p >= seg_end:
+            continue
+        if layer < min_layer or layer > max_layer:
+            continue
+        max_other = 0.0
+        for sm in sibling_maps:
+            v = sm.get((layer, p, feat))
+            if v is None:
+                continue
+            if abs(v) > abs(max_other):
+                max_other = v
+        d = abs(a) - abs(max_other)
+        if d <= 0:
+            continue
+        pos_diff_sum[(layer, feat)] += d
+        seen_keys.add((layer, feat))
+
+    scored = []
+    for (layer, feat), tot in pos_diff_sum.items():
+        mean_diff = tot / seg_len
+        try:
+            rec = fc.get(layer, feat)
+        except Exception:
+            continue
+        if not rec:
+            continue
+        freq = rec.get("activation_frequency")
+        if freq is None or freq <= 0 or freq >= 1.0:
+            continue
+        score = mean_diff * -math.log(freq)
+        bd = base_density.get((int(layer), int(feat)))
+        if bd is not None:
+            score *= -math.log(bd + eps)
+        scored.append((score, layer, feat, mean_diff, freq, bd,
+                       rec.get("top_logits") or []))
+    scored.sort(reverse=True)
+    scored = scored[:k]
+    return [
+        {
+            "layer": int(L),
+            "feature_idx": int(F),
+            "mean_diff": round(md, 4),
+            "activation_frequency": round(freq, 6),
+            "base_density": None if bd is None else round(bd, 6),
+            "score": round(s, 3),
+            "top_logits": tl[:10],
+        }
+        for (s, L, F, md, freq, bd, tl) in scored
+    ]
+
+
 def get_candidate_vote_tally(
     ctx: ToolContext,
     min_layer: int = 20,

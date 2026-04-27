@@ -11,7 +11,7 @@ interface ChatMessagesProps {
 
 const ChatMessages: React.FC<ChatMessagesProps> = ({ items, messagesEndRef }) => {
   return (
-    <div className="flex-1 overflow-y-auto mb-4 space-y-4">
+    <div className="flex-1 mb-4 space-y-4">
       {items.map((item) => {
         if (item.kind === 'user') {
           return (

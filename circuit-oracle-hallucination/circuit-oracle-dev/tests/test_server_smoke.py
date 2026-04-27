@@ -71,9 +71,15 @@ def main(prompt: str, timeout_s: float = 300.0) -> int:
         done["err"] = data.get("error", "?")
         print(f"[client] query_error: {done['err']}")
 
+    @sio.on("oracle_error")
+    def _oe(data):
+        done["err"] = data.get("message", "?")
+        print(f"[client] oracle_error: {done['err']}")
+
     sio.connect("http://localhost:5001", transports=["websocket"])
-    query_id = f"test-{int(time.time())}"
-    sio.emit("query", {"query": prompt, "queryId": query_id, "model": "oracle"})
+    run_id = f"test-{int(time.time())}"
+    # Use the primary 'run_oracle' event with the frontend's exact payload shape.
+    sio.emit("run_oracle", {"prompt": prompt, "runId": run_id})
 
     t0 = time.time()
     while time.time() - t0 < timeout_s:

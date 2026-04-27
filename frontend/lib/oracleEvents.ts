@@ -106,3 +106,19 @@ export function formatTimestamp(ts: number): string {
   const ss = String(date.getSeconds()).padStart(2, '0');
   return `${hh}:${mm}:${ss}`;
 }
+
+let cachedTimezoneLabel: string | null = null;
+
+export function getTimezoneLabel(): string {
+  if (cachedTimezoneLabel !== null) return cachedTimezoneLabel;
+  try {
+    const parts = new Intl.DateTimeFormat(undefined, {
+      timeZoneName: 'short',
+    }).formatToParts(new Date());
+    const tz = parts.find((p) => p.type === 'timeZoneName')?.value;
+    cachedTimezoneLabel = tz ?? 'local';
+  } catch {
+    cachedTimezoneLabel = 'local';
+  }
+  return cachedTimezoneLabel;
+}
