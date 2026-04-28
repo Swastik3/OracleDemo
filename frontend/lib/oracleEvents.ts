@@ -2,6 +2,7 @@ export type OraclePhase =
   | 'graph_generating'
   | 'graph_generated'
   | 'graph_fetching'
+  | 'graph_received'
   | 'tokenizer_loaded'
   | 'graph_adapted'
   | 'oracle_started'
@@ -12,6 +13,8 @@ export type OraclePhase =
   | 'feature_inspected'
   | 'subagent_finished'
   | 'circuit_built'
+  | 'judge_started'
+  | 'judge_finished'
   | 'oracle_finished';
 
 export interface OracleEvent {
@@ -72,6 +75,7 @@ const PHASE_LABELS: Record<string, string> = {
   graph_generating: 'Requesting attribution graph from Neuronpedia',
   graph_generated: 'Attribution graph ready',
   graph_fetching: 'Downloading graph JSON',
+  graph_received: 'Probe graph loaded',
   tokenizer_loaded: 'Tokenizer loaded',
   graph_adapted: 'Graph adapter built',
   oracle_started: 'Oracle starting',
@@ -82,6 +86,8 @@ const PHASE_LABELS: Record<string, string> = {
   feature_inspected: 'Feature inspected',
   subagent_finished: 'Subagent finished',
   circuit_built: 'Circuit built',
+  judge_started: 'Running LLM judge',
+  judge_finished: 'Judge done',
   oracle_finished: 'Oracle done',
 };
 
@@ -89,6 +95,7 @@ const PHASE_ICONS: Record<string, string> = {
   graph_generating: '⟶',
   graph_generated: '✓',
   graph_fetching: '↓',
+  graph_received: '📄',
   tokenizer_loaded: '✓',
   graph_adapted: '✓',
   oracle_started: '⟶',
@@ -99,6 +106,8 @@ const PHASE_ICONS: Record<string, string> = {
   feature_inspected: '🔍',
   subagent_finished: '✓',
   circuit_built: '✓',
+  judge_started: '⚖',
+  judge_finished: '✓',
   oracle_finished: '✓',
 };
 

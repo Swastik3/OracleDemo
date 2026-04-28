@@ -149,12 +149,13 @@ def run_hallucination_demo(
     )
 
     # 4: context. ToolContext defaults already point at qwen3-4b +
-    # {layer}-transcoder-hp on neuronpedia.org; force feature_source to
-    # "neuronpedia" since we don't have a local autointerp cache.
+    # {layer}-transcoder-hp; route inspect_feature through the S3
+    # dataset bucket (Scheme A — sequential stride, covers transcoder-hp)
+    # to skip the Neuronpedia REST API and its rate limits.
     ctx = ToolContext(
         graph=graph,
         tokenizer=tokenizer,
-        feature_source="neuronpedia",
+        feature_source="aws_s3",
     )
 
     # Decoded top-1 logit acts as the "model response" for the oracle query —
@@ -364,11 +365,11 @@ def run_oracle_from_uploaded_graph(
         )
 
     # Step 3: ToolContext. Pin model_id from the uploaded graph so
-    # inspect_feature looks up features in the right Neuronpedia source-set.
+    # inspect_feature looks up features under the right S3 prefix.
     ctx = ToolContext(
         graph=graph,
         tokenizer=tokenizer,
-        feature_source="neuronpedia",
+        feature_source="aws_s3",
         neuronpedia_model_id=uploaded.model_id,
     )
 

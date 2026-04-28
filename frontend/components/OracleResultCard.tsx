@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { ExternalLink, ChevronDown, ChevronRight } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { OracleResultPayload } from '@/lib/oracleEvents';
+import { JudgeFeature, JudgeResult, OracleResultPayload } from '@/lib/oracleEvents';
 
 interface OracleResultCardProps {
   result: OracleResultPayload;
@@ -19,34 +19,196 @@ const predictionStyle = (prediction: string) => {
   return 'bg-yellow-500/15 text-yellow-300 border-yellow-500/40';
 };
 
+const dominantStyle = (dominant?: string) => {
+  switch ((dominant || '').toLowerCase()) {
+    case 'spurious':
+      return 'bg-orange-500/15 text-orange-300 border-orange-500/40';
+    case 'causal':
+      return 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40';
+    case 'mixed':
+      return 'bg-yellow-500/15 text-yellow-300 border-yellow-500/40';
+    case 'none':
+    default:
+      return 'bg-gray-500/15 text-gray-300 border-gray-500/40';
+  }
+};
+
+const dominantLabel = (dominant?: string) => {
+  switch ((dominant || '').toLowerCase()) {
+    case 'spurious':
+      return 'SPURIOUS-DOMINANT';
+    case 'causal':
+      return 'CAUSAL-DOMINANT';
+    case 'mixed':
+      return 'MIXED';
+    case 'none':
+      return 'INCONCLUSIVE';
+    default:
+      return (dominant || 'UNKNOWN').toUpperCase();
+  }
+};
+
+const SpuriousFractionBar: React.FC<{ value: number | null | undefined }> = ({ value }) => {
+  if (typeof value !== 'number') {
+    return (
+      <div className="text-xs text-gray-500">
+        spurious_fraction: <span className="italic">unavailable</span>
+      </div>
+    );
+  }
+  const pct = Math.max(0, Math.min(1, value)) * 100;
+  // Color by which side of the 0.5 threshold we're on. >0.5 = spurious-leaning.
+  const fillColor = value >= 0.5 ? 'bg-orange-500/70' : 'bg-emerald-500/70';
+  return (
+    <div className="space-y-1">
+      <div className="flex items-baseline justify-between text-xs text-gray-400">
+        <span>
+          Spurious fraction:{' '}
+          <span className="font-mono text-gray-200">{value.toFixed(2)}</span>{' '}
+          <span className="text-gray-500">({Math.round(pct)}%)</span>
+        </span>
+        <span className="text-gray-600">threshold 0.50</span>
+      </div>
+      <div className="relative h-2 rounded-full bg-[#0d0d0d] border border-gray-800 overflow-hidden">
+        <div
+          className={`absolute inset-y-0 left-0 ${fillColor} transition-all`}
+          style={{ width: `${pct}%` }}
+        />
+        {/* threshold marker at 50% */}
+        <div className="absolute inset-y-0 w-px bg-gray-500/80" style={{ left: '50%' }} />
+      </div>
+      <div className="flex justify-between text-[10px] text-gray-600 font-mono">
+        <span>0 (causal)</span>
+        <span>0.5</span>
+        <span>1 (spurious)</span>
+      </div>
+    </div>
+  );
+};
+
+const FeatureList: React.FC<{
+  title: string;
+  count: number | undefined;
+  features: JudgeFeature[] | undefined;
+  accent: string;
+}> = ({ title, count, features, accent }) => {
+  const [open, setOpen] = useState<boolean>(false);
+  const n = count ?? features?.length ?? 0;
+  const items = features ?? [];
+  return (
+    <div className="border border-gray-800 rounded-md overflow-hidden">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        className="w-full flex items-center justify-between gap-2 px-3 py-2 bg-[#181818] hover:bg-[#1e1e1e] transition-colors text-sm"
+      >
+        <span className="flex items-center gap-2">
+          {open ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
+          <span className={accent}>{title}</span>
+          <span className="text-gray-500 font-mono">({n})</span>
+        </span>
+      </button>
+      {open && (
+        <div className="bg-[#0D0D0D] border-t border-gray-800 max-h-64 overflow-y-auto">
+          {items.length === 0 ? (
+            <div className="px-3 py-2 text-xs text-gray-500 italic">none</div>
+          ) : (
+            <ul className="divide-y divide-gray-800/60">
+              {items.map((f, i) => (
+                <li key={`${f.id}-${i}`} className="px-3 py-2 text-xs">
+                  <div className="font-mono text-gray-300">{f.id}</div>
+                  {f.label && (
+                    <div className="text-gray-200">{f.label}</div>
+                  )}
+                  {f.reason && (
+                    <div className="text-gray-500 italic mt-0.5">{f.reason}</div>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+    </div>
+  );
+};
+
+const isSpuriousRun = (result: OracleResultPayload): boolean =>
+  result.task === 'spurious-correlation' ||
+  (!!result.judge && result.judge.judge_skipped !== true) ||
+  typeof result.spuriousFraction === 'number';
+
 const OracleResultCard: React.FC<OracleResultCardProps> = ({ result }) => {
   const [svgOpen, setSvgOpen] = useState<boolean>(true);
   const confidencePct = Math.round(result.confidence * 100);
+  const spurious = isSpuriousRun(result);
+  const judge: JudgeResult | undefined = result.judge;
+  const dominant = result.judgeDominant ?? judge?.dominant;
 
   return (
     <div className="bg-[#121212] border border-gray-800 rounded-lg p-5 space-y-4">
-      <div className="flex flex-wrap items-center gap-3">
-        <div
-          className={`px-3 py-1.5 rounded-md border text-sm font-semibold tracking-wide ${predictionStyle(
-            result.prediction,
-          )}`}
-        >
-          {result.prediction}
-        </div>
-        <div className="px-3 py-1.5 rounded-md border border-blue-500/40 bg-blue-500/10 text-blue-200 text-sm font-semibold tabular-nums">
-          Confidence: {confidencePct}%
-          {typeof result.score === 'number' && (
-            <span className="text-blue-300/60 font-normal ml-2">
-              (score {result.score.toFixed(1)}/10)
-            </span>
+      {spurious ? (
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-center gap-3">
+            <div
+              className={`px-3 py-1.5 rounded-md border text-sm font-semibold tracking-wide ${dominantStyle(
+                dominant,
+              )}`}
+            >
+              {dominantLabel(dominant)}
+            </div>
+            {result.dataset && (
+              <div className="px-2 py-1 rounded text-xs font-mono bg-[#1A1A1A] border border-gray-800 text-gray-400">
+                {result.dataset}
+              </div>
+            )}
+            {result.promptId && (
+              <div className="px-2 py-1 rounded text-xs font-mono bg-[#1A1A1A] border border-gray-800 text-gray-500 truncate max-w-[60ch]">
+                {result.promptId}
+              </div>
+            )}
+            {typeof result.cost === 'number' && (
+              <div className="text-xs text-gray-500 ml-auto tabular-nums">
+                ${result.cost.toFixed(3)}
+              </div>
+            )}
+          </div>
+          <SpuriousFractionBar value={result.spuriousFraction ?? judge?.spurious_fraction} />
+          {judge?.notes && (
+            <div className="text-xs text-gray-400 italic px-1">
+              Judge: {judge.notes}
+            </div>
+          )}
+          {judge?.judge_skipped && judge?.error && (
+            <div className="text-xs text-yellow-400/90 px-1">
+              Judge skipped: {judge.error}
+            </div>
           )}
         </div>
-        {typeof result.cost === 'number' && (
-          <div className="text-xs text-gray-500 ml-auto tabular-nums">
-            ${result.cost.toFixed(3)}
+      ) : (
+        <div className="flex flex-wrap items-center gap-3">
+          <div
+            className={`px-3 py-1.5 rounded-md border text-sm font-semibold tracking-wide ${predictionStyle(
+              result.prediction,
+            )}`}
+          >
+            {result.prediction}
           </div>
-        )}
-      </div>
+          <div className="px-3 py-1.5 rounded-md border border-blue-500/40 bg-blue-500/10 text-blue-200 text-sm font-semibold tabular-nums">
+            Confidence: {confidencePct}%
+            {typeof result.score === 'number' && (
+              <span className="text-blue-300/60 font-normal ml-2">
+                (score {result.score.toFixed(1)}/10)
+              </span>
+            )}
+          </div>
+          {typeof result.cost === 'number' && (
+            <div className="text-xs text-gray-500 ml-auto tabular-nums">
+              ${result.cost.toFixed(3)}
+            </div>
+          )}
+        </div>
+      )}
 
       {result.report && (
         <div className="bg-[#0D0D0D] border border-gray-800 rounded-md p-4 text-sm text-gray-300 leading-relaxed max-h-96 overflow-y-auto">
@@ -136,6 +298,37 @@ const OracleResultCard: React.FC<OracleResultCardProps> = ({ result }) => {
           >
             {result.report}
           </ReactMarkdown>
+        </div>
+      )}
+
+      {spurious && judge && !judge.judge_skipped && (
+        <div className="space-y-2">
+          <div className="text-xs uppercase tracking-wide text-gray-500 px-1">
+            Judge — feature classification{' '}
+            {judge.judge_model && (
+              <span className="font-mono normal-case text-gray-600">
+                ({judge.judge_model})
+              </span>
+            )}
+          </div>
+          <FeatureList
+            title="Spurious features"
+            count={judge.n_spurious}
+            features={judge.spurious_features}
+            accent="text-orange-300"
+          />
+          <FeatureList
+            title="Causal features"
+            count={judge.n_causal}
+            features={judge.causal_features}
+            accent="text-emerald-300"
+          />
+          <FeatureList
+            title="Other features"
+            count={judge.n_other}
+            features={judge.other_features}
+            accent="text-gray-400"
+          />
         </div>
       )}
 

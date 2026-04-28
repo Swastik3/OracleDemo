@@ -62,12 +62,22 @@ HALLUCINATION_THRESHOLD = 6
 
 app = Flask(__name__)
 CORS(app, resources={r"/*": {"origins": "*"}})
+
+# Default Flask-SocketIO buffer is 1 MB. Neuronpedia attribution-graph JSON for
+# the spurious-correlation flow is regularly 5–50 MB (probe circuits over a
+# 16k-feature SAE), so without bumping this the upload event is silently
+# dropped at the transport layer and the handler never fires. 128 MB is a
+# generous ceiling — set MAX_WS_PAYLOAD_MB in the env to override.
+_max_payload_mb = int(os.environ.get("MAX_WS_PAYLOAD_MB", "128"))
+_MAX_HTTP_BUFFER_SIZE = _max_payload_mb * 1024 * 1024
+
 socketio = SocketIO(
     app,
     cors_allowed_origins="*",
     async_mode="eventlet",
     ping_timeout=60,
     ping_interval=25,
+    max_http_buffer_size=_MAX_HTTP_BUFFER_SIZE,
 )
 
 
@@ -123,6 +133,25 @@ def _dispatch_oracle(data):
     prompt_id = data.get("promptId")
     graph = data.get("graph") or data.get("graphJson")
     legacy_prompt = data.get("prompt") or data.get("query") or ""
+
+    # Visibility: log the dispatch decision unconditionally so the operator
+    # can confirm an event reached the server even when the payload is
+    # malformed. Avoid logging the graph itself — it can be tens of MB.
+    try:
+        graph_size = (
+            len(graph) if isinstance(graph, str)
+            else (sum(len(str(k)) for k in graph) if isinstance(graph, dict) else 0)
+        )
+    except Exception:
+        graph_size = -1
+    logger.info(
+        "run_oracle dispatch: sid=%s runId=%s task=%s promptId=%s "
+        "graph_present=%s graph_top_keys=%s legacy_prompt=%s",
+        sid, run_id, task, prompt_id,
+        bool(graph),
+        list(graph.keys())[:6] if isinstance(graph, dict) else "n/a",
+        bool(legacy_prompt),
+    )
 
     if task == "hallucination":
         if graph:

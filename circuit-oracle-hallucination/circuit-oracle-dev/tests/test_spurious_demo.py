@@ -149,7 +149,10 @@ class RunSpuriousCorrelationDemoTests(unittest.TestCase):
         # We don't actually hit the network — every outbound call is mocked.
         os.environ.setdefault("NEURONPEDIA_API_KEY", "test-key-not-used")
 
-    def test_pins_model_and_uses_probe_query(self):
+    def test_default_path_skips_upload(self):
+        """The demo path runs purely in-process — no Neuronpedia upload, no
+        API key required. inspect_features_AWS handles feature lookups
+        against the public S3 bucket."""
         graph_dict = _minimal_probe_graph()
         prompt_id = "bib_journalist_dietitian-pos_pos_1"
 
@@ -161,13 +164,6 @@ class RunSpuriousCorrelationDemoTests(unittest.TestCase):
             captured["excluded_tools"] = kwargs.get("excluded_tools")
             return _fake_oracle_result()
 
-        # Patch the upload path, the tokenizer/graph adapters, the oracle
-        # runner, and the LLMClient so nothing reaches the network or torch.
-        # NB: `_try_delete` lives in hallucination_demo and is imported by
-        # spurious_demo as a function reference; the cleanup path in
-        # run_spurious_correlation_demo calls it directly. Patch the
-        # delete_graph symbol *inside hallucination_demo* (where _try_delete
-        # resolves it from) so cleanup is observable.
         with patch("circuit_oracle.spurious_demo.upload_graph_json") as upload_mock, \
              patch("circuit_oracle.hallucination_demo.delete_graph") as delete_mock, \
              patch("circuit_oracle.spurious_demo.load_tokenizer") as tok_mock, \
@@ -178,7 +174,83 @@ class RunSpuriousCorrelationDemoTests(unittest.TestCase):
              patch("circuit_oracle.spurious_demo.build_attribution_data",
                    return_value=None), \
              patch("circuit_oracle.spurious_demo.create_circuit_svg",
-                   return_value=""):
+                   return_value=""), \
+             patch("circuit_oracle.spurious_demo.judge_spurious_correlation",
+                   return_value={"judge_skipped": True, "error": "test-skip"}):
+
+            tok_mock.return_value = MagicMock()
+            fake_graph = MagicMock()
+            fake_graph.selected_features.numel.return_value = 100
+            fake_graph.n_pos = 10
+            fake_graph.logit_tokens.numel.return_value = 1
+            fake_graph.logit_tokens.__getitem__.return_value.item.return_value = 0
+            fake_graph.logit_probabilities.__getitem__.return_value.item.return_value = 1.0
+            fake_graph.cfg.n_layers = 26
+            fake_graph.input_string = graph_dict["metadata"]["prompt"]
+            adapt_mock.return_value = fake_graph
+
+            # Default invocation: no upload_to_neuronpedia, no api key needed.
+            result = run_spurious_correlation_demo(graph_dict, prompt_id)
+
+        # 1. Upload + delete were NOT performed
+        upload_mock.assert_not_called()
+        delete_mock.assert_not_called()
+
+        # 2. ToolContext pinned to gemma-2-2b + gemmascope-transcoder-16k +
+        #    aws_s3 source so feature lookups don't depend on a registered slug
+        ctx = captured["ctx"]
+        self.assertEqual(ctx.neuronpedia_model_id, _SPURIOUS_MODEL_ID)
+        self.assertEqual(ctx.neuronpedia_sae_id, _SPURIOUS_SAE_TEMPLATE)
+        self.assertEqual(ctx.feature_source, "aws_s3")
+
+        # 3. Oracle query is the probe template
+        oq = captured["oracle_query"]
+        self.assertIn("Gemma-2-2B probe attribution graph", oq)
+        self.assertIn(_DATASET_CONCERNS["bib_journalist_dietitian"], oq)
+        self.assertNotIn("The model was given:", oq)
+
+        # 4. Excluded-tools list matches _DEMO_EXCLUDED_TOOLS
+        excluded = captured["excluded_tools"] or []
+        self.assertIn("get_diff_specific_features", excluded)
+        self.assertIn("rank_segment_features", excluded)
+        self.assertIn("get_candidate_vote_tally", excluded)
+
+        # 5. Result payload carries the task + dataset routing
+        self.assertEqual(result["task"], "spurious-correlation")
+        self.assertEqual(result["dataset"], "bib_journalist_dietitian")
+        self.assertEqual(result["promptId"], prompt_id)
+        # No upload happened, so uploaded_slug/model is None and graph_url is empty
+        self.assertIsNone(result["uploaded_slug"])
+        self.assertIsNone(result["uploaded_model_id"])
+        self.assertEqual(result["graph_url"], "")
+        # local slug echoed back from metadata
+        self.assertEqual(result["slug"], "test-bib-jd-pos-pos-1")
+
+    def test_upload_to_neuronpedia_opt_in_does_full_dance(self):
+        """When upload_to_neuronpedia=True, the upload + delete dance fires
+        and ToolContext switches back to feature_source=neuronpedia."""
+        graph_dict = _minimal_probe_graph()
+        prompt_id = "bib_journalist_dietitian-pos_pos_1"
+
+        captured = {}
+
+        def fake_run_circuit_oracle(ctx, client, oracle_query, **kwargs):
+            captured["ctx"] = ctx
+            return _fake_oracle_result()
+
+        with patch("circuit_oracle.spurious_demo.upload_graph_json") as upload_mock, \
+             patch("circuit_oracle.hallucination_demo.delete_graph") as delete_mock, \
+             patch("circuit_oracle.spurious_demo.load_tokenizer") as tok_mock, \
+             patch("circuit_oracle.spurious_demo.graph_from_neuronpedia_json") as adapt_mock, \
+             patch("circuit_oracle.spurious_demo.run_circuit_oracle",
+                   side_effect=fake_run_circuit_oracle), \
+             patch("circuit_oracle.spurious_demo.LLMClient"), \
+             patch("circuit_oracle.spurious_demo.build_attribution_data",
+                   return_value=None), \
+             patch("circuit_oracle.spurious_demo.create_circuit_svg",
+                   return_value=""), \
+             patch("circuit_oracle.spurious_demo.judge_spurious_correlation",
+                   return_value={"judge_skipped": True, "error": "skip"}):
 
             upload_mock.return_value = _fake_uploaded()
             tok_mock.return_value = MagicMock()
@@ -193,36 +265,13 @@ class RunSpuriousCorrelationDemoTests(unittest.TestCase):
             adapt_mock.return_value = fake_graph
 
             result = run_spurious_correlation_demo(
-                graph_dict, prompt_id, neuronpedia_api_key="test-key",
+                graph_dict, prompt_id,
+                upload_to_neuronpedia=True,
+                neuronpedia_api_key="test-key",
             )
 
-        # 1. Upload + delete dance was performed
         upload_mock.assert_called_once()
         delete_mock.assert_called_once()
-
-        # 2. ToolContext pinned to gemma-2-2b + gemmascope-transcoder-16k
-        ctx = captured["ctx"]
-        self.assertEqual(ctx.neuronpedia_model_id, _SPURIOUS_MODEL_ID)
-        self.assertEqual(ctx.neuronpedia_sae_id, _SPURIOUS_SAE_TEMPLATE)
-        self.assertEqual(ctx.feature_source, "neuronpedia")
-
-        # 3. Oracle query is the probe template (NOT the hallucination one)
-        oq = captured["oracle_query"]
-        self.assertIn("Gemma-2-2B probe attribution graph", oq)
-        self.assertIn(_DATASET_CONCERNS["bib_journalist_dietitian"], oq)
-        # The hallucination template's signature phrasing is absent
-        self.assertNotIn("The model was given:", oq)
-
-        # 4. Excluded-tools list matches _DEMO_EXCLUDED_TOOLS
-        excluded = captured["excluded_tools"] or []
-        self.assertIn("get_diff_specific_features", excluded)
-        self.assertIn("rank_segment_features", excluded)
-        self.assertIn("get_candidate_vote_tally", excluded)
-
-        # 5. Result payload carries the task tag + dataset routing decision
-        self.assertEqual(result["task"], "spurious-correlation")
-        self.assertEqual(result["dataset"], "bib_journalist_dietitian")
-        self.assertEqual(result["promptId"], prompt_id)
         self.assertEqual(result["uploaded_slug"], "test-bib-jd-pos-pos-1")
         self.assertEqual(result["uploaded_model_id"], "gemma-2-2b")
 
@@ -267,17 +316,25 @@ class RunSpuriousCorrelationDemoTests(unittest.TestCase):
         self.assertIn(_GENERIC_CONCERN, captured["oracle_query"])
         self.assertIsNone(result["dataset"])
 
-    def test_missing_neuronpedia_api_key_raises_with_clear_message(self):
-        # Stash and remove env to force the missing-key branch.
+    def test_upload_opt_in_without_api_key_raises_with_clear_message(self):
+        """upload_to_neuronpedia=True still requires the API key; the default
+        (in-process) path doesn't and must not raise on its absence.
+
+        Mocks `_load_env_file` to a no-op so the test isn't poisoned by a real
+        NEURONPEDIA_API_KEY in the developer's local .env file.
+        """
         original = os.environ.pop("NEURONPEDIA_API_KEY", None)
         try:
-            with self.assertRaises(RuntimeError) as ctx:
-                run_spurious_correlation_demo(
-                    _minimal_probe_graph(),
-                    "bib_journalist_dietitian-pos_pos_1",
-                    neuronpedia_api_key=None,
-                )
+            with patch("circuit_oracle.spurious_demo._load_env_file"):
+                with self.assertRaises(RuntimeError) as ctx:
+                    run_spurious_correlation_demo(
+                        _minimal_probe_graph(),
+                        "bib_journalist_dietitian-pos_pos_1",
+                        upload_to_neuronpedia=True,
+                        neuronpedia_api_key=None,
+                    )
             self.assertIn("NEURONPEDIA_API_KEY", str(ctx.exception))
+            self.assertIn("upload_to_neuronpedia", str(ctx.exception))
         finally:
             if original is not None:
                 os.environ["NEURONPEDIA_API_KEY"] = original

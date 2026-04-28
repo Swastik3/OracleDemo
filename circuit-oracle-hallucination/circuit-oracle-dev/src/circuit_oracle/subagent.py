@@ -215,8 +215,19 @@ def trace_path_subagent(
                     }
                 result = execute_tool(ctx, block.name, block.input)
                 trace_log.append({"tool": block.name, "input": block.input, "output": result})
+                # For inspect_feature, surface which backend served the result
+                # ("inspect feature" = S3, "inspect feature (thru API)" = S3
+                # miss → REST fallback, "neuronpedia" = direct REST API).
+                _source = None
+                if block.name == "inspect_feature" and isinstance(result, dict):
+                    _source = result.get("source")
                 if verbose:
-                    print(f"  [{label} t{turn+1}] {block.name}({json.dumps(block.input, separators=(',',':'))[:80]})")
+                    _src_suffix = f"  [source: {_source}]" if _source else ""
+                    print(
+                        f"  [{label} t{turn+1}] {block.name}"
+                        f"({json.dumps(block.input, separators=(',',':'))[:80]})"
+                        f"{_src_suffix}"
+                    )
                 if progress is not None:
                     try:
                         progress.emit(
@@ -232,6 +243,7 @@ def trace_path_subagent(
                                 layer=block.input.get("layer"),
                                 featureIdx=block.input.get("feature_idx"),
                                 featureLabel=_feat_label,
+                                source=_source,
                             )
                     except Exception:
                         pass

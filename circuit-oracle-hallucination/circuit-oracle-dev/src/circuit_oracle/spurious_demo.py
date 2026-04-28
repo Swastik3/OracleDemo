@@ -118,6 +118,7 @@ def run_spurious_correlation_demo(
     judge_model: str = DEFAULT_JUDGE_MODEL,
     judge_provider: str = DEFAULT_JUDGE_PROVIDER,
     judge_api_key: str | None = None,
+    upload_to_neuronpedia: bool = False,
 ) -> dict:
     """Run the spurious-correlation oracle on a user-supplied probe graph.
 
@@ -133,10 +134,17 @@ def run_spurious_correlation_demo(
             are ignored — model + SAE are pinned to gemma-2-2b /
             gemmascope-transcoder-16k for this task.
         api_key: LLM provider key (OpenRouter/Anthropic). Falls back to env.
-        neuronpedia_api_key: Neuronpedia upload key. Falls back to
-            `NEURONPEDIA_API_KEY` env var; raises if neither is set.
+        neuronpedia_api_key: only used when `upload_to_neuronpedia=True`.
+            Falls back to the `NEURONPEDIA_API_KEY` env var.
         progress: ProgressReporter for SocketIO event forwarding.
-        cleanup: whether to delete the uploaded graph after the run.
+        cleanup: when `upload_to_neuronpedia=True`, whether to delete the
+            uploaded graph after the run. Ignored otherwise.
+        upload_to_neuronpedia: opt-in flag for the upload-then-delete path.
+            Default is **False** — the demo runs purely in-process. Feature
+            lookups go through `inspect_features_AWS` (Scheme B / GemmaScope)
+            against the public S3 bucket so no API key is required and no
+            graph is registered remotely. Set this to True if you want a
+            "View on Neuronpedia" viewer URL on the result card.
 
     Returns:
         Same dict shape as `run_oracle_from_uploaded_graph`. The `score` field
@@ -146,25 +154,15 @@ def run_spurious_correlation_demo(
     cfg = cfg or DemoConfig()
     _load_env_file()
 
-    np_api_key = neuronpedia_api_key or os.environ.get("NEURONPEDIA_API_KEY")
-    if not np_api_key:
-        raise RuntimeError(
-            "NEURONPEDIA_API_KEY is required to upload user-supplied graphs. "
-            "Set it in the environment or pass `neuronpedia_api_key=...`."
-        )
-
     graph_dict = _coerce_graph_input(graph_json)
 
-    # Surface a warning if the uploaded graph claims a different subject model
-    # than the one we pin. Don't crash — the user might genuinely want to see
-    # what happens, and we'd rather get a clean error from the upload step.
     metadata = graph_dict.get("metadata", {}) or {}
     declared_model = str(metadata.get("scan", "")).strip()
     if declared_model and declared_model != _SPURIOUS_MODEL_ID:
         logger.warning(
             "Spurious-correlation graph metadata.scan=%r does not match the "
             "pinned model %r. Proceeding with the pin; inspect_feature lookups "
-            "will resolve against gemma-2-2b's Neuronpedia source-set.",
+            "will resolve against gemma-2-2b's GemmaScope source-set.",
             declared_model, _SPURIOUS_MODEL_ID,
         )
 
@@ -178,31 +176,55 @@ def run_spurious_correlation_demo(
     else:
         concern = _DATASET_CONCERNS[dataset]
 
-    # Step 1: upload. Reuse the same `graph_*` phase labels the generate flow
-    # emits so the frontend's progress UI bindings work without changes.
-    if progress is not None:
-        progress.emit(
-            "graph_generating",
-            mode="upload",
-            modelId=str(metadata.get("scan", "")),
-            slug=str(metadata.get("slug", "")),
-        )
-    try:
-        uploaded: UploadedGraph = upload_graph_json(
-            graph_dict, api_key=np_api_key, base_url=NEURONPEDIA_BASE_URL,
-        )
-    except GraphUploadError as ex:
-        logger.exception("Spurious-correlation graph upload failed at step=%s", ex.step)
-        raise
-
-    if progress is not None:
-        progress.emit(
-            "graph_generated",
-            slug=uploaded.slug,
-            modelId=uploaded.model_id,
-            viewerUrl=uploaded.viewer_url,
-            uploaded=True,
-        )
+    # Step 1 (optional): upload to Neuronpedia. The demo skips this — feature
+    # lookups go through the public S3 bucket via inspect_features_AWS, so we
+    # don't need a registered slug. Callers who want a viewer URL can pass
+    # `upload_to_neuronpedia=True` and provide a `NEURONPEDIA_API_KEY`.
+    uploaded: UploadedGraph | None = None
+    np_api_key: str | None = None
+    if upload_to_neuronpedia:
+        np_api_key = neuronpedia_api_key or os.environ.get("NEURONPEDIA_API_KEY")
+        if not np_api_key:
+            raise RuntimeError(
+                "upload_to_neuronpedia=True requires NEURONPEDIA_API_KEY. "
+                "Set it in the environment or pass `neuronpedia_api_key=...`. "
+                "Or leave upload_to_neuronpedia=False to run purely in-process."
+            )
+        if progress is not None:
+            progress.emit(
+                "graph_generating",
+                mode="upload",
+                modelId=str(metadata.get("scan", "")),
+                slug=str(metadata.get("slug", "")),
+            )
+        try:
+            uploaded = upload_graph_json(
+                graph_dict, api_key=np_api_key, base_url=NEURONPEDIA_BASE_URL,
+            )
+        except GraphUploadError as ex:
+            logger.exception("Spurious-correlation graph upload failed at step=%s", ex.step)
+            raise
+        if progress is not None:
+            progress.emit(
+                "graph_generated",
+                slug=uploaded.slug,
+                modelId=uploaded.model_id,
+                viewerUrl=uploaded.viewer_url,
+                uploaded=True,
+            )
+    else:
+        # No upload — emit a dedicated `graph_received` phase so the user
+        # never sees "Requesting attribution graph from Neuronpedia" for a
+        # graph we already have in hand. Distinct from the upload-mode
+        # graph_generating/graph_generated pair.
+        if progress is not None:
+            slug_str = str(metadata.get("slug", ""))
+            progress.emit(
+                "graph_received",
+                modelId=str(metadata.get("scan", "")) or _SPURIOUS_MODEL_ID,
+                slug=slug_str,
+                source="upload",
+            )
 
     # Step 2: load tokenizer and adapt the JSON. Use the pinned model id for
     # the tokenizer regardless of metadata.scan so inspect_feature stays
@@ -210,7 +232,7 @@ def run_spurious_correlation_demo(
     try:
         tokenizer = load_tokenizer(_hf_repo_for(_SPURIOUS_MODEL_ID))
     except ValueError:
-        if cleanup:
+        if uploaded is not None and cleanup and np_api_key:
             _try_delete(uploaded, np_api_key)
         raise
     if progress is not None:
@@ -234,7 +256,7 @@ def run_spurious_correlation_demo(
     ctx = ToolContext(
         graph=graph,
         tokenizer=tokenizer,
-        feature_source="neuronpedia",
+        feature_source="aws_s3",
         neuronpedia_model_id=_SPURIOUS_MODEL_ID,
         neuronpedia_sae_id=_SPURIOUS_SAE_TEMPLATE,
     )
@@ -277,7 +299,7 @@ def run_spurious_correlation_demo(
             progress=progress,
         )
     finally:
-        if cleanup:
+        if uploaded is not None and cleanup and np_api_key:
             _try_delete(uploaded, np_api_key)
 
     # Score extraction is best-effort. Spurious-correlation prose typically
@@ -290,7 +312,12 @@ def run_spurious_correlation_demo(
         score = None
 
     tool_calls = result.get("tool_calls", [])
-    graph_url = build_neuronpedia_url(uploaded.viewer_url, tool_calls)
+    # Only pin the result-card's "View on Neuronpedia" URL when we actually
+    # uploaded the graph. Otherwise no slug is registered remotely, so we
+    # leave graph_url empty and the frontend will hide the link.
+    graph_url = (
+        build_neuronpedia_url(uploaded.viewer_url, tool_calls) if uploaded else ""
+    )
 
     # Step 5 (optional): LLM judge enumerates spurious vs causal features in
     # the oracle's report and returns spurious_fraction. Best-effort —
@@ -349,6 +376,9 @@ def run_spurious_correlation_demo(
     except Exception:
         circuit_svg = ""
 
+    # Slug sourcing: prefer the upload's slug when we registered remotely,
+    # else echo back the uploaded graph's metadata.slug for display.
+    local_slug = str(metadata.get("slug", "")) or ""
     payload = {
         "score": score,
         "response": result.get("response", ""),
@@ -356,14 +386,14 @@ def run_spurious_correlation_demo(
         "usage": result.get("usage", {}),
         "turns": result.get("turns", 0),
         "elapsed_seconds": result.get("elapsed_seconds", 0.0),
-        "slug": uploaded.slug,
+        "slug": uploaded.slug if uploaded else local_slug,
         "graph_url": graph_url,
-        "s3url": uploaded.s3_url,
+        "s3url": uploaded.s3_url if uploaded else "",
         "top_logit_token": top_token,
         "top_logit_prob": top_prob,
         "circuit_svg": circuit_svg,
-        "uploaded_slug": uploaded.slug,
-        "uploaded_model_id": uploaded.model_id,
+        "uploaded_slug": uploaded.slug if uploaded else None,
+        "uploaded_model_id": uploaded.model_id if uploaded else None,
         "task": "spurious-correlation",
         "dataset": dataset,
         "promptId": prompt_id,

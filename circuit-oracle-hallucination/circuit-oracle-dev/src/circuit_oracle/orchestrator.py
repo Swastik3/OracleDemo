@@ -232,7 +232,17 @@ def run_circuit_oracle(
             prog.emit("tool_called", tool=block.name, input=block.input)
             result = execute_tool(ctx, block.name, block.input)
             status = "error" if isinstance(result, dict) and "error" in result else "ok"
-            prog.emit("tool_returned", tool=block.name, status=status)
+            # Surface the inspect_feature backend ("inspect feature" = S3,
+            # "inspect feature (thru API)" = S3 miss → REST fallback,
+            # "neuronpedia" = direct REST API) on tool_returned + verbose log.
+            _source = (
+                result.get("source")
+                if block.name == "inspect_feature" and isinstance(result, dict)
+                else None
+            )
+            if verbose and _source:
+                print(f"--- {block.name} returned from source: {_source} ---")
+            prog.emit("tool_returned", tool=block.name, status=status, source=_source)
             if block.name == "build_circuit" and status == "ok":
                 _n_nodes = len(result.get("nodes") or []) if isinstance(result, dict) else 0
                 _n_edges = len(result.get("edges") or []) if isinstance(result, dict) else 0
