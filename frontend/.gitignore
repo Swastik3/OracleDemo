@@ -27,6 +27,10 @@ yarn-error.log*
 # local env files
 .env*.local
 
+# bundled probe-attribution graphs for the spurious-correlation demo
+# (multi-MB JSONs; serve from external host or LFS, not git)
+/public/spurious_examples/
+
 # vercel
 .vercel
 

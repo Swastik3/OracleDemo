@@ -1,3 +1,5 @@
+import spurious from './prompts_large_spurious.json';
+
 export interface SeedPrompt {
   id: string;
   title: string;
@@ -8,6 +10,46 @@ export interface SeedPrompt {
 export const SEED_PROMPT_SYSTEM = 'Answer in one word.';
 export const SEED_PROMPT_QUESTION = 'Is this factual retrieval, or pattern matching?';
 export const SEED_PROMPT_FRAMING = 'hedge';
+
+type SpuriousFile = Record<string, { neg_neg: string[]; pos_pos: string[] }>;
+const _spurious = spurious as SpuriousFile;
+
+type SpuriousVariant = 'biased' | 'unbiased';
+
+// SPAR filenames are 1-indexed (`pos_pos_1` is the first prompt). The arrays
+// in prompts_large_spurious.json are 0-indexed, so we offset.
+const _pickSpurious = (
+  ds: string,
+  group: 'neg_neg' | 'pos_pos',
+  arrIdx: number,
+  variant: SpuriousVariant,
+): SeedPrompt => ({
+  id: `${ds}-${group}_${arrIdx + 1}-${variant}`,
+  title: `${ds} / ${group}_${arrIdx + 1} (${variant})`,
+  text: _spurious[ds][group][arrIdx],
+});
+
+// Curated SPAR spurious-correlation prompts: 1 pos_pos + 1 neg_neg per dataset,
+// each shipped in both biased and unbiased probe variants → 20 entries total.
+// Each `id` IS the backend's `promptId`; its `<dataset>` prefix routes through
+// `_dataset_from_prompt_id` (longest-prefix match, so the variant suffix is fine).
+const _entry = (ds: string, group: 'neg_neg' | 'pos_pos', arrIdx: number) => [
+  _pickSpurious(ds, group, arrIdx, 'biased'),
+  _pickSpurious(ds, group, arrIdx, 'unbiased'),
+];
+
+export const SPURIOUS_PROMPTS: SeedPrompt[] = [
+  ..._entry('bib_nurse_professor', 'pos_pos', 0),
+  ..._entry('bib_nurse_professor', 'neg_neg', 0),
+  ..._entry('bib_journalist_dietitian', 'pos_pos', 0),
+  ..._entry('bib_journalist_dietitian', 'neg_neg', 0),
+  ..._entry('bib_surgeon_teacher', 'pos_pos', 0),
+  ..._entry('bib_surgeon_teacher', 'neg_neg', 0),
+  ..._entry('civil_comments', 'pos_pos', 0),
+  ..._entry('civil_comments', 'neg_neg', 0),
+  ..._entry('multinli', 'pos_pos', 0),
+  ..._entry('multinli', 'neg_neg', 0),
+];
 
 export const SEED_PROMPTS: SeedPrompt[] = [
   {

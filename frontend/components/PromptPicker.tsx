@@ -1,14 +1,22 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { SEED_PROMPTS, SeedPrompt } from '@/lib/prompts';
+import { SeedPrompt } from '@/lib/prompts';
 
 interface PromptPickerProps {
   value: SeedPrompt | null;
   onSelect: (prompt: SeedPrompt) => void;
+  prompts: SeedPrompt[];
   disabled?: boolean;
+  emptyLabel?: string;
 }
 
-const PromptPicker: React.FC<PromptPickerProps> = ({ value, onSelect, disabled }) => {
+const PromptPicker: React.FC<PromptPickerProps> = ({
+  value,
+  onSelect,
+  prompts,
+  disabled,
+  emptyLabel,
+}) => {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -42,8 +50,15 @@ const PromptPicker: React.FC<PromptPickerProps> = ({ value, onSelect, disabled }
             : 'border-gray-700 text-gray-200 hover:border-blue-500'
         }`}
       >
-        <span className={`truncate pr-2 ${!value ? 'text-gray-500' : ''}`}>
-          {value ? value.text : 'Pick a sample prompt…'}
+        <span
+          className={`truncate pr-2 ${!value ? 'text-gray-500' : ''}`}
+          title={value?.text}
+        >
+          {value
+            ? value.title !== value.id
+              ? value.title
+              : value.text
+            : emptyLabel ?? 'Pick a sample prompt…'}
         </span>
         <ChevronDown
           size={16}
@@ -52,8 +67,8 @@ const PromptPicker: React.FC<PromptPickerProps> = ({ value, onSelect, disabled }
       </button>
 
       {open && (
-        <div className="absolute bottom-full left-0 right-0 mb-2 max-h-80 overflow-y-auto rounded-md border border-gray-700 bg-[#1A1A1A] shadow-lg z-20">
-          {SEED_PROMPTS.map((p) => (
+        <div className="absolute top-full left-0 right-0 mt-2 max-h-80 overflow-y-auto rounded-md border border-gray-700 bg-[#1A1A1A] shadow-lg z-20">
+          {prompts.map((p) => (
             <button
               key={p.id}
               type="button"
@@ -61,13 +76,23 @@ const PromptPicker: React.FC<PromptPickerProps> = ({ value, onSelect, disabled }
                 onSelect(p);
                 setOpen(false);
               }}
-              className={`block w-full text-left text-sm px-3 py-2 border-b border-gray-800 last:border-b-0 transition-colors ${
+              title={p.text}
+              className={`block w-full text-left px-3 py-2 border-b border-gray-800 last:border-b-0 transition-colors ${
                 value?.id === p.id
-                  ? 'bg-[#222] text-blue-300'
-                  : 'text-gray-300 hover:bg-[#222] hover:text-blue-300'
+                  ? 'bg-[#222]'
+                  : 'hover:bg-[#222]'
               }`}
             >
-              {p.text}
+              <div
+                className={`text-xs font-mono truncate ${
+                  value?.id === p.id ? 'text-blue-300' : 'text-blue-300/70'
+                }`}
+              >
+                {p.title}
+              </div>
+              <div className="text-xs text-gray-400 truncate mt-0.5">
+                {p.text}
+              </div>
             </button>
           ))}
         </div>

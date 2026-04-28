@@ -5,12 +5,14 @@ import './globals.css';
 import { useState, useRef, useEffect, useCallback } from 'react';
 import ChatMessages from '@/components/ChatMessages';
 import InputForm from '@/components/InputForm';
+import OracleConfigPanel from '@/components/OracleConfigPanel';
 import { socketService } from '@/lib/WebSocketService';
 import {
   OracleEvent,
   OracleResultPayload,
   OracleErrorPayload,
 } from '@/lib/oracleEvents';
+import { DEFAULT_ORACLE_CONFIG, OracleConfig } from '@/lib/oracleConfig';
 
 export type ChatItem =
   | { kind: 'user'; runId: string; prompt: string }
@@ -27,6 +29,7 @@ export type ChatItem =
 export default function Home() {
   const [items, setItems] = useState<ChatItem[]>([]);
   const [activeRunId, setActiveRunId] = useState<string | null>(null);
+  const [config, setConfig] = useState<OracleConfig>(DEFAULT_ORACLE_CONFIG);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
@@ -38,11 +41,11 @@ export default function Home() {
     scrollToBottom();
   }, [items]);
 
-  const handleSubmit = useCallback((prompt: string, runId: string) => {
+  const handleSubmit = useCallback((label: string, runId: string) => {
     const now = Date.now();
     setItems((prev) => [
       ...prev,
-      { kind: 'user', runId, prompt },
+      { kind: 'user', runId, prompt: label },
       { kind: 'progress', runId, events: [], status: 'running', startedAt: now },
     ]);
     setActiveRunId(runId);
@@ -98,6 +101,8 @@ export default function Home() {
     };
   }, []);
 
+  const isRunActive = activeRunId !== null;
+
   return (
     <div className="flex min-h-screen bg-[#0A0A0A] text-gray-100 justify-center">
       <div className="flex flex-col p-4 max-w-5xl w-4/5">
@@ -109,10 +114,17 @@ export default function Home() {
         <ChatMessages items={items} messagesEndRef={messagesEndRef} />
 
         <InputForm
+          config={config}
           onSubmit={handleSubmit}
-          isRunActive={activeRunId !== null}
+          isRunActive={isRunActive}
         />
       </div>
+
+      <OracleConfigPanel
+        config={config}
+        onChange={setConfig}
+        disabled={isRunActive}
+      />
     </div>
   );
 }
