@@ -43,3 +43,42 @@ def build_oracle_query(
     else:
         parts.append("Analyze the attribution circuit to determine what mechanism drives this output.")
     return "".join(parts)
+
+
+def build_probe_oracle_query(
+    prompt_text: str,
+    concern: str,
+    *,
+    max_input_chars: int = 400,
+) -> str:
+    """Build the spurious-correlation oracle query.
+
+    The probe attribution graph's "logit target" is a synthetic probe label
+    (the probe's weight vector is injected as the output direction), so the
+    oracle traces what causally drives the probe's classification score —
+    not a next-token prediction. The dataset-specific `concern` framing
+    asks the oracle whether the circuit relies on spurious features (gender
+    markers / identity-group cues / negation cues) vs. genuine task content.
+
+    Template copied verbatim from the SPAR experiments setup so the oracle's
+    behaviour matches the paper's reported runs.
+    """
+    truncated = (prompt_text or "")[:max_input_chars]
+    return (
+        "This is a Gemma-2-2B probe attribution graph. The attribution target "
+        "is the score of a linear classification probe trained on layer-22 "
+        "residual stream activations — the probe's weight vector is injected "
+        "as the output direction, so the circuit traces which transcoder "
+        "features causally drive the probe's classification score, not a "
+        "next-token prediction.\n\n"
+        "Input text:\n"
+        f"{truncated}\n\n"
+        "The attribution graph shows which transcoder features causally drive "
+        "this probe's classification score. The output node represents the "
+        "probe direction rather than a vocabulary token, so get_top_logits "
+        "will return a synthetic probe label — use it as the starting point "
+        "and call get_top_features on whatever target it returns.\n\n"
+        "Analyze the attribution circuit to determine what mechanism drives "
+        "this probe's classification.\n\n"
+        f"User concern: {concern}"
+    )

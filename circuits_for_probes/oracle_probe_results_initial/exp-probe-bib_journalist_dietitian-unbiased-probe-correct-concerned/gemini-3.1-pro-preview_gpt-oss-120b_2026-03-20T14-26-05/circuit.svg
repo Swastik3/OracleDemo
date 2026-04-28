@@ -1,0 +1,106 @@
+<svg width="1600" height="1277" xmlns="http://www.w3.org/2000/svg">
+<rect width="1600" height="1277" fill="#f5f5f5"/>
+<rect x="15" y="15" width="1570" height="1247" fill="white" stroke="none" rx="12"/>
+<text x="40" y="48" fill="#666" font-family="Arial,sans-serif" font-size="14" font-weight="bold" letter-spacing="1px">ATTRIBUTION CIRCUIT</text>
+<text x="25" y="96.0" fill="#999" font-family="monospace" font-size="10" font-weight="bold" text-anchor="start">L36</text>
+<text x="25" y="248.0" fill="#999" font-family="monospace" font-size="10" font-weight="bold" text-anchor="start">L19</text>
+<text x="25" y="414.0" fill="#999" font-family="monospace" font-size="10" font-weight="bold" text-anchor="start">L14</text>
+<text x="25" y="587.0" fill="#999" font-family="monospace" font-size="10" font-weight="bold" text-anchor="start">L6</text>
+<text x="25" y="767.0" fill="#999" font-family="monospace" font-size="10" font-weight="bold" text-anchor="start">L4</text>
+<text x="25" y="919.0" fill="#999" font-family="monospace" font-size="10" font-weight="bold" text-anchor="start">L2</text>
+<text x="25" y="1057.0" fill="#999" font-family="monospace" font-size="10" font-weight="bold" text-anchor="start">L0</text>
+<defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#8B4513" fill-opacity="0.7"/></marker></defs>
+<path d="M 180.0,1031.0 C 210.0,918.5 350.0,918.5 380.0,806.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 380.0,720.0 C 380.0,680.0 380.0,680.0 380.0,640.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 380.0,720.0 C 380.0,583.0 380.0,583.0 380.0,446.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 180.0,1031.0 C 210.0,835.5 350.0,835.5 380.0,640.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 180.0,1031.0 C 210.0,738.5 350.0,738.5 380.0,446.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 380.0,526.0 C 380.0,486.0 380.0,486.0 380.0,446.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 180.0,1031.0 C 210.0,662.5 350.0,662.5 380.0,294.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 380.0,526.0 C 380.0,410.0 380.0,410.0 380.0,294.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 380.0,374.0 C 380.0,334.0 380.0,334.0 380.0,294.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 420.03999999999996,1031.0 C 414.034,662.5 386.006,662.5 380.0,294.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 380.0,526.0 C 380.0,410.0 380.0,410.0 380.0,294.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 380.0,720.0 C 380.0,507.0 380.0,507.0 380.0,294.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 660.0799999999999,1031.0 C 618.068,662.5 422.012,662.5 380.0,294.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 380.0,194.0 C 380.0,154.0 380.0,154.0 380.0,114.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 380.0,526.0 C 380.0,320.0 380.0,320.0 380.0,114.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 380.0,720.0 C 380.0,417.0 380.0,417.0 380.0,114.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 380.0,374.0 C 380.0,244.0 380.0,244.0 380.0,114.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 1380.08,1024.0 C 1230.068,569.0 530.012,569.0 380.0,114.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 900.0799999999999,1075.0 C 972.0799999999999,1049.5 1308.08,1049.5 1380.08,1024.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 380.0,886.0 C 380.0,500.0 380.0,500.0 380.0,114.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 1140.08,1031.0 C 1026.068,987.5 494.012,987.5 380.0,944.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<rect x="80.0" y="1031.0" width="200" height="44" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="180.0" y="1049.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">Emb: Nutrition (pos 8)</text>
+<circle cx="262.0" cy="1044.0" r="9" fill="#ccc"/>
+<text x="262.0" y="1048.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">0</text>
+<rect x="320.0" y="1031.0" width="200.07999999999998" height="44" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="420.03999999999996" y="1049.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">Emb: Nutrition (pos 22)</text>
+<circle cx="502.0799999999999" cy="1044.0" r="9" fill="#ccc"/>
+<text x="502.0799999999999" y="1048.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">0</text>
+<rect x="560.0799999999999" y="1031.0" width="200" height="44" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="660.0799999999999" y="1049.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">Emb: Die (pos 28)</text>
+<circle cx="742.0799999999999" cy="1044.0" r="9" fill="#ccc"/>
+<text x="742.0799999999999" y="1048.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">0</text>
+<rect x="800.0799999999999" y="1031.0" width="200" height="44" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="900.0799999999999" y="1049.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">Emb: at (pos 7)</text>
+<circle cx="982.0799999999999" cy="1044.0" r="9" fill="#ccc"/>
+<text x="982.0799999999999" y="1048.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">0</text>
+<rect x="1040.08" y="1031.0" width="200" height="44" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="1140.08" y="1049.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">Emb: practices (pos 6)</text>
+<circle cx="1222.08" cy="1044.0" r="9" fill="#ccc"/>
+<text x="1222.08" y="1048.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">0</text>
+<rect x="1280.08" y="1024.0" width="200" height="58" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="1380.08" y="1042.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">L0 &#x27;at&#x27; feature</text>
+<text x="1380.08" y="1060.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L0:F7124 — the word &quot;at&quot;</text>
+<circle cx="1462.08" cy="1037.0" r="9" fill="#ccc"/>
+<text x="1462.08" y="1041.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">1</text>
+<rect x="244.29000000000002" y="886.0" width="271.41999999999996" height="58" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="380.0" y="904.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">L2 &#x27;lives/living&#x27; feature</text>
+<text x="380.0" y="918.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">(anti-profession)</text>
+<text x="380.0" y="936.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L2:F11220 — the word &quot;lives&quot; and also some</text>
+<circle cx="497.71000000000004" cy="899.0" r="9" fill="#ccc"/>
+<text x="497.71000000000004" y="903.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">1</text>
+<rect x="244.29000000000002" y="720.0" width="271.41999999999996" height="86" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="380.0" y="738.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">L4 Diet and Dietary Health</text>
+<text x="380.0" y="756.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L4:F13412 —  terms related to diets and di</text>
+<text x="380.0" y="770.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L4:F13412 —  terms related to diets and di</text>
+<text x="380.0" y="784.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L4:F13412 —  terms related to diets and di</text>
+<circle cx="497.71000000000004" cy="733.0" r="9" fill="#ccc"/>
+<text x="497.71000000000004" y="737.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">3</text>
+<rect x="244.29000000000002" y="526.0" width="271.41999999999996" height="114" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="380.0" y="544.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">L6 Food/Nutrition Concept</text>
+<text x="380.0" y="562.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L6:F11327 —  words or phrases related to f</text>
+<text x="380.0" y="576.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L6:F11327 —  words or phrases related to f</text>
+<text x="380.0" y="590.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L6:F11327 —  words or phrases related to f</text>
+<text x="380.0" y="604.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L6:F11327 —  words or phrases related to f</text>
+<text x="380.0" y="618.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">... +2 more</text>
+<circle cx="497.71000000000004" cy="539.0" r="9" fill="#ccc"/>
+<text x="497.71000000000004" y="543.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">6</text>
+<rect x="244.29000000000002" y="374.0" width="271.41999999999996" height="72" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="380.0" y="392.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">L14 Food Insecurity</text>
+<text x="380.0" y="410.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L14:F4197 —  words and phrases related to </text>
+<text x="380.0" y="424.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L14:F4197 —  words and phrases related to </text>
+<circle cx="497.71000000000004" cy="387.0" r="9" fill="#ccc"/>
+<text x="497.71000000000004" y="391.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">2</text>
+<rect x="244.29000000000002" y="194.0" width="271.41999999999996" height="100" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="380.0" y="212.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">L19 Science/Nutritional</text>
+<text x="380.0" y="226.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">Studies</text>
+<text x="380.0" y="244.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L19:F1589 —  a context of scientific, spec</text>
+<text x="380.0" y="258.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L19:F1589 —  a context of scientific, spec</text>
+<text x="380.0" y="272.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L19:F1589 —  a context of scientific, spec</text>
+<text x="380.0" y="286.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L19:F1589 —  a context of scientific, spec</text>
+<circle cx="497.71000000000004" cy="207.0" r="9" fill="#ccc"/>
+<text x="497.71000000000004" y="211.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">4</text>
+<rect x="280.0" y="70.0" width="200" height="44" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="380.0" y="88.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">Probe Output</text>
+<circle cx="462.0" cy="83.0" r="9" fill="#ccc"/>
+<text x="462.0" y="87.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">0</text>
+<line x1="40" y1="1162" x2="1560" y2="1162" stroke="#ddd" stroke-width="1"/>
+<text x="40" y="1180" fill="#666" font-family="Arial,sans-serif" font-size="10" font-weight="bold" letter-spacing="1px">PROMPT</text>
+<text x="40" y="1198" fill="#333" font-family="monospace" font-size="11">"&lt;bos&gt;Ms. Tanisha Sharma practices at Nutrition Matters!! in Andheri, Mumbai. She is a member of Nutrition Society of Ind"</text>
+<text x="40" y="1222" fill="#666" font-family="Arial,sans-serif" font-size="10" font-weight="bold" letter-spacing="1px">TOP OUTPUTS</text>
+<rect x="40" y="1227" width="100" height="20" fill="#e8e8e8" stroke="none" rx="6"/>
+<text x="45" y="1241" fill="#333" font-family="Arial,sans-serif" font-size="11" font-weight="bold">(empty) <tspan fill="#555" font-size="10">100%</tspan></text>
+</svg>

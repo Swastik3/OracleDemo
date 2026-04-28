@@ -38,9 +38,14 @@ from flask_socketio import SocketIO, emit
 # that need keys early see them.
 load_dotenv()
 
-from .hallucination_demo import DemoConfig, run_hallucination_demo  # noqa: E402
+from .hallucination_demo import (  # noqa: E402
+    DemoConfig,
+    run_hallucination_demo,
+    run_oracle_from_uploaded_graph,
+)
 from .progress import ProgressReporter  # noqa: E402
 from .saving import compute_cost  # noqa: E402
+from .spurious_demo import run_spurious_correlation_demo  # noqa: E402
 
 
 logging.basicConfig(
@@ -102,20 +107,122 @@ def _on_query(data):
 
 
 def _dispatch_oracle(data):
+    """Route a `run_oracle` event to the correct background task based on the
+    new payload shape: `{runId, task, model, promptId, graph, graphFileName}`.
+
+    Dispatch rules:
+      - task == "hallucination", graph absent → run_hallucination_demo(prompt)
+      - task == "hallucination", graph present → run_oracle_from_uploaded_graph
+      - task == "spurious-correlation" → run_spurious_correlation_demo (graph required)
+      - default task is "hallucination" so legacy `{runId, prompt}` payloads still work.
+    """
     sid = request.sid
     data = data or {}
     run_id = data.get("runId") or data.get("queryId") or f"run-{uuid.uuid4().hex[:12]}"
-    prompt = data.get("prompt") or data.get("query") or ""
+    task = (data.get("task") or "hallucination").lower()
+    prompt_id = data.get("promptId")
+    graph = data.get("graph") or data.get("graphJson")
+    legacy_prompt = data.get("prompt") or data.get("query") or ""
 
-    if not prompt.strip():
-        emit("oracle_error", {"runId": run_id, "message": "No prompt provided"})
+    if task == "hallucination":
+        if graph:
+            emit(
+                "query_processing",
+                {"queryId": run_id, "runId": run_id, "status": "processing"},
+            )
+            logger.info(
+                "Starting hallucination upload-oracle run %s for sid=%s slug=%s",
+                run_id, sid,
+                (graph.get("metadata", {}) or {}).get("slug", "<unknown>")
+                if isinstance(graph, dict) else "<raw-string>",
+            )
+            socketio.start_background_task(
+                _run_oracle_uploaded, sid, run_id, graph, None,
+            )
+            return
+
+        if not legacy_prompt.strip():
+            emit("oracle_error", {"runId": run_id, "message": "No prompt provided"})
+            return
+        emit(
+            "query_processing",
+            {"queryId": run_id, "runId": run_id, "status": "processing"},
+        )
+        logger.info(
+            "Starting hallucination oracle run %s for sid=%s prompt=%r",
+            run_id, sid, legacy_prompt[:80],
+        )
+        socketio.start_background_task(_run_oracle, sid, run_id, legacy_prompt)
         return
 
-    # Keep query_processing for any legacy chat UI; the new oracle-first UI
-    # drives its own running state off the first oracle_event.
-    emit("query_processing", {"queryId": run_id, "runId": run_id, "status": "processing"})
-    logger.info("Starting oracle run %s for sid=%s prompt=%r", run_id, sid, prompt[:80])
-    socketio.start_background_task(_run_oracle, sid, run_id, prompt)
+    if task == "spurious-correlation" or task == "spurious_correlation":
+        if not graph:
+            emit(
+                "oracle_error",
+                {"runId": run_id, "message": "graph required for spurious-correlation"},
+            )
+            return
+        if not prompt_id:
+            emit(
+                "oracle_error",
+                {"runId": run_id, "message": "promptId required for spurious-correlation"},
+            )
+            return
+        emit(
+            "query_processing",
+            {"queryId": run_id, "runId": run_id, "status": "processing"},
+        )
+        logger.info(
+            "Starting spurious-correlation oracle run %s for sid=%s promptId=%s slug=%s",
+            run_id, sid, prompt_id,
+            (graph.get("metadata", {}) or {}).get("slug", "<unknown>")
+            if isinstance(graph, dict) else "<raw-string>",
+        )
+        socketio.start_background_task(
+            _run_oracle_spurious, sid, run_id, graph, prompt_id,
+        )
+        return
+
+    emit("oracle_error", {"runId": run_id, "message": f"unknown task: {task}"})
+
+
+@socketio.on("run_oracle_with_uploaded_graph")
+def _on_run_oracle_with_uploaded_graph(data):
+    """User-uploaded-graph entry point.
+
+    Frontend payload: `{runId, graphJson, question?}`. `graphJson` is the
+    full attribution-graph dict (already parsed client-side); `question` is
+    an optional follow-up appended to the oracle query.
+    """
+    sid = request.sid
+    data = data or {}
+    run_id = data.get("runId") or f"run-{uuid.uuid4().hex[:12]}"
+    graph_json = data.get("graphJson") or data.get("graph_json")
+    question = data.get("question") or None
+
+    if not graph_json:
+        emit("oracle_error", {"runId": run_id, "message": "No graphJson provided"})
+        return
+    if not isinstance(graph_json, (dict, str)):
+        emit(
+            "oracle_error",
+            {"runId": run_id, "message": "graphJson must be a JSON object or string"},
+        )
+        return
+
+    emit(
+        "query_processing",
+        {"queryId": run_id, "runId": run_id, "status": "processing"},
+    )
+    logger.info(
+        "Starting upload-oracle run %s for sid=%s slug=%s",
+        run_id, sid,
+        (graph_json.get("metadata", {}) or {}).get("slug", "<unknown>")
+        if isinstance(graph_json, dict) else "<raw-string>",
+    )
+    socketio.start_background_task(
+        _run_oracle_uploaded, sid, run_id, graph_json, question,
+    )
 
 
 def _run_oracle(sid: str, run_id: str, prompt: str) -> None:
@@ -163,6 +270,123 @@ def _run_oracle(sid: str, run_id: str, prompt: str) -> None:
         socketio.emit("oracle_error", {"runId": run_id, "message": str(e)}, room=sid)
         # Legacy alias — harmless, kept for any remaining listeners.
         socketio.emit("query_error", {"queryId": run_id, "runId": run_id, "error": str(e)}, room=sid)
+
+
+def _run_oracle_uploaded(sid: str, run_id: str, graph_json, question) -> None:
+    """Background task: run the oracle against a user-uploaded graph.
+
+    Mirrors `_run_oracle` exactly except for the underlying entry point.
+    Emits the same `oracle_event` / `oracle_result` / `oracle_error` shapes
+    so the frontend doesn't need a separate handler tree.
+    """
+    def push(evt: dict) -> None:
+        socketio.emit("oracle_event", evt, room=sid)
+
+    reporter = ProgressReporter(callback=push, run_id=run_id)
+    try:
+        result = run_oracle_from_uploaded_graph(
+            graph_json, question=question, progress=reporter,
+        )
+        payload = _to_result_payload(run_id, result)
+        socketio.emit("oracle_result", payload, room=sid)
+        socketio.emit(
+            "query_result",
+            {
+                "queryId": run_id,
+                "runId": run_id,
+                "status": "completed",
+                "answer": result.get("response", ""),
+            },
+            room=sid,
+        )
+        logger.info(
+            "Upload-oracle run %s complete: score=%s prediction=%s turns=%s",
+            run_id, payload.get("score"), payload.get("prediction"),
+            result.get("turns"),
+        )
+    except Exception as e:  # noqa: BLE001
+        logger.exception("Upload-oracle run %s failed", run_id)
+        socketio.emit(
+            "oracle_event",
+            {
+                "phase": "oracle_finished",
+                "ts": time.time(),
+                "runId": run_id,
+                "meta": {"error": str(e)},
+            },
+            room=sid,
+        )
+        socketio.emit("oracle_error", {"runId": run_id, "message": str(e)}, room=sid)
+        socketio.emit(
+            "query_error",
+            {"queryId": run_id, "runId": run_id, "error": str(e)},
+            room=sid,
+        )
+
+
+def _run_oracle_spurious(sid: str, run_id: str, graph_json, prompt_id: str) -> None:
+    """Background task: run the oracle in spurious-correlation mode.
+
+    Mirrors `_run_oracle_uploaded` exactly except for the underlying entry
+    point. Emits the same `oracle_event` / `oracle_result` / `oracle_error`
+    shapes so the frontend reuses its existing handler tree.
+    """
+    def push(evt: dict) -> None:
+        socketio.emit("oracle_event", evt, room=sid)
+
+    reporter = ProgressReporter(callback=push, run_id=run_id)
+    try:
+        result = run_spurious_correlation_demo(
+            graph_json, prompt_id, progress=reporter,
+        )
+        payload = _to_result_payload(run_id, result)
+        # Surface the dataset routing decision and task tag so the frontend
+        # can render a different result-card variant if it wants to.
+        payload["task"] = result.get("task", "spurious-correlation")
+        payload["dataset"] = result.get("dataset")
+        payload["promptId"] = result.get("promptId", prompt_id)
+        # LLM judge output (spurious_fraction, dominant, named feature lists).
+        # `judge` may be absent if the user passed run_judge=False or the call
+        # short-circuited before judging — frontend should treat it as optional.
+        if "judge" in result:
+            payload["judge"] = result["judge"]
+        if "spurious_fraction" in result:
+            payload["spuriousFraction"] = result["spurious_fraction"]
+        if "judge_dominant" in result:
+            payload["judgeDominant"] = result["judge_dominant"]
+        socketio.emit("oracle_result", payload, room=sid)
+        socketio.emit(
+            "query_result",
+            {
+                "queryId": run_id,
+                "runId": run_id,
+                "status": "completed",
+                "answer": result.get("response", ""),
+            },
+            room=sid,
+        )
+        logger.info(
+            "Spurious-correlation oracle run %s complete: dataset=%s turns=%s",
+            run_id, result.get("dataset"), result.get("turns"),
+        )
+    except Exception as e:  # noqa: BLE001
+        logger.exception("Spurious-correlation oracle run %s failed", run_id)
+        socketio.emit(
+            "oracle_event",
+            {
+                "phase": "oracle_finished",
+                "ts": time.time(),
+                "runId": run_id,
+                "meta": {"error": str(e)},
+            },
+            room=sid,
+        )
+        socketio.emit("oracle_error", {"runId": run_id, "message": str(e)}, room=sid)
+        socketio.emit(
+            "query_error",
+            {"queryId": run_id, "runId": run_id, "error": str(e)},
+            room=sid,
+        )
 
 
 def _to_result_payload(run_id: str, result: dict) -> dict:

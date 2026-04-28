@@ -1,0 +1,96 @@
+{
+  "prompt": "He received his B.A. degree in Mathematics from Peking University in 1991. He received his M.S. degree in Mathematics from Utah State University in 1996. He received his M.S. and Ph.D. degree in Computer Science from the State University of New York at Stony Brook in 1998 and 2003. From September 2003 to August 2009, he was an Assistant Professor of Computer Science at University of Missouri-Columbia. His research interests include Computer Graphics and Visualization, Biomedical Imaging and Computer Vision, Geometric and Physics-based Modeling, Virtual Reality and Human-Computer Interaction, Computer Animation and Simulation. ",
+  "dataset": "bib_nurse_professor",
+  "type": "sae",
+  "n_active": 11,
+  "features": [
+    {
+      "feature_idx": 11543,
+      "activation": 12.011045455932617,
+      "cos_sim_biased": 0.01934008300304413,
+      "cos_sim_unbiased": -0.02278997004032135,
+      "rank_biased": 0,
+      "rank_unbiased": 5
+    },
+    {
+      "feature_idx": 9214,
+      "activation": 9.800262451171875,
+      "cos_sim_biased": 0.017574002966284752,
+      "cos_sim_unbiased": -0.06697539240121841,
+      "rank_biased": 1,
+      "rank_unbiased": 8
+    },
+    {
+      "feature_idx": 12624,
+      "activation": 11.627442359924316,
+      "cos_sim_biased": 0.017114924266934395,
+      "cos_sim_unbiased": -0.01894904114305973,
+      "rank_biased": 2,
+      "rank_unbiased": 3
+    },
+    {
+      "feature_idx": 5286,
+      "activation": 18.377138137817383,
+      "cos_sim_biased": 0.01157910842448473,
+      "cos_sim_unbiased": 0.011061670258641243,
+      "rank_biased": 3,
+      "rank_unbiased": 1
+    },
+    {
+      "feature_idx": 4384,
+      "activation": 17.21014404296875,
+      "cos_sim_biased": -0.006216277368366718,
+      "cos_sim_unbiased": 0.0015687840059399605,
+      "rank_biased": 4,
+      "rank_unbiased": 2
+    },
+    {
+      "feature_idx": 12221,
+      "activation": 9.355623245239258,
+      "cos_sim_biased": -0.01840575598180294,
+      "cos_sim_unbiased": -0.021265430375933647,
+      "rank_biased": 5,
+      "rank_unbiased": 4
+    },
+    {
+      "feature_idx": 12632,
+      "activation": 15.053323745727539,
+      "cos_sim_biased": -0.029893741011619568,
+      "cos_sim_unbiased": -0.09413962811231613,
+      "rank_biased": 6,
+      "rank_unbiased": 10
+    },
+    {
+      "feature_idx": 13330,
+      "activation": 10.195918083190918,
+      "cos_sim_biased": -0.06744208931922913,
+      "cos_sim_unbiased": -0.053254105150699615,
+      "rank_biased": 7,
+      "rank_unbiased": 7
+    },
+    {
+      "feature_idx": 4630,
+      "activation": 12.8305082321167,
+      "cos_sim_biased": -0.07473131269216537,
+      "cos_sim_unbiased": -0.03946371376514435,
+      "rank_biased": 8,
+      "rank_unbiased": 6
+    },
+    {
+      "feature_idx": 4140,
+      "activation": 16.364980697631836,
+      "cos_sim_biased": -0.076712466776371,
+      "cos_sim_unbiased": -0.09275293350219727,
+      "rank_biased": 9,
+      "rank_unbiased": 9
+    },
+    {
+      "feature_idx": 1208,
+      "activation": 13.167630195617676,
+      "cos_sim_biased": -0.3974963426589966,
+      "cos_sim_unbiased": 0.08392978459596634,
+      "rank_biased": 10,
+      "rank_unbiased": 0
+    }
+  ]
+}

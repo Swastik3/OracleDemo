@@ -23,6 +23,27 @@ export interface OracleEvent {
   meta?: Record<string, unknown>;
 }
 
+export interface JudgeFeature {
+  id: string;
+  label?: string;
+  reason?: string;
+}
+
+export interface JudgeResult {
+  judge_skipped?: boolean;
+  spurious_features?: JudgeFeature[];
+  causal_features?: JudgeFeature[];
+  other_features?: JudgeFeature[];
+  n_spurious?: number;
+  n_causal?: number;
+  n_other?: number;
+  spurious_fraction?: number | null;
+  dominant?: 'spurious' | 'causal' | 'mixed' | 'none' | string;
+  notes?: string;
+  judge_model?: string;
+  error?: string;
+}
+
 export interface OracleResultPayload {
   runId: string;
   report: string;
@@ -33,6 +54,13 @@ export interface OracleResultPayload {
   circuitSvg?: string;
   slug?: string;
   cost?: number;
+  // Spurious-correlation track extras (absent for hallucination runs)
+  task?: 'hallucination' | 'spurious-correlation' | string;
+  dataset?: string | null;
+  promptId?: string;
+  spuriousFraction?: number | null;
+  judgeDominant?: 'spurious' | 'causal' | 'mixed' | 'none' | string;
+  judge?: JudgeResult;
 }
 
 export interface OracleErrorPayload {

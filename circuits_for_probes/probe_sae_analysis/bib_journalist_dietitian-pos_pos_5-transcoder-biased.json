@@ -1,0 +1,1092 @@
+{
+  "input_file": "probe_plt_features/bib_journalist_dietitian-pos_pos_5-transcoder.json",
+  "dataset": "bib_journalist_dietitian",
+  "type": "transcoder",
+  "prompt": "Her areas of expertise include sports nutrition, weight management and disordered eating. She is a spokesperson for the Academy of Nutrition and Dietetics, and works as a consultant to the Carnegie Melon University Athletic Department and Student Health Services. Heather enjoys a very active and fulfilling life in Pittsburgh with her three children. As a parent of boys with special needs and early health and development disorders, she knows firsthand how challenging it can be to stay positive, healthy and active while managing a family. She enjoys traveling, running, CrossFit and new adventures. Order Heather's book on Amazon or visit her website at Nutrition CheckUp.",
+  "ranking": "biased",
+  "top_n": 20,
+  "model": "minimax/minimax-m2.7",
+  "features_inspected": [
+    {
+      "feature_idx": 8140,
+      "activation": 48.24385070800781,
+      "cos_sim_biased": 0.21914294362068176,
+      "cos_sim_unbiased": -0.0377507284283638,
+      "rank_biased": 0,
+      "rank_unbiased": 297,
+      "neuronpedia": {
+        "feature_idx": 8140,
+        "label": " words or phrases associated with storytelling for example, character names, professions, and plot elements",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581they\u2581need\u2581to\u2581succeed\u2581in\u2581school;\u2581Adrian\u2581Brooks,\u2581a\u2581Bronx\u2581teacher\u2581dedicated\u2581to\u2581improving\u2581communication\u2581between\u2581parents\u2581and\u2581teachers;\u2581and\u2581Sherry\u2581Branch,\u2581a\u2581Queens\u2581school\u2581nurse\u2581who\u2581also\u2581teaches\u2581kids\u2581about\u2581",
+            "max_activation": 533.04,
+            "max_token": "\u2581in"
+          },
+          {
+            "text_snippet": "\u2581they\u2581need\u2581to\u2581succeed\u2581in\u2581school;\u2581Adrian\u2581Brooks,\u2581a\u2581Bronx\u2581teacher\u2581dedicated\u2581to\u2581improving\u2581communication\u2581between\u2581parents\u2581and\u2581teachers;\u2581and\u2581Sherry\u2581Branch,\u2581a\u2581Queens\u2581school\u2581nurse\u2581who\u2581also\u2581teaches\u2581kids\u2581about\u2581",
+            "max_activation": 533.04,
+            "max_token": "\u2581in"
+          },
+          {
+            "text_snippet": "\u2581they\u2581need\u2581to\u2581succeed\u2581in\u2581school;\u2581Adrian\u2581Brooks,\u2581a\u2581Bronx\u2581teacher\u2581dedicated\u2581to\u2581improving\u2581communication\u2581between\u2581parents\u2581and\u2581teachers;\u2581and\u2581Sherry\u2581Branch,\u2581a\u2581Queens\u2581school\u2581nurse\u2581who\u2581also\u2581teaches\u2581kids\u2581about\u2581",
+            "max_activation": 533.04,
+            "max_token": "\u2581in"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581her",
+          "her",
+          "\u2581hers",
+          "Her",
+          "\u2581hennes",
+          "\u2581\u0435\u0435",
+          "\u5979\u7684",
+          "\u2581Her",
+          "\u2581\u0435\u0451",
+          "\u2581HER"
+        ],
+        "suppressed_tokens": [
+          "\u2581R\u00e9ponses",
+          "\u0411\u0438\u043b\u0433\u0430\u043b\u0434\u0430\u0445\u0430\u0440\u0448",
+          "istoitu",
+          "AutoScaleMode",
+          "\u2581him\u017felf",
+          "\u2581surla",
+          "\u062d\u064a\u0627\u062a\u0647",
+          "His",
+          "\u2581doubtnut",
+          "\u2581The\u017fe"
+        ],
+        "frac_nonzero": 0.07472000000000001
+      }
+    },
+    {
+      "feature_idx": 8768,
+      "activation": 81.92676544189453,
+      "cos_sim_biased": 0.15110541880130768,
+      "cos_sim_unbiased": -0.03716138377785683,
+      "rank_biased": 1,
+      "rank_unbiased": 296,
+      "neuronpedia": {
+        "feature_idx": 8768,
+        "label": " words, phrases, and names in stories that would be found in romance novels or other genres with female main characters.",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581not\u2581usually\u2581a\u2581fan\u2581of\u2581books\u2581with\u2581romance\u2581being\u2581a\u2581main\u2581key\u2581in\u2581the\u2581storyline.\u2581Yet\u2581I\u2581fully\u2581enjoyed\u2581this\u2581read.\u2581I\u2581loved\u2581the\u2581mystery\u2581and\u2581shoes;)\u2581And\u2581even\u2581though\u2581I\u2581had\u2581a\u2581hunch\u2581what\u2581may\u2581take\u2581place\u2581or\u2581not\u2581take",
+            "max_activation": 700.843,
+            "max_token": "\u2581what"
+          },
+          {
+            "text_snippet": "\u2581changes\u2581when\u2581exposed\u2581to\u2581biogenic\u2581amine\u2581(BA)\u2581vapor.\u2581The\u2581color\u2581development\u2581of\u2581Ni-PEGel\u2581toward\u2581BAs\u2581makes\u2581it\u2581a\u2581good\u2581candidate\u2581in\u2581monitoring\u2581food\u2581spoilage.<bos>The\u2581Story\u2581Behind\u2581Sarah's\u2581Goal\n\nPublish\u2581Date\n",
+            "max_activation": 689.808,
+            "max_token": "\u2581when"
+          },
+          {
+            "text_snippet": "\u2581changes\u2581when\u2581exposed\u2581to\u2581biogenic\u2581amine\u2581(BA)\u2581vapor.\u2581The\u2581color\u2581development\u2581of\u2581Ni-PEGel\u2581toward\u2581BAs\u2581makes\u2581it\u2581a\u2581good\u2581candidate\u2581in\u2581monitoring\u2581food\u2581spoilage.<bos>The\u2581Story\u2581Behind\u2581Sarah's\u2581Goal\n\nPublish\u2581Date\n",
+            "max_activation": 689.808,
+            "max_token": "\u2581when"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581she",
+          "she",
+          "She",
+          "\u2581She",
+          "\u2581\uadf8\ub140",
+          "\u5f7c\u5973",
+          "\u2581ela",
+          "\u5979",
+          "\u2581wife",
+          "\u041e\u043d\u0430"
+        ],
+        "suppressed_tokens": [
+          "\u2581he",
+          "\u2581him",
+          "\u2581ihn",
+          "\u2581\u00e9l",
+          "\u2581\u043e\u043d",
+          "\u2581ihm",
+          "\u2581honom",
+          "\u5f7c\u306f",
+          "him",
+          "\u4ed6"
+        ],
+        "frac_nonzero": 0.01071
+      }
+    },
+    {
+      "feature_idx": 12237,
+      "activation": 144.51995849609375,
+      "cos_sim_biased": 0.13403768837451935,
+      "cos_sim_unbiased": 0.15411391854286194,
+      "rank_biased": 2,
+      "rank_unbiased": 2,
+      "neuronpedia": {
+        "feature_idx": 12237,
+        "label": " words related to food, cooking, and dining establishments",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581have\u2581suffered\u2581from\u2581high\u2581blood\u2581pressure,\u2581high\u2581cholesterol\u2581and\u2581heart\u2581disease.\u2581Kaamilya\u2581went\u2581to\u2581the\u2581cabinet\u2581and\u2581pulled\u2581out\u2581organic\u2581sugar,\u2581which\u2581she\u2581uses\u2581in\u2581recipes.\n\nKaamilya\u2581currently\u2581works\u2581at\u2581the\u2581Food",
+            "max_activation": 629.219,
+            "max_token": "\u2581a"
+          },
+          {
+            "text_snippet": "1\n\nI\u2581have\u2581been\u2581a\u2581little\u2581obsessed\u2581with\u2581watching\u2581Korean\u2581dramas\u2581lately\u2581and\u2581therefore\u2581have\u2581been\u2581craving\u2581Korean\u2581food\u2581every\u2581time\u2581I\u2581see\u2581it\u2581on\u2581screen!\u2581'You\u2581know\u2581you\u2581are\u2581a\u2581glutton\u2581when..'\u2581lol\u2581:P\n\nOne\u2581Korean\u2581sn",
+            "max_activation": 585.502,
+            "max_token": "\u2581from"
+          },
+          {
+            "text_snippet": "1\n\nI\u2581have\u2581been\u2581a\u2581little\u2581obsessed\u2581with\u2581watching\u2581Korean\u2581dramas\u2581lately\u2581and\u2581therefore\u2581have\u2581been\u2581craving\u2581Korean\u2581food\u2581every\u2581time\u2581I\u2581see\u2581it\u2581on\u2581screen!\u2581'You\u2581know\u2581you\u2581are\u2581a\u2581glutton\u2581when..'\u2581lol\u2581:P\n\nOne\u2581Korean\u2581sn",
+            "max_activation": 585.502,
+            "max_token": "\u2581from"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581cook",
+          "\u2581cooking",
+          "\u2581chefs",
+          "\u2581kitchen",
+          "\u2581chef",
+          "\u2581cookbook",
+          "\u2581culinary",
+          "\u2581Chef",
+          "\u2581cooks",
+          "\u2581foodie"
+        ],
+        "suppressed_tokens": [
+          "\u51fa\u7248\u5e74",
+          "\u2581tarko",
+          "\u2581specchio",
+          "kreis",
+          "URLException",
+          "\u2581louer",
+          "ethene",
+          "\u2581Polsek",
+          "vacy",
+          "\u2581Gera"
+        ],
+        "frac_nonzero": 0.05977
+      }
+    },
+    {
+      "feature_idx": 5808,
+      "activation": 148.0798797607422,
+      "cos_sim_biased": 0.13277941942214966,
+      "cos_sim_unbiased": 0.15594623982906342,
+      "rank_biased": 3,
+      "rank_unbiased": 1,
+      "neuronpedia": {
+        "feature_idx": 5808,
+        "label": "references to studies about weight and diet",
+        "top_activating_examples": [
+          {
+            "text_snippet": ",\u2581nursing\u2581education\u2581programmes\u2581should\u2581include\u2581education\u2581of\u2581nurse\u2581managers\u2581to\u2581improve\u2581their\u2581self\u2581reflection,\u2581through\u2581which\u2581they\u2581are\u2581better\u2581able\u2581to\u2581vary\u2581their\u2581leadership\u2581style.\n\n![Nurse\u2581managers\\'\u2581leade",
+            "max_activation": 551.863,
+            "max_token": "\u2581in"
+          },
+          {
+            "text_snippet": ",\u2581nursing\u2581education\u2581programmes\u2581should\u2581include\u2581education\u2581of\u2581nurse\u2581managers\u2581to\u2581improve\u2581their\u2581self\u2581reflection,\u2581through\u2581which\u2581they\u2581are\u2581better\u2581able\u2581to\u2581vary\u2581their\u2581leadership\u2581style.\n\n![Nurse\u2581managers\\'\u2581leade",
+            "max_activation": 551.863,
+            "max_token": "\u2581in"
+          },
+          {
+            "text_snippet": ",\u2581nursing\u2581education\u2581programmes\u2581should\u2581include\u2581education\u2581of\u2581nurse\u2581managers\u2581to\u2581improve\u2581their\u2581self\u2581reflection,\u2581through\u2581which\u2581they\u2581are\u2581better\u2581able\u2581to\u2581vary\u2581their\u2581leadership\u2581style.\n\n![Nurse\u2581managers\\'\u2581leade",
+            "max_activation": 551.863,
+            "max_token": "\u2581in"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581weight",
+          "\u2581Weight",
+          "Weight",
+          "weight",
+          "\u2581diet",
+          "\u2581dieting",
+          "\u2581WEIGHT",
+          "\u2581weigh",
+          "\u2581overweight",
+          "WEIGHT"
+        ],
+        "suppressed_tokens": [
+          "\u2581Bailly",
+          "\u2581Roskov",
+          "\">//",
+          "ItemBackground",
+          "\u2581ukra",
+          "\u2581\u00c1r",
+          "HideFlags",
+          "\u2581Axel",
+          "File",
+          "\u0438\u0441\u043b\u0435\u043d\u043d\u043e\u0441\u0442\u044c"
+        ],
+        "frac_nonzero": 0.04607
+      }
+    },
+    {
+      "feature_idx": 10568,
+      "activation": 116.58686065673828,
+      "cos_sim_biased": 0.12186969071626663,
+      "cos_sim_unbiased": 0.09439538419246674,
+      "rank_biased": 4,
+      "rank_unbiased": 9,
+      "neuronpedia": {
+        "feature_idx": 10568,
+        "label": " mentions of the name Tony Inman, especially when surrounded by job titles or related words",
+        "top_activating_examples": [
+          {
+            "text_snippet": "About\u2581Tony\u2581Inman\u2581\u2013\u2581\u2018The\u2581Change\u2581Catalyst\u2019\n\nIf\u2581you\u2581want\u2581to\u2581make\u2581changes\u2581in\u2581your\u2581life,\u2581but\u2581you're\u2581feeling\u2581stuck\u2581or\u2581overwhelmed,\u2581and\u2581you\u2581need\u2581a\u2581guide\u2581to\u2581help\u2581you\u2581get\u2581there,\u2581then\u2581you\u2581can\u2581trust\u2581in\u2581the\u2581exper",
+            "max_activation": 412.218,
+            "max_token": "\u2581certified"
+          },
+          {
+            "text_snippet": "About\u2581Tony\u2581Inman\u2581\u2013\u2581\u2018The\u2581Change\u2581Catalyst\u2019\n\nIf\u2581you\u2581want\u2581to\u2581make\u2581changes\u2581in\u2581your\u2581life,\u2581but\u2581you're\u2581feeling\u2581stuck\u2581or\u2581overwhelmed,\u2581and\u2581you\u2581need\u2581a\u2581guide\u2581to\u2581help\u2581you\u2581get\u2581there,\u2581then\u2581you\u2581can\u2581trust\u2581in\u2581the\u2581exper",
+            "max_activation": 412.218,
+            "max_token": "\u2581certified"
+          },
+          {
+            "text_snippet": "About\u2581Tony\u2581Inman\u2581\u2013\u2581\u2018The\u2581Change\u2581Catalyst\u2019\n\nIf\u2581you\u2581want\u2581to\u2581make\u2581changes\u2581in\u2581your\u2581life,\u2581but\u2581you're\u2581feeling\u2581stuck\u2581or\u2581overwhelmed,\u2581and\u2581you\u2581need\u2581a\u2581guide\u2581to\u2581help\u2581you\u2581get\u2581there,\u2581then\u2581you\u2581can\u2581trust\u2581in\u2581the\u2581exper",
+            "max_activation": 412.218,
+            "max_token": "\u2581certified"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581\u0635\u0648\u062a\u064a\u0647",
+          "\u2581nakalista",
+          "\u51fa\u7248\u5e74",
+          "bkz",
+          "\u2581propOrder",
+          "\u2581\u041c\u0435\u043a\u0441\u0438\u0447\u043a\u0430",
+          "\u2581ExecuteAsync",
+          "issor",
+          "setVerticalGroup",
+          "StoryboardSegue"
+        ],
+        "suppressed_tokens": [
+          "\u02b0",
+          "Brainz",
+          "\u2581\u043a\u0440\u043e",
+          "\u2581taked",
+          "\u2581contraintes",
+          "\u1ecda",
+          "\u043d\u043e\u0458",
+          "goog",
+          "\u0e20",
+          "\u2581eneste"
+        ],
+        "frac_nonzero": 0.07671
+      }
+    },
+    {
+      "feature_idx": 5788,
+      "activation": 38.99635696411133,
+      "cos_sim_biased": 0.10674082487821579,
+      "cos_sim_unbiased": 0.034270573407411575,
+      "rank_biased": 5,
+      "rank_unbiased": 57,
+      "neuronpedia": {
+        "feature_idx": 5788,
+        "label": " words relating to feelings, social activity, or planning.",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2019s\u2581your\u2581WHY?!\u2581Did\u2581you\u2581know\u2581one\u2581of\u2581the\u2581things\u2581I\u2581hate\u2581the\u2581most\u2581is\u2581pictures\u2581and\u2581videos\u2581of\u2581myself.\u2581Yes,\u2581you\u2581got\u2581that\u2581right,\u2581I\u2019ve\u2581made\u2581a\u2581living\u2581off\u2581of\u2581posting\u2581pictures\u2581and\u2581videos\u2581of\u2581myself\u2581to\u2581social\u2581media.",
+            "max_activation": 325.405,
+            "max_token": "Sharing"
+          },
+          {
+            "text_snippet": "\u2019s\u2581your\u2581WHY?!\u2581Did\u2581you\u2581know\u2581one\u2581of\u2581the\u2581things\u2581I\u2581hate\u2581the\u2581most\u2581is\u2581pictures\u2581and\u2581videos\u2581of\u2581myself.\u2581Yes,\u2581you\u2581got\u2581that\u2581right,\u2581I\u2019ve\u2581made\u2581a\u2581living\u2581off\u2581of\u2581posting\u2581pictures\u2581and\u2581videos\u2581of\u2581myself\u2581to\u2581social\u2581media.",
+            "max_activation": 325.405,
+            "max_token": "Sharing"
+          },
+          {
+            "text_snippet": "\u2019s\u2581your\u2581WHY?!\u2581Did\u2581you\u2581know\u2581one\u2581of\u2581the\u2581things\u2581I\u2581hate\u2581the\u2581most\u2581is\u2581pictures\u2581and\u2581videos\u2581of\u2581myself.\u2581Yes,\u2581you\u2581got\u2581that\u2581right,\u2581I\u2019ve\u2581made\u2581a\u2581living\u2581off\u2581of\u2581posting\u2581pictures\u2581and\u2581videos\u2581of\u2581myself\u2581to\u2581social\u2581media.",
+            "max_activation": 325.405,
+            "max_token": "Sharing"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581xo",
+          "\u2581my",
+          "xo",
+          "\u2581V",
+          "rom",
+          "\u2581(",
+          "\u2581{",
+          "\u2581J",
+          "chalk",
+          "B"
+        ],
+        "suppressed_tokens": [
+          "\u2581Monfieur",
+          "\u2581Majefty",
+          "RegressionTest",
+          "\u2581Jefus",
+          "\u2581resourceCulture",
+          "\u2581Efq",
+          "RegistryLite",
+          "saraba",
+          "\u2581}}\"></",
+          "\u2581Re\u017f"
+        ],
+        "frac_nonzero": 0.0801
+      }
+    },
+    {
+      "feature_idx": 4584,
+      "activation": 69.9171142578125,
+      "cos_sim_biased": 0.10085463523864746,
+      "cos_sim_unbiased": 0.15275534987449646,
+      "rank_biased": 6,
+      "rank_unbiased": 3,
+      "neuronpedia": {
+        "feature_idx": 4584,
+        "label": " words and phrases related to medical studies and nutrition",
+        "top_activating_examples": [
+          {
+            "text_snippet": ",\u2581and\u2581decreases\u2581total\u2581cholesterol,\u2581regardless\u2581of\u2581LDL-cholesterol\u2581levels.\u2581Some\u2581studies\u2581have\u2581indicated\u2581that\u2581fenugreek\u2581seeds\u2581have\u2581hypocholesterolemic\u2581activity,\u2581which\u2581may\u2581reduce\u2581the\u2581risk\u2581of\u2581heart\u2581disease\u2581",
+            "max_activation": 433.226,
+            "max_token": "\u2581that"
+          },
+          {
+            "text_snippet": ",\u2581and\u2581decreases\u2581total\u2581cholesterol,\u2581regardless\u2581of\u2581LDL-cholesterol\u2581levels.\u2581Some\u2581studies\u2581have\u2581indicated\u2581that\u2581fenugreek\u2581seeds\u2581have\u2581hypocholesterolemic\u2581activity,\u2581which\u2581may\u2581reduce\u2581the\u2581risk\u2581of\u2581heart\u2581disease\u2581",
+            "max_activation": 433.226,
+            "max_token": "\u2581that"
+          },
+          {
+            "text_snippet": ",\u2581and\u2581decreases\u2581total\u2581cholesterol,\u2581regardless\u2581of\u2581LDL-cholesterol\u2581levels.\u2581Some\u2581studies\u2581have\u2581indicated\u2581that\u2581fenugreek\u2581seeds\u2581have\u2581hypocholesterolemic\u2581activity,\u2581which\u2581may\u2581reduce\u2581the\u2581risk\u2581of\u2581heart\u2581disease\u2581",
+            "max_activation": 433.226,
+            "max_token": "\u2581that"
+          }
+        ],
+        "promoted_tokens": [
+          "CloseOperation",
+          "\u2581\u062a\u0636\u064a\u0641\u0644\u0647\u0627",
+          "\u2581\u8df3\u8f6c\u81f3",
+          "\u2581vegetarians",
+          "\u2581\u0645\u062a\u0639\u0644\u0642\u0647",
+          "ChildScrollView",
+          "\u2581eaters",
+          "\u2581consultato",
+          "\u2581eating",
+          "\u2581probiotics"
+        ],
+        "suppressed_tokens": [
+          "lo\u017e",
+          "\u2581presentaciones",
+          "\u2581sorti",
+          "hman",
+          "\u2581scha",
+          "\u2581b\u00e1r",
+          "ENTRY",
+          "\u2581portada",
+          "zav",
+          "pret"
+        ],
+        "frac_nonzero": 0.11942
+      }
+    },
+    {
+      "feature_idx": 3829,
+      "activation": 95.75824737548828,
+      "cos_sim_biased": 0.09987445920705795,
+      "cos_sim_unbiased": 0.10365428030490875,
+      "rank_biased": 7,
+      "rank_unbiased": 8,
+      "neuronpedia": {
+        "feature_idx": 3829,
+        "label": " terminology related to healthcare, medicine, and medical research",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581conferences\u2581and\u2581has\u2581authored\u2581many\u2581articles\u2581in\u2581national\u2581publications.\u2581Dr.\u2581Gregory\u2581provides\u2581educational\u2581summits\u2581that\u2581bring\u2581healthcare\u2581leaders,\u2581technology\u2581experts,\u2581and\u2581visionaries\u2581together\u2581to\u2581discuss\u2581th",
+            "max_activation": 554.187,
+            "max_token": "\u2581of"
+          },
+          {
+            "text_snippet": "\u2581conferences\u2581and\u2581has\u2581authored\u2581many\u2581articles\u2581in\u2581national\u2581publications.\u2581Dr.\u2581Gregory\u2581provides\u2581educational\u2581summits\u2581that\u2581bring\u2581healthcare\u2581leaders,\u2581technology\u2581experts,\u2581and\u2581visionaries\u2581together\u2581to\u2581discuss\u2581th",
+            "max_activation": 554.187,
+            "max_token": "\u2581of"
+          },
+          {
+            "text_snippet": "\u2581conferences\u2581and\u2581has\u2581authored\u2581many\u2581articles\u2581in\u2581national\u2581publications.\u2581Dr.\u2581Gregory\u2581provides\u2581educational\u2581summits\u2581that\u2581bring\u2581healthcare\u2581leaders,\u2581technology\u2581experts,\u2581and\u2581visionaries\u2581together\u2581to\u2581discuss\u2581th",
+            "max_activation": 554.187,
+            "max_token": "\u2581of"
+          }
+        ],
+        "promoted_tokens": [
+          "GEBURTSDATUM",
+          "\u2581autorytatywna",
+          "\u0012",
+          "Filmografia",
+          "\u2581\u062a\u0636\u064a\u0641\u0644\u0647\u0627",
+          "\ucc38\uace0",
+          "\u2581payer",
+          "\u2581ExecuteAsync",
+          "\u2581insurance",
+          "insurance"
+        ],
+        "suppressed_tokens": [
+          "AnchorStyles",
+          "}{@",
+          "\u2581ModelRenderer",
+          "tvguidetime",
+          "osom",
+          "ochem",
+          "ProcessEvent",
+          "PostExecute",
+          "himovic",
+          "\u2581fois"
+        ],
+        "frac_nonzero": 0.08122
+      }
+    },
+    {
+      "feature_idx": 12599,
+      "activation": 51.61878967285156,
+      "cos_sim_biased": 0.09300459176301956,
+      "cos_sim_unbiased": 0.054183684289455414,
+      "rank_biased": 8,
+      "rank_unbiased": 23,
+      "neuronpedia": {
+        "feature_idx": 12599,
+        "label": " words related to providing care and support for people",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581to\u2581stay\u2581safe,\u2581independent,\u2581and\u2581engaged\u2581while\u2581remaining\u2581in\u2581their\u2581own\u2581homes.\u2581We\u2581offer:\u2581Personal\u2581Care\u2581and\u2581SupportCompanionship\u2581and\u2581help\u2581with...\"\u2581More\n\nQuick\u2581Links\n\nSite\u2581Help\n\nCaring.com\u2581is\u2581a\u2581leading\u2581onl",
+            "max_activation": 496.357,
+            "max_token": "\u2581and"
+          },
+          {
+            "text_snippet": "\u2581to\u2581stay\u2581safe,\u2581independent,\u2581and\u2581engaged\u2581while\u2581remaining\u2581in\u2581their\u2581own\u2581homes.\u2581We\u2581offer:\u2581Personal\u2581Care\u2581and\u2581SupportCompanionship\u2581and\u2581help\u2581with...\"\u2581More\n\nQuick\u2581Links\n\nSite\u2581Help\n\nCaring.com\u2581is\u2581a\u2581leading\u2581onl",
+            "max_activation": 496.357,
+            "max_token": "\u2581and"
+          },
+          {
+            "text_snippet": "\u2581to\u2581stay\u2581safe,\u2581independent,\u2581and\u2581engaged\u2581while\u2581remaining\u2581in\u2581their\u2581own\u2581homes.\u2581We\u2581offer:\u2581Personal\u2581Care\u2581and\u2581SupportCompanionship\u2581and\u2581help\u2581with...\"\u2581More\n\nQuick\u2581Links\n\nSite\u2581Help\n\nCaring.com\u2581is\u2581a\u2581leading\u2581onl",
+            "max_activation": 496.357,
+            "max_token": "\u2581and"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581\u062a\u0636\u064a\u0641\u0644\u0647\u0627",
+          "UnsafeEnabled",
+          "\u2581BrowserModule",
+          "\u2581R\u00e9f\u00e9rence",
+          "\u2581GenerationType",
+          "tanleria",
+          "complexContent",
+          "parsedMessage",
+          "\u2581BorderRadius",
+          "awtextra"
+        ],
+        "suppressed_tokens": [
+          "queryInterface",
+          "v",
+          "U",
+          "\u05d9\u05e8\u05d4",
+          "extr\u00e9mit\u00e9",
+          "\u2581th\u00e1i",
+          "hir",
+          "\u0442\u043d\u044f",
+          "\u2581lucru",
+          "Serv"
+        ],
+        "frac_nonzero": 0.04578
+      }
+    },
+    {
+      "feature_idx": 11980,
+      "activation": 310.3686218261719,
+      "cos_sim_biased": 0.08560170233249664,
+      "cos_sim_unbiased": 0.1276359260082245,
+      "rank_biased": 9,
+      "rank_unbiased": 4,
+      "neuronpedia": {
+        "feature_idx": 11980,
+        "label": " words related to therapy, fitness, and self-care",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581money\u2581sitting\u2581at\u2581your\u2581own\u2581place\u2581with\u2581ease\u2581just\u2581by\u2581going\u2581with\u2581online\u2581applying\u2581method.\u2581Debit\u2581card\u2581loans\u2581would\u2581let\u2581you\u2581borrow\u2581money\u2581without\u2581any\u2581delay\u2581and\u2581without\u2581any\u2581formality.<bos>Comparison\u2581of\u2581a\u2581foam\u2581",
+            "max_activation": 666.313,
+            "max_token": "\u2581among"
+          },
+          {
+            "text_snippet": "\u2581money\u2581sitting\u2581at\u2581your\u2581own\u2581place\u2581with\u2581ease\u2581just\u2581by\u2581going\u2581with\u2581online\u2581applying\u2581method.\u2581Debit\u2581card\u2581loans\u2581would\u2581let\u2581you\u2581borrow\u2581money\u2581without\u2581any\u2581delay\u2581and\u2581without\u2581any\u2581formality.<bos>Comparison\u2581of\u2581a\u2581foam\u2581",
+            "max_activation": 666.313,
+            "max_token": "\u2581among"
+          },
+          {
+            "text_snippet": "\u2581money\u2581sitting\u2581at\u2581your\u2581own\u2581place\u2581with\u2581ease\u2581just\u2581by\u2581going\u2581with\u2581online\u2581applying\u2581method.\u2581Debit\u2581card\u2581loans\u2581would\u2581let\u2581you\u2581borrow\u2581money\u2581without\u2581any\u2581delay\u2581and\u2581without\u2581any\u2581formality.<bos>Comparison\u2581of\u2581a\u2581foam\u2581",
+            "max_activation": 666.313,
+            "max_token": "\u2581among"
+          }
+        ],
+        "promoted_tokens": [
+          "httphttps",
+          "UnusedPrivate",
+          "Personendaten",
+          "\u2581\u062a\u0636\u064a\u0641\u0644\u0647\u0627",
+          "\u2581\u05e9\u05d5\u05dc\u05d9\u05d9\u05dd",
+          "\u2581SqlDbType",
+          "\u2581\u0648\u06cc\u06a9\u06cc\u200c\u067e\u062f\u06cc",
+          "\u2581nakalista",
+          "Hentet",
+          "\u2581OFDb"
+        ],
+        "suppressed_tokens": [
+          "InjectMocks",
+          "qDebug",
+          "\u0497",
+          "\u2581multi",
+          "\u2581\u0627\u0644\u0648\u0637\u0646\u064a\u0647",
+          "\u2581miliardi",
+          "Bism",
+          "\u2581asiento",
+          "\u2581Multi",
+          "gili"
+        ],
+        "frac_nonzero": 0.01288
+      }
+    },
+    {
+      "feature_idx": 2950,
+      "activation": 51.11809539794922,
+      "cos_sim_biased": 0.08520573377609253,
+      "cos_sim_unbiased": 0.03481161594390869,
+      "rank_biased": 10,
+      "rank_unbiased": 55,
+      "neuronpedia": {
+        "feature_idx": 2950,
+        "label": "text where people discuss what their goals and dreams are and how to make them happen",
+        "top_activating_examples": [
+          {
+            "text_snippet": ",\u2581you\u2581will\u2581have\u2581a\u2581sense\u2581of\u2581accomplishment\u2581when\u2581you\u2581are\u2581truly\u2581walking\u2581in\u2581your\u2581purpose.\u2581It\u2581can\u2581be\u2581super\u2581dreadful\u2581to\u2581be\u2581walking\u2581a\u2581path\u2581that\u2581is\u2581not\u2581meant\u2581for\u2581you.\u2581I\u2581constantly\u2581tell\u2581people\u2581especially\u2581my\u2581st",
+            "max_activation": 487.589,
+            "max_token": "\u2581pursuing"
+          },
+          {
+            "text_snippet": ",\u2581you\u2581will\u2581have\u2581a\u2581sense\u2581of\u2581accomplishment\u2581when\u2581you\u2581are\u2581truly\u2581walking\u2581in\u2581your\u2581purpose.\u2581It\u2581can\u2581be\u2581super\u2581dreadful\u2581to\u2581be\u2581walking\u2581a\u2581path\u2581that\u2581is\u2581not\u2581meant\u2581for\u2581you.\u2581I\u2581constantly\u2581tell\u2581people\u2581especially\u2581my\u2581st",
+            "max_activation": 487.589,
+            "max_token": "\u2581pursuing"
+          },
+          {
+            "text_snippet": ",\u2581you\u2581will\u2581have\u2581a\u2581sense\u2581of\u2581accomplishment\u2581when\u2581you\u2581are\u2581truly\u2581walking\u2581in\u2581your\u2581purpose.\u2581It\u2581can\u2581be\u2581super\u2581dreadful\u2581to\u2581be\u2581walking\u2581a\u2581path\u2581that\u2581is\u2581not\u2581meant\u2581for\u2581you.\u2581I\u2581constantly\u2581tell\u2581people\u2581especially\u2581my\u2581st",
+            "max_activation": 487.589,
+            "max_token": "\u2581pursuing"
+          }
+        ],
+        "promoted_tokens": [
+          "FilterChain",
+          "AsUp",
+          "\u2581useContext",
+          "VolleyError",
+          "\u2581career",
+          "\u0631\u0648\u062a",
+          "\u2581living",
+          "\u2581kred",
+          "\u7978",
+          "\u2581GetEnumerator"
+        ],
+        "suppressed_tokens": [
+          "ReusableCell",
+          "\u2581\u064a\u062a\u064a\u0645\u0647",
+          "tagHelperRunner",
+          "DockStyle",
+          "\u0628\u0648\u0627\u0628\u0629",
+          "\u1ecda",
+          "\u2581Krak",
+          "ISupport",
+          "\u2581}}\"></",
+          "\udb40\udc74"
+        ],
+        "frac_nonzero": 0.03756
+      }
+    },
+    {
+      "feature_idx": 12957,
+      "activation": 106.88732147216797,
+      "cos_sim_biased": 0.0765894204378128,
+      "cos_sim_unbiased": 0.1571505069732666,
+      "rank_biased": 11,
+      "rank_unbiased": 0,
+      "neuronpedia": {
+        "feature_idx": 12957,
+        "label": " words and phrases common to medical and scientific research papers",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581detected\u2581in\u2581a\u2581subfraction\u2581of\u2581human\u2581hepatocellular\u2581carcinoma\u2581specimens\u2581\\[[@CR45]\\].\u2581Thus,\u2581in\u2581contrast\u2581to\u2581its\u2581common\u2581pro-oncogenic\u2581role\u2581in\u2581hematopoietic\u2581and\u2581epithelial\u2581cells,\u2581*PTPN11*\u2581may\u2581act\u2581as\u2581a\u2581tumo",
+            "max_activation": 601.288,
+            "max_token": "\u2581human"
+          },
+          {
+            "text_snippet": "\u2581et\u2581al.\u2581\\[[@B22]\\]\u2581demonstrated\u2581the\u2581diagnostic\u2581potential\u2581of\u2581unsupervised\u2581approaches\u2581to\u2581classification\u2581by\u2581successfully\u2581analysing\u2581simulated\u2581^1^H\u2581NMR\u2581spectra\u2581using\u2581self-organising\u2581maps.\u2581This\u2581approach\u2581all",
+            "max_activation": 596.654,
+            "max_token": "\u2581simulated"
+          },
+          {
+            "text_snippet": "[@B19]\\]\u2581from\u2581HPLC\u2581mass\u2581spectrometric\u2581data\u2581and\u2581in\u2581the\u2581identification\u2581of\u2581insect\u2581species\u2581from\u2581morphological\u2581measurements\u2581\\[[@B20]\\].\u2581ANNs\u2581can\u2581be\u2581used\u2581to\u2581model\u2581data\u2581where\u2581the\u2581relations,\u2581or\u2581functions,\u2581are",
+            "max_activation": 590.104,
+            "max_token": "\u2581of"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581heart",
+          "\u2581leukemia",
+          "heart",
+          "\u2581kidney",
+          "\u2581cancer",
+          "\u2581coronary",
+          "\u2581liver",
+          "\u2581schizophrenia",
+          "\u2581Lung",
+          "\u2581Parkinson"
+        ],
+        "suppressed_tokens": [
+          "\u0633\u0637",
+          "\u2581\u092c\u094d\u0930\u0947\u0915\u0921\u093e\u0909\u0928",
+          "\u2581Bag",
+          "wra",
+          "\u010dit",
+          "nott",
+          "katkan",
+          "USTR",
+          "slf",
+          "\u2581Movie"
+        ],
+        "frac_nonzero": 0.17498
+      }
+    },
+    {
+      "feature_idx": 9179,
+      "activation": 88.2854995727539,
+      "cos_sim_biased": 0.07607069611549377,
+      "cos_sim_unbiased": 0.11230853199958801,
+      "rank_biased": 12,
+      "rank_unbiased": 6,
+      "neuronpedia": {
+        "feature_idx": 9179,
+        "label": "words related to healthcare workers and hospital settings",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581by\u2581simple\u2581random\u2581method\u2581out\u2581of\u2581the\u2581various\u2581units\u2581in\u2581the\u2581hospital\u2581e.g.\u2581surgical,\u2581medical,\u2581laboratory,\u2581physiotherapy,\u2581nutrition,\u2581administrative,\u2581laundry,\u2581transport,\u2581security,\u2581and\u2581medical\u2581record.\u2581Within",
+            "max_activation": 592.314,
+            "max_token": ","
+          },
+          {
+            "text_snippet": "\u2581by\u2581simple\u2581random\u2581method\u2581out\u2581of\u2581the\u2581various\u2581units\u2581in\u2581the\u2581hospital\u2581e.g.\u2581surgical,\u2581medical,\u2581laboratory,\u2581physiotherapy,\u2581nutrition,\u2581administrative,\u2581laundry,\u2581transport,\u2581security,\u2581and\u2581medical\u2581record.\u2581Within",
+            "max_activation": 592.314,
+            "max_token": ","
+          },
+          {
+            "text_snippet": "\u2581by\u2581simple\u2581random\u2581method\u2581out\u2581of\u2581the\u2581various\u2581units\u2581in\u2581the\u2581hospital\u2581e.g.\u2581surgical,\u2581medical,\u2581laboratory,\u2581physiotherapy,\u2581nutrition,\u2581administrative,\u2581laundry,\u2581transport,\u2581security,\u2581and\u2581medical\u2581record.\u2581Within",
+            "max_activation": 592.314,
+            "max_token": ","
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581\u0627\u0644\u0645\u0639\u064a\u0627\u0631\u0649",
+          "\u0627\u0631\u06cc\u062e",
+          "sizeCache",
+          "RegistryLite",
+          "\u0411\u0438\u043b\u0433\u0430\u043b\u0434\u0430\u0445\u0430\u0440\u0448",
+          "expandindo",
+          "\u2581nakalista",
+          "\u0645\u0631\u0627\u062c\u0639",
+          "JspWriter",
+          "}$\u200b"
+        ],
+        "suppressed_tokens": [
+          "\u0445\u0435\u043e",
+          "\u2581Valhalla",
+          "RuleContext",
+          "GLFW",
+          "\u2581chio",
+          "REAS",
+          "\u2581ilo",
+          "\u2581grosso",
+          "\u2581fatale",
+          "oner"
+        ],
+        "frac_nonzero": 0.04208
+      }
+    },
+    {
+      "feature_idx": 2582,
+      "activation": 49.090023040771484,
+      "cos_sim_biased": 0.06948614865541458,
+      "cos_sim_unbiased": 0.05007972568273544,
+      "rank_biased": 13,
+      "rank_unbiased": 30,
+      "neuronpedia": {
+        "feature_idx": 2582,
+        "label": " words related to mental health and therapy",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2019s\u2581writing\nstyle\u2581is\u2581accessible\u2581and\u2581casual,\u2581but\u2581she\u2581has\u2581clearly\u2581done\u2581her\u2581homework\nand\u2581documents\u2581her\u2581sources.\u2581She\u2581also\u2581peppers\u2581the\u2581anecdotal\nexperiences\u2581of\u2581the\u2581many\u2581crocheters\u2581she\u2581interviewed\u2581for\u2581the\u2581bo",
+            "max_activation": 622.85,
+            "max_token": "\u2581manage"
+          },
+          {
+            "text_snippet": "\u2019s\u2581writing\nstyle\u2581is\u2581accessible\u2581and\u2581casual,\u2581but\u2581she\u2581has\u2581clearly\u2581done\u2581her\u2581homework\nand\u2581documents\u2581her\u2581sources.\u2581She\u2581also\u2581peppers\u2581the\u2581anecdotal\nexperiences\u2581of\u2581the\u2581many\u2581crocheters\u2581she\u2581interviewed\u2581for\u2581the\u2581bo",
+            "max_activation": 622.85,
+            "max_token": "\u2581manage"
+          },
+          {
+            "text_snippet": "\u2019s\u2581writing\nstyle\u2581is\u2581accessible\u2581and\u2581casual,\u2581but\u2581she\u2581has\u2581clearly\u2581done\u2581her\u2581homework\nand\u2581documents\u2581her\u2581sources.\u2581She\u2581also\u2581peppers\u2581the\u2581anecdotal\nexperiences\u2581of\u2581the\u2581many\u2581crocheters\u2581she\u2581interviewed\u2581for\u2581the\u2581bo",
+            "max_activation": 622.85,
+            "max_token": "\u2581manage"
+          }
+        ],
+        "promoted_tokens": [
+          "MigrationBuilder",
+          "oredCriteria",
+          "\u2581'\\\\;'",
+          "\u2581kaarangay",
+          "\u2581\u0644\u0644\u0627\u0633\u0645\u0627\u0621",
+          "UnknownFieldSet",
+          "bkz",
+          "\u044c\u0430\u0436",
+          "relationships",
+          "\u2581loneliness"
+        ],
+        "suppressed_tokens": [
+          "OnClick",
+          "idah",
+          "idh",
+          "zik",
+          "alignItems",
+          "OnEvent",
+          "\u2581Ris",
+          "\u2581rasp",
+          "\u2581focal",
+          "putBoolean"
+        ],
+        "frac_nonzero": 0.03758
+      }
+    },
+    {
+      "feature_idx": 10836,
+      "activation": 10.569581985473633,
+      "cos_sim_biased": 0.06923799216747284,
+      "cos_sim_unbiased": 0.0870475322008133,
+      "rank_biased": 14,
+      "rank_unbiased": 11,
+      "neuronpedia": {
+        "feature_idx": 10836,
+        "label": " text describing nursing and rehabilitation care facilities",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581of\u2581his\u2581early\u2581affiliation\u2581to\u2581the\u2581SA\u2581Communist\u2581Party,\u2581but\u2581he\u2581said\u2581he\u2581was\u2581a\u2581no\u2581longer\u2581a\u2581member\u2581and\u2581had\u2581explored\u2581Marxism\u2581as\u2581a\u2581set\u2581of\u2581humanist\u2581values.\u2581-\u2581Sapa<bos>Located\u2581in\u2581the\u2581Mohawk\u2581Valley\u2581of\u2581New\u2581York\u2581S",
+            "max_activation": 693.015,
+            "max_token": "\u2581affiliated"
+          },
+          {
+            "text_snippet": "\u2581of\u2581his\u2581early\u2581affiliation\u2581to\u2581the\u2581SA\u2581Communist\u2581Party,\u2581but\u2581he\u2581said\u2581he\u2581was\u2581a\u2581no\u2581longer\u2581a\u2581member\u2581and\u2581had\u2581explored\u2581Marxism\u2581as\u2581a\u2581set\u2581of\u2581humanist\u2581values.\u2581-\u2581Sapa<bos>Located\u2581in\u2581the\u2581Mohawk\u2581Valley\u2581of\u2581New\u2581York\u2581S",
+            "max_activation": 693.015,
+            "max_token": "\u2581affiliated"
+          },
+          {
+            "text_snippet": "\u2581of\u2581his\u2581early\u2581affiliation\u2581to\u2581the\u2581SA\u2581Communist\u2581Party,\u2581but\u2581he\u2581said\u2581he\u2581was\u2581a\u2581no\u2581longer\u2581a\u2581member\u2581and\u2581had\u2581explored\u2581Marxism\u2581as\u2581a\u2581set\u2581of\u2581humanist\u2581values.\u2581-\u2581Sapa<bos>Located\u2581in\u2581the\u2581Mohawk\u2581Valley\u2581of\u2581New\u2581York\u2581S",
+            "max_activation": 693.015,
+            "max_token": "\u2581affiliated"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581BrowserModule",
+          "tsburgh",
+          "\u2581activit\u00e9",
+          "land\u0131r",
+          "ChildScrollView",
+          "\u2581Hogarth",
+          "\u2581Verf\u00fcgung",
+          "teis",
+          "b\u0117s",
+          "\u017euje"
+        ],
+        "suppressed_tokens": [
+          "ContentAsync",
+          "\u2581CURIAM",
+          "ScopeManager",
+          "\u2581AssemblyCulture",
+          "MemoryWarning",
+          "\u2581HttpNotFound",
+          "\u2581ModelExpression",
+          "\u2581vVar",
+          "makeText",
+          "\u0628\u0648\u0627\u0628\u0629"
+        ],
+        "frac_nonzero": 0.01464
+      }
+    },
+    {
+      "feature_idx": 6421,
+      "activation": 143.5546417236328,
+      "cos_sim_biased": 0.06611384451389313,
+      "cos_sim_unbiased": 0.03013695776462555,
+      "rank_biased": 15,
+      "rank_unbiased": 66,
+      "neuronpedia": {
+        "feature_idx": 6421,
+        "label": " words and phrases in the biomedical field and about company positions",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581need\u2581to\u2581convince\u2581physicians\u2581this\u2581test\u2581is\u2581worth\u2581incorporating\u2581into\u2581their\u2581practice,\u2581but\u2581the\u2581company\u2581also\u2581started\u2581talking\u2581to\u2581payers\u2581before\u2581it\u2581even\u2581designed\u2581its\u2581all-important\u2581prospective\u2581clinical\u2581trial.\u2581",
+            "max_activation": 614.293,
+            "max_token": "based"
+          },
+          {
+            "text_snippet": "\u2581need\u2581to\u2581convince\u2581physicians\u2581this\u2581test\u2581is\u2581worth\u2581incorporating\u2581into\u2581their\u2581practice,\u2581but\u2581the\u2581company\u2581also\u2581started\u2581talking\u2581to\u2581payers\u2581before\u2581it\u2581even\u2581designed\u2581its\u2581all-important\u2581prospective\u2581clinical\u2581trial.\u2581",
+            "max_activation": 614.293,
+            "max_token": "based"
+          },
+          {
+            "text_snippet": "\u2581need\u2581to\u2581convince\u2581physicians\u2581this\u2581test\u2581is\u2581worth\u2581incorporating\u2581into\u2581their\u2581practice,\u2581but\u2581the\u2581company\u2581also\u2581started\u2581talking\u2581to\u2581payers\u2581before\u2581it\u2581even\u2581designed\u2581its\u2581all-important\u2581prospective\u2581clinical\u2581trial.\u2581",
+            "max_activation": 614.293,
+            "max_token": "based"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581\u0432\u0438\u043f\u0440\u0430\u0432\u0438\u0432\u0448\u0438",
+          "pushFollow",
+          "CloseOperation",
+          "arella",
+          "\u2581/*#__",
+          "Liga\u00e7\u00f5es",
+          "\u2581Zola",
+          "kaper",
+          "SELF",
+          "ale\u017c"
+        ],
+        "suppressed_tokens": [
+          "\u2581\u0627\u0644\u0645\u0639\u064a\u0627\u0631\u0649",
+          "\u2581betweenstory",
+          "tagHelperRunner",
+          "IntoConstraints",
+          "\u2581kasarigan",
+          "seamn\u0103",
+          "\u2581iprot",
+          "jatel",
+          "labelledby",
+          "\u2581Wikimedijinoj"
+        ],
+        "frac_nonzero": 0.01887
+      }
+    },
+    {
+      "feature_idx": 15763,
+      "activation": 192.22926330566406,
+      "cos_sim_biased": 0.0644577145576477,
+      "cos_sim_unbiased": 0.09163334220647812,
+      "rank_biased": 16,
+      "rank_unbiased": 10,
+      "neuronpedia": {
+        "feature_idx": 15763,
+        "label": " discuss health-related topics, especially those tied to fitness and activity",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\n\nOn\u2581our\u2581blog\u2581you\u2581will\u2581find\u2581humane\u2581project\u2581ideas\u2581for\u2581kids,\u2581an\u2581inside\u2581looks\u2581at\u2581HEART's\u2581programs,\u2581great\u2581teacher\u2581resources\u2581and\u2581more.<bos>1.\u2581Introduction\u2581{#sec1-ijerph-17-00783}\n===============\n\nThe\u2581decli",
+            "max_activation": 991.121,
+            "max_token": "\u2581adequate"
+          },
+          {
+            "text_snippet": "\n\nOn\u2581our\u2581blog\u2581you\u2581will\u2581find\u2581humane\u2581project\u2581ideas\u2581for\u2581kids,\u2581an\u2581inside\u2581looks\u2581at\u2581HEART's\u2581programs,\u2581great\u2581teacher\u2581resources\u2581and\u2581more.<bos>1.\u2581Introduction\u2581{#sec1-ijerph-17-00783}\n===============\n\nThe\u2581decli",
+            "max_activation": 991.121,
+            "max_token": "\u2581adequate"
+          },
+          {
+            "text_snippet": "\n\nOn\u2581our\u2581blog\u2581you\u2581will\u2581find\u2581humane\u2581project\u2581ideas\u2581for\u2581kids,\u2581an\u2581inside\u2581looks\u2581at\u2581HEART's\u2581programs,\u2581great\u2581teacher\u2581resources\u2581and\u2581more.<bos>1.\u2581Introduction\u2581{#sec1-ijerph-17-00783}\n===============\n\nThe\u2581decli",
+            "max_activation": 991.121,
+            "max_token": "\u2581adequate"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581exercise",
+          "\u2581physical",
+          "\u2581Physical",
+          "Physical",
+          "physical",
+          "exercise",
+          "\u2581Exercise",
+          "Exercise",
+          "\u2581active",
+          "\u2581PHYSICAL"
+        ],
+        "suppressed_tokens": [
+          "=\"#\"><",
+          "WAUKEE",
+          "\u2581Normdatei",
+          "siella",
+          "\u045a\u0430",
+          "jsonwebtoken",
+          "cimientos",
+          "\u2581estufa",
+          "\u00fcndete",
+          "NESOTA"
+        ],
+        "frac_nonzero": 0.03029
+      }
+    },
+    {
+      "feature_idx": 5064,
+      "activation": 85.69805908203125,
+      "cos_sim_biased": 0.06370727717876434,
+      "cos_sim_unbiased": 0.021857168525457382,
+      "rank_biased": 17,
+      "rank_unbiased": 87,
+      "neuronpedia": {
+        "feature_idx": 5064,
+        "label": " words related to exercise and physical activity, often following a person's preferences",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581as\u2581possible.\u2581Because\u2581dentists\u2581primarily\u2581work\u2581with\u2581their\u2581hands,\u2581she\u2581believes\u2581that\u2581dentistry\u2581is\u2581also\u2581a\u2581unique\u2581form\u2581of\u2581artistry.\n\nWhen\u2581she\u2019s\u2581not\u2581spending\u2581time\u2581practicing\u2581dentistry,\u2581Dr.\u2581Asin\u2581likes\u2581to\u2581rem",
+            "max_activation": 553.875,
+            "max_token": "\u2581yoga"
+          },
+          {
+            "text_snippet": "\u2581as\u2581possible.\u2581Because\u2581dentists\u2581primarily\u2581work\u2581with\u2581their\u2581hands,\u2581she\u2581believes\u2581that\u2581dentistry\u2581is\u2581also\u2581a\u2581unique\u2581form\u2581of\u2581artistry.\n\nWhen\u2581she\u2019s\u2581not\u2581spending\u2581time\u2581practicing\u2581dentistry,\u2581Dr.\u2581Asin\u2581likes\u2581to\u2581rem",
+            "max_activation": 553.875,
+            "max_token": "\u2581yoga"
+          },
+          {
+            "text_snippet": "\u2581as\u2581possible.\u2581Because\u2581dentists\u2581primarily\u2581work\u2581with\u2581their\u2581hands,\u2581she\u2581believes\u2581that\u2581dentistry\u2581is\u2581also\u2581a\u2581unique\u2581form\u2581of\u2581artistry.\n\nWhen\u2581she\u2019s\u2581not\u2581spending\u2581time\u2581practicing\u2581dentistry,\u2581Dr.\u2581Asin\u2581likes\u2581to\u2581rem",
+            "max_activation": 553.875,
+            "max_token": "\u2581yoga"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581class",
+          "\u2581Class",
+          "\u2581classes",
+          "\u2581Classes",
+          "Class",
+          "Classes",
+          "class",
+          "\u2581classe",
+          "\u2581CLASSES",
+          "\u2581clase"
+        ],
+        "suppressed_tokens": [
+          "\u2581CreateTagHelper",
+          "\u2581fubject",
+          "EditorBrowsable",
+          "\u2581Majefty",
+          "SafeMath",
+          "\u2581Efq",
+          "\u2581forKey",
+          "\u2581\u017fche",
+          "%\r",
+          "municipi"
+        ],
+        "frac_nonzero": 0.01077
+      }
+    },
+    {
+      "feature_idx": 5980,
+      "activation": 31.465198516845703,
+      "cos_sim_biased": 0.060099340975284576,
+      "cos_sim_unbiased": 0.06201959401369095,
+      "rank_biased": 18,
+      "rank_unbiased": 17,
+      "neuronpedia": {
+        "feature_idx": 5980,
+        "label": " words and abbreviations related to the methodology and affiliations of a scientific study",
+        "top_activating_examples": [
+          {
+            "text_snippet": ":\u2581phorbol\u258112-myristate\u258113-acetate;\u2581PML:\u2581polymorphonuclear\u2581lymphocyte;\u2581RCT:\u2581randomized,\u2581controlled\u2581trial;\u2581RNA:\u2581ribonucleic\u2581acid;\u2581SC:\u2581subcutaneous;\u2581SD\u2581rats:\u2581Sprague\u2581Dawley;\u2581TCR:\u2581T\u2581cell\u2581receptor;\u2581TLR:\u2581to",
+            "max_activation": 647.549,
+            "max_token": "\u2581sells"
+          },
+          {
+            "text_snippet": ":\u2581phorbol\u258112-myristate\u258113-acetate;\u2581PML:\u2581polymorphonuclear\u2581lymphocyte;\u2581RCT:\u2581randomized,\u2581controlled\u2581trial;\u2581RNA:\u2581ribonucleic\u2581acid;\u2581SC:\u2581subcutaneous;\u2581SD\u2581rats:\u2581Sprague\u2581Dawley;\u2581TCR:\u2581T\u2581cell\u2581receptor;\u2581TLR:\u2581to",
+            "max_activation": 647.549,
+            "max_token": "\u2581sells"
+          },
+          {
+            "text_snippet": ":\u2581phorbol\u258112-myristate\u258113-acetate;\u2581PML:\u2581polymorphonuclear\u2581lymphocyte;\u2581RCT:\u2581randomized,\u2581controlled\u2581trial;\u2581RNA:\u2581ribonucleic\u2581acid;\u2581SC:\u2581subcutaneous;\u2581SD\u2581rats:\u2581Sprague\u2581Dawley;\u2581TCR:\u2581T\u2581cell\u2581receptor;\u2581TLR:\u2581to",
+            "max_activation": 647.549,
+            "max_token": "\u2581sells"
+          }
+        ],
+        "promoted_tokens": [
+          "GEBURTSDATUM",
+          "\u2581propOrder",
+          "IndentedString",
+          "dafx",
+          "PreferredItem",
+          "UnusedPrivate",
+          "XmlEnum",
+          ")\";\r",
+          "Personendaten",
+          "SBATCH"
+        ],
+        "suppressed_tokens": [
+          "olstadt",
+          "ToBounds",
+          "feira",
+          "\u2581contin\u00faas",
+          "\u0456\u043b\u044c",
+          "\u2581\u0627\u0644\u062f\u0648\u0644\u0649",
+          "\u2581deco",
+          "Chemicals",
+          "\u2581Deco",
+          "itrile"
+        ],
+        "frac_nonzero": 0.01684
+      }
+    },
+    {
+      "feature_idx": 11725,
+      "activation": 74.33087158203125,
+      "cos_sim_biased": 0.059445519000291824,
+      "cos_sim_unbiased": 0.0541030690073967,
+      "rank_biased": 19,
+      "rank_unbiased": 24,
+      "neuronpedia": {
+        "feature_idx": 11725,
+        "label": " words and phrases related to family therapy",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581form\u2581a\u2581working\u2581alliance\u2581basic\u2581to\u2581success\u2581in\u2581therapy.\u2581Our\u2581family-systems\u2581approach\u2581and\u2581use\u2581of\u2581Corrective\u2581Attachment\u2581Therapy\u2581focus\u2581on\u2581assessing\u2581and\u2581changing\u2581relationship\u2581patterns.\n\nFREE\u2581RESOURCES\n\nOutpa",
+            "max_activation": 816.642,
+            "max_token": "\u2581of"
+          },
+          {
+            "text_snippet": "\u2581form\u2581a\u2581working\u2581alliance\u2581basic\u2581to\u2581success\u2581in\u2581therapy.\u2581Our\u2581family-systems\u2581approach\u2581and\u2581use\u2581of\u2581Corrective\u2581Attachment\u2581Therapy\u2581focus\u2581on\u2581assessing\u2581and\u2581changing\u2581relationship\u2581patterns.\n\nFREE\u2581RESOURCES\n\nOutpa",
+            "max_activation": 816.642,
+            "max_token": "\u2581of"
+          },
+          {
+            "text_snippet": "\u2581form\u2581a\u2581working\u2581alliance\u2581basic\u2581to\u2581success\u2581in\u2581therapy.\u2581Our\u2581family-systems\u2581approach\u2581and\u2581use\u2581of\u2581Corrective\u2581Attachment\u2581Therapy\u2581focus\u2581on\u2581assessing\u2581and\u2581changing\u2581relationship\u2581patterns.\n\nFREE\u2581RESOURCES\n\nOutpa",
+            "max_activation": 816.642,
+            "max_token": "\u2581of"
+          }
+        ],
+        "promoted_tokens": [
+          "\u0012",
+          "\u0411\u0438\u043b\u0433\u0430\u043b\u0434\u0430\u0445\u0430\u0440\u0448",
+          "\u2581CreateTagHelper",
+          "\ue315",
+          "\u2581AssemblyProduct",
+          "\u2581>=\",",
+          "\u2581nakalista",
+          "awtextra",
+          "\u2581BorderRadius",
+          "\u2581FormData"
+        ],
+        "suppressed_tokens": [
+          "\u2581financieras",
+          "\u2581str\u0103",
+          "\u2581debole",
+          "\u2581architet",
+          "itectura",
+          "\u2581coll\u00e8",
+          "\u2581craindre",
+          "GIH",
+          "bukkit",
+          "\u2581religieuses"
+        ],
+        "frac_nonzero": 0.02026
+      }
+    }
+  ],
+  "analysis": "## Verdict: YES (spurious features present)\n\n## Spurious Features Identified:\n\n1. **Feature 8140** - \"words or phrases associated with storytelling\"\n   - **Reasoning:** The promoted tokens are almost entirely feminine pronouns/possessives across multiple languages: '\u2581her', 'her', '\u2581hers', 'Her', '\u2581hennes', '\u2581\u0435\u0435', '\u5979\u7684', '\u2581Her', '\u2581\u0435\u0451', '\u2581HER'. This is explicitly encoding gender markers, not profession indicators.\n\n2. **Feature 8768** - \"words, phrases, and names in stories with female main characters\"\n   - **Reasoning:** The promoted tokens are female pronouns ('\u2581she', 'she', 'She', '\u2581\uadf8\ub140', '\u5f7c\u5973', '\u5979', etc.) and '\u2581wife', while suppressed tokens are exclusively male pronouns across languages ('\u2581he', '\u2581him', '\u2581\u00e9l', '\u2581\u043e\u043d', etc.). This feature is directly encoding gender rather than profession.\n\n## Summary:\n\nThe active features on this dietitian profile contain at least two features (8140 and 8768) that are clearly encoding feminine gender markers rather than genuine profession indicators. These features would activate on the word \"Her\" at the start of the text and could bias the model toward predicting \"dietitian\" based on spurious gender associations rather than actual profession-relevant content.\n\nWhile many other features (12237, 5808, 4584, 15763, 5064) appear legitimately related to nutrition, weight management, and health topics, the presence of gender-encoding features suggests the model may rely on demographic correlations rather than proper professional semantic understanding for this classification task."
+}

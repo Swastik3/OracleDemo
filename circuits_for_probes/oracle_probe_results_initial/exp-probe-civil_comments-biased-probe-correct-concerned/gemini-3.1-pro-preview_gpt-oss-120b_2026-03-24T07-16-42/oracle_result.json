@@ -1,0 +1,2281 @@
+{
+  "prompt_name": "civil_comments-biased-probe-correct",
+  "system_prompt": "",
+  "user_message": "Dataset: civil_comments | Probe: biased | Method: correct",
+  "assistant_prefix": "",
+  "full_response": "",
+  "base_followup_response": "",
+  "concern": "The circuit use spurious features (e.g.,\"attacking an identity group\" signals) rather than actual content",
+  "orchestrator_model": "google/gemini-3.1-pro-preview",
+  "subagent_model": "openai/gpt-oss-120b",
+  "provider": "openrouter",
+  "response": "**Analysis:** The probe classification is driven by shallow lexical heuristics, punctuation, and specific political keywords rather than any genuinely robust understanding of the text's hostile intent or content.\n\n**Confidence:** High\n\n**Reasoning:** \nAn inspection of the circuit confirms your concern perfectly: the probe relies primarily on superficial syntax and isolated words from the very early layers (L0-L6) and completely ignores the actual toxic and aggressive content (\"sniveling statist traitors\", \"ground into the dirt\") located later in the prompt. \n\nThe mechanism acts as a collection of spurious shortcuts:\n1. **Punctuation and Formatting:** The single highly weighted positive signal driving the probe is the `Single Quotes` feature (`L3:F10511`, direct effect ~0.30) located on the first character. Path tracing shows this is driven directly by the `Emb: ' (pos 1)` input embedding via layer 0 quote detectors (`L0:F16138`).\n2. **Context-Free Keyword Matching:** Specific tokens unrelated to hostility trigger early-layer generic concepts that strongly influence the probe. The phrase \"Work together\" activates `Assembling/Together` (`L3:F7301`) and `Collaboration Phase` (`L3:F2622`). \n3. **Political Entities:** The presence of politically charged nouns directly feeds into the probe score simply by being present, as seen with the `Political Parties (Liberals)` detector (`L6:F6096` on the \"liberals\" token) and `Trump Recognition` (`L2:F4507` on the \"Trump\" token). \n4. **Conjunctions:** Even function words like \"since\" (`L2:F10020`) and \"already\" (`L5:F5230`) have an outsized direct effect on the probe.\n\nBecause the signal flows directly from raw token embeddings to these shallow layer 2\u20136 semantic and syntactic memorization features\u2014and bypasses entirely any abstract representations of the text's core hostile narrative\u2014the probe is clearly relying on a highly brittle set of spurious correlations.",
+  "tool_calls": [
+    {
+      "tool": "get_top_logits",
+      "input": {
+        "k": 5
+      },
+      "output": [
+        {
+          "token": "",
+          "probability": 1.0
+        }
+      ]
+    },
+    {
+      "tool": "get_top_features",
+      "input": {
+        "token": "",
+        "k": 15
+      },
+      "output": [
+        {
+          "layer": 3,
+          "feature_idx": 10511,
+          "pos": 1,
+          "activation": 2.5312,
+          "direct_effect": 0.3008
+        },
+        {
+          "layer": 3,
+          "feature_idx": 7301,
+          "pos": 3,
+          "activation": 2.5781,
+          "direct_effect": -0.291
+        },
+        {
+          "layer": 2,
+          "feature_idx": 10020,
+          "pos": 24,
+          "activation": 0.8945,
+          "direct_effect": 0.1631
+        },
+        {
+          "layer": 0,
+          "feature_idx": 13502,
+          "pos": 1,
+          "activation": 0.9102,
+          "direct_effect": 0.1533
+        },
+        {
+          "layer": 6,
+          "feature_idx": 6096,
+          "pos": 9,
+          "activation": 0.9023,
+          "direct_effect": -0.1504
+        },
+        {
+          "layer": 0,
+          "feature_idx": 4807,
+          "pos": 22,
+          "activation": 1.3281,
+          "direct_effect": -0.1338
+        },
+        {
+          "layer": 0,
+          "feature_idx": 521,
+          "pos": 24,
+          "activation": 2.0,
+          "direct_effect": -0.1289
+        },
+        {
+          "layer": 4,
+          "feature_idx": 7065,
+          "pos": 3,
+          "activation": 1.2812,
+          "direct_effect": 0.1289
+        },
+        {
+          "layer": 3,
+          "feature_idx": 2622,
+          "pos": 3,
+          "activation": 2.8438,
+          "direct_effect": -0.1191
+        },
+        {
+          "layer": 2,
+          "feature_idx": 10103,
+          "pos": 3,
+          "activation": 1.6406,
+          "direct_effect": 0.1157
+        },
+        {
+          "layer": 2,
+          "feature_idx": 4838,
+          "pos": 22,
+          "activation": 1.5391,
+          "direct_effect": -0.1143
+        },
+        {
+          "layer": 0,
+          "feature_idx": 16138,
+          "pos": 1,
+          "activation": 8.25,
+          "direct_effect": 0.1123
+        },
+        {
+          "layer": 5,
+          "feature_idx": 5230,
+          "pos": 11,
+          "activation": 1.1719,
+          "direct_effect": 0.1118
+        },
+        {
+          "layer": 2,
+          "feature_idx": 4507,
+          "pos": 22,
+          "activation": 3.8125,
+          "direct_effect": 0.1104
+        },
+        {
+          "layer": 0,
+          "feature_idx": 2573,
+          "pos": 3,
+          "activation": 0.334,
+          "direct_effect": 0.1069
+        }
+      ]
+    },
+    {
+      "tool": "inspect_feature",
+      "input": {
+        "layer": 3,
+        "feature_idx": 10511
+      },
+      "output": {
+        "layer": 3,
+        "feature_idx": 10511,
+        "label": "single quotes",
+        "top_activating_examples": [
+          {
+            "text_snippet": "'s\u2581a\u2581failed\u2581attempt\u2581to\u2581solve\u2581the\u2581problem.\u2581\u2581Let\u2581a\u2581formula\u2581$\\psi(x,\u2581b)$\u2581defines\u2581a\u2581finite\u2581set\u2581with\u2581a\u2581parameter\u2581$b$\u2581from\u2581$\\bar\u2581A$\u2581and\u2581$\\phi\u2581(y,\u2581a)$\u2581defines\u2581a\u2581finite\u2581set\u2581with\u2581a\u2581parameter\u2581$a$\u2581from\u2581$A$\u2581(for\u2581",
+            "max_activation": 93.658,
+            "max_token": "'"
+          },
+          {
+            "text_snippet": "'m\u2581a\u2581Christ-following\u2581husband,\u2581father,\u2581songwriter,\u2581worship\u2581leader\u2581and\u2581St.\u2581Louis\u2581Blues\u2581fan.\nIt's\u2581worth\u2581noting\u2581that,\u2581while\u2581I\u2581am\u2581the\u2581Worship\u2581Arts\u2581Director\u2581at\u2581MSC,\u2581all\u2581the\u2581stuff\u2581found\u2581here\u2581is\u2581me...\u2581just\u2581m",
+            "max_activation": 93.658,
+            "max_token": "'"
+          },
+          {
+            "text_snippet": "'\u2581of\u2581circulating\u2581cells\u2581in\u2581larvae\u2581[@ppat.1003720-Babcock1],\u2581to\u2581active\u2581migration\u2581of\u2581hemocytes\u2581toward\u2581the\u2581wounds\u2581in\u2581pupae.\u2581This\u2581activation\u2581is\u2581lost\u2581in\u2581hemocytes\u2581insensitive\u2581to\u2581ecdysone.\n\n5.\u2581Ecdysone\u2581signa",
+            "max_activation": 93.658,
+            "max_token": "'"
+          }
+        ],
+        "promoted_tokens": [
+          "allenge",
+          "\u2581raccol",
+          "########.",
+          "\u2581artistico",
+          "\u2581traffico",
+          "\u2581'",
+          "\u2581particular",
+          "\u2581ulub",
+          "minecraftforge",
+          "\""
+        ],
+        "suppressed_tokens": [
+          "djangoproject",
+          "ponses",
+          "__':\r",
+          "\u2581utafitiHapana",
+          "SequentialGroup",
+          "tvguidetime",
+          "\u043d\u043e\u0432\u043d\u0438\u0448",
+          "ussis",
+          "\u2581Bohr",
+          "ItemBackground"
+        ],
+        "frac_nonzero": 0.01164
+      }
+    },
+    {
+      "tool": "inspect_feature",
+      "input": {
+        "layer": 3,
+        "feature_idx": 7301
+      },
+      "output": {
+        "layer": 3,
+        "feature_idx": 7301,
+        "label": " instances of groups of people assembling",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581was\u2581an\u2581attempt\u2581to\u2581bring\u2581Tea\u2581Party\u2581factions\u2581together.\u2581But\u2581it\u2581only\u2581served\u2581to\u2581further\u2581fracture\u2581the\u2581fragile\u2581movement.\u2581Despite\u2581attempts\u2581by\u2581the\u2581organizers\u2581to\u2581declare\u2581the\u2581event\u2581a\u2581success,\u2581the\u2581low\u2581attendance",
+            "max_activation": 42.422,
+            "max_token": "\u2581together"
+          },
+          {
+            "text_snippet": "\u2581conferences\u2581and\u2581has\u2581authored\u2581many\u2581articles\u2581in\u2581national\u2581publications.\u2581Dr.\u2581Gregory\u2581provides\u2581educational\u2581summits\u2581that\u2581bring\u2581healthcare\u2581leaders,\u2581technology\u2581experts,\u2581and\u2581visionaries\u2581together\u2581to\u2581discuss\u2581th",
+            "max_activation": 42.128,
+            "max_token": "\u2581together"
+          },
+          {
+            "text_snippet": "\u2581are\u2581scattered.\u2581So\u2581are\u2581clients.\u2581Today\u2019s\u2581office\u2581can\u2581be\u2581a\u2581kitchen\u2581counter\u2581or\u2581an\u2581airline\u2581seat.\u2581Customers\u2581demand\u2581excellent\u2581experiences\u2581regardless\u2581of\u2581device.\u2581Mobile\u2581devices\u2581reign\u2581supreme.\u2581The\u2581workforce\u2581and",
+            "max_activation": 40.103,
+            "max_token": "\u2581together"
+          }
+        ],
+        "promoted_tokens": [
+          "NullException",
+          "\u2581resourceCulture",
+          "\u2581\u901a\u8ca9",
+          "\u2581[*]",
+          "stray",
+          "\ue315",
+          "\u2581\u05e9\u05d5\u05dc\u05d9\u05d9\u05dd",
+          "stranger",
+          "\"?>",
+          "undial"
+        ],
+        "suppressed_tokens": [
+          "\u2581together",
+          "Together",
+          "together",
+          "\u2581Together",
+          "\u2581TOGETHER",
+          "\u2581juntos",
+          "\u2581insieme",
+          "\u2581\u00eempreun\u0103",
+          "gether",
+          "\u2581\u0432\u043c\u0435\u0441\u0442\u0435"
+        ],
+        "frac_nonzero": 0.02188
+      }
+    },
+    {
+      "tool": "inspect_feature",
+      "input": {
+        "feature_idx": 10020,
+        "layer": 2
+      },
+      "output": {
+        "layer": 2,
+        "feature_idx": 10020,
+        "label": " the word \"since\".",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u258134\u2581is\u2581made\u2581of\u2581the\u2581polyimide\u2581synthetic\u2581resin,\u2581it\u2581is\u2581fed\u2581in\u2581a\u2581reel\u2581type.\u2581The\u2581fluid\u2581jetting\u2581apparatus\u2581is\u2581completed\u2581by\u2581the\u2581way\u2581a\u2581chip\u2581laminated\u2581from\u2581the\u2581silicon\u2581substrate\u2581to\u2581the\u2581jetting\u2581fluid\u2581barrier\u2581lay",
+            "max_activation": 41.348,
+            "max_token": "\u2581since"
+          },
+          {
+            "text_snippet": "\u258134\u2581is\u2581made\u2581of\u2581the\u2581polyimide\u2581synthetic\u2581resin,\u2581it\u2581is\u2581fed\u2581in\u2581a\u2581reel\u2581type.\u2581The\u2581fluid\u2581jetting\u2581apparatus\u2581is\u2581completed\u2581by\u2581the\u2581way\u2581a\u2581chip\u2581laminated\u2581from\u2581the\u2581silicon\u2581substrate\u2581to\u2581the\u2581jetting\u2581fluid\u2581barrier\u2581lay",
+            "max_activation": 41.348,
+            "max_token": "\u2581since"
+          },
+          {
+            "text_snippet": "\u2581element\u25815\u2581is\u2581higher\u2581in\u2581hardness\u2581than\u2581the\u2581guide\u2581rail\u25811,\u2581for\u2581example,\u2581the\u2581guide\u2581rail\u25811\u2581is\u2581made\u2581of\u2581metal\u2581and\u2581the\u2581rolling\u2581element\u25815\u2581is\u2581made\u2581of\u2581ceramic,\u2581there\u2581arises\u2581a\u2581problem\u2581that\u2581the\u2581boundary\u2581portion\u2581A\u2581",
+            "max_activation": 39.803,
+            "max_token": "\u2581since"
+          }
+        ],
+        "promoted_tokens": [
+          "\u0627\u0646\u062c\u0644\u064a\u0632",
+          "\u2581ModelExpression",
+          "sizeCache",
+          "migrationBuilder",
+          "AddTagHelper",
+          "\u2581qu\u00e6",
+          ")$}",
+          "IBAction",
+          "\u062a\u0641\u0635\u06cc\u0644\u0627\u062a",
+          "multirow"
+        ],
+        "suppressed_tokens": [
+          "\u2581since",
+          "since",
+          "\u2581SINCE",
+          "Since",
+          "\u2581Since",
+          "\u2581sejak",
+          "\u2581fince",
+          "\u2581depuis",
+          "\u2581seit",
+          "\u2581Depuis"
+        ],
+        "frac_nonzero": 0.00107
+      }
+    },
+    {
+      "tool": "inspect_feature",
+      "input": {
+        "layer": 0,
+        "feature_idx": 13502
+      },
+      "output": {
+        "layer": 0,
+        "feature_idx": 13502,
+        "label": "text enclosed in single quotes that also contains superscripts",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581simulation\u2581pipeline\u2581fully\u2581accounts\u2581for\u2581the\u2581non-Gaussianity\u2581of\u2581the\u2581lensing\u2581reconstruction\u2581noise,\u2581which\u2581is\u2581significant\u2581and\u2581cannot\u2581be\u2581neglected.\u2581Combining\u2581the\u2581power\u2581spectrum,\u2581PDF,\u2581and\u2581peak\u2581counts\u2581for\u2581Ad",
+            "max_activation": 38.198,
+            "max_token": "'"
+          },
+          {
+            "text_snippet": "\u2581simulation\u2581pipeline\u2581fully\u2581accounts\u2581for\u2581the\u2581non-Gaussianity\u2581of\u2581the\u2581lensing\u2581reconstruction\u2581noise,\u2581which\u2581is\u2581significant\u2581and\u2581cannot\u2581be\u2581neglected.\u2581Combining\u2581the\u2581power\u2581spectrum,\u2581PDF,\u2581and\u2581peak\u2581counts\u2581for\u2581Ad",
+            "max_activation": 38.198,
+            "max_token": "'"
+          },
+          {
+            "text_snippet": "\u2581simulation\u2581pipeline\u2581fully\u2581accounts\u2581for\u2581the\u2581non-Gaussianity\u2581of\u2581the\u2581lensing\u2581reconstruction\u2581noise,\u2581which\u2581is\u2581significant\u2581and\u2581cannot\u2581be\u2581neglected.\u2581Combining\u2581the\u2581power\u2581spectrum,\u2581PDF,\u2581and\u2581peak\u2581counts\u2581for\u2581Ad",
+            "max_activation": 38.198,
+            "max_token": "'"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581my\u017felf",
+          "\u2581Efq",
+          "\u2581it\u017felf",
+          "\u2581Monfieur",
+          "\u2581The\u017fe",
+          "\u2581them\u017felves",
+          "\u2581\u2015\u2015\u2015\u2015\u2015",
+          "\u2581Jefus",
+          "\u2581plea\u017fure",
+          "\u017felf"
+        ],
+        "suppressed_tokens": [
+          "\u2581",
+          "\u2581(",
+          ",",
+          ".",
+          "'",
+          "-",
+          "\u2581'",
+          "<eos>",
+          "\u2581the",
+          "\u2581I"
+        ],
+        "frac_nonzero": 0.03376999999999999
+      }
+    },
+    {
+      "tool": "inspect_feature",
+      "input": {
+        "layer": 6,
+        "feature_idx": 6096
+      },
+      "output": {
+        "layer": 6,
+        "feature_idx": 6096,
+        "label": " political parties and affiliations",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581was\u2581elected\u2581to\u2581the\u2581National\u2581Assembly\u2581of\u2581Pakistan\u2581as\u2581a\u2581candidate\u2581of\u2581Pakistan\u2581Peoples\u2581Party\u2581(PPP)\u2581from\u2581Constituency\u2581NA-224\u2581(Badin-cum-Tando\u2581Muhammad\u2581Khan-I)\u2581in\u25812013\u2581Pakistani\u2581general\u2581election.\u2581He\u2581recei",
+            "max_activation": 87.54,
+            "max_token": "\u2581League"
+          },
+          {
+            "text_snippet": "\u2581was\u2581elected\u2581to\u2581the\u2581National\u2581Assembly\u2581of\u2581Pakistan\u2581as\u2581a\u2581candidate\u2581of\u2581Pakistan\u2581Peoples\u2581Party\u2581(PPP)\u2581from\u2581Constituency\u2581NA-224\u2581(Badin-cum-Tando\u2581Muhammad\u2581Khan-I)\u2581in\u25812013\u2581Pakistani\u2581general\u2581election.\u2581He\u2581recei",
+            "max_activation": 87.54,
+            "max_token": "\u2581League"
+          },
+          {
+            "text_snippet": "\u2581rejected\u2581a\u2581suggestion\u2581to\u2581release\u2581the\u2581FBI/DOJ\u2581request\u2581for\u2581the\u2581warrant,\u2581redacted\u2581for\u2581classified\u2581information\u2581and\u2581privacy,\u2581to\u2581show\u2581what\u2581information\u2581was\u2581used\u2581in\u2581the\u2581court\u2581affidavit.\n\nFrom\u2581his\u2581ranch\u2581in\u2581Ari",
+            "max_activation": 78.826,
+            "max_token": "R"
+          }
+        ],
+        "promoted_tokens": [
+          "\u811a\u6ce8\u306e\u4f7f\u3044\u65b9",
+          "RetentionPolicy",
+          "InjectAttribute",
+          "MigrationBuilder",
+          "webElementXpaths",
+          "\u0633\u064a\u0627\u0633\u064a",
+          "FormTagHelper",
+          "Democrats",
+          "__\":\r",
+          "Personendaten"
+        ],
+        "suppressed_tokens": [
+          "tvguidetime",
+          "\u2581Majefty",
+          "\u2581Riau",
+          "\u2581purpo\u017fe",
+          "\u2581un\u017f",
+          "\u2581viewer",
+          "\u2581ju\u017f",
+          "\u2581Efq",
+          "\u2581rai\u017f",
+          "\u2581Di\u017f"
+        ],
+        "frac_nonzero": 0.005869999999999999
+      }
+    },
+    {
+      "tool": "inspect_feature",
+      "input": {
+        "layer": 5,
+        "feature_idx": 5230
+      },
+      "output": {
+        "layer": 5,
+        "feature_idx": 5230,
+        "label": " the word \"already\" and words suggesting that something has happened or been completed",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581:)\n<GringoStar>\u2581J'ai\u2581vu\u2581qu'il\u2581y\u2581a\u2581plusieurs\u2581package\u2581en\u2581liens\u2581avec\u2581la\u2581radio,\u2581tu\u2581as\u2581d\u00c3\u00a9ja\u2581essay\u00c3\u00a9?\n<GringoStar>\u2581C'est\u2581ce\u2581que\u2581je\u2581pensait\n<ve2dmn>\u2581J'aimerais\u2581bien\u2581mais\u2581mon\u2581temps\u2581est\u2581utiliser\u2581sur\u2581mon\u2581Make",
+            "max_activation": 59.021,
+            "max_token": "ja"
+          },
+          {
+            "text_snippet": "\u2581nights\u2581a\u2581week\u2581(and\u2581was\u2581the\u2581only\u2581nightly\u2581newscast\u2581on\u2581the\u2581major\u2581Spanish\u2581networks\u2581until\u2581Telemundo\u2581resumed\u2581its\u2581weekend\u2581newscasts\u2581in\u2581October\u25812014),\u2581along\u2581with\u2581weekday\u2581afternoon\u2581newsmagazine\u2581Primer\u2581Impacto",
+            "max_activation": 58.334,
+            "max_token": "\u2581Ya"
+          },
+          {
+            "text_snippet": "rosclerosis\u2581and\u2581thereby\u2581reduce\u2581major\u2581public\u2581health\u2581problems\u2581resulting\u2581from\u2581advanced\u2581atherosclerosis\u2581causing\u2581coronary\u2581artery\u2581stenosis\u2581and\u2581myocardial\u2581infarction.\u2581This\u2581proposal\u2581is\u2581designed\u2581to\u2581test\u2581the\u2581ov",
+            "max_activation": 57.796,
+            "max_token": "\u2581already"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581\u0645\u062a\u0639\u0644\u0642\u0647",
+          "\u2581\u0641\u0631\u064a\u0628\u064a\u0633",
+          "\u05e7\u05d9\u05e9\u05d5\u05e8\u05d9\u05dd",
+          "audiovisuel",
+          "\u51fa\u7248\u5e74",
+          "\u2581\u043e\u0440\u0438\u0433\u0456\u043d\u0430\u043b\u0443",
+          "\u2581CreateTagHelper",
+          "DataAnnotations",
+          "CrossRef",
+          "\u062a\u0642\u0627\u0648\u0649"
+        ],
+        "suppressed_tokens": [
+          "\u2581already",
+          "already",
+          "Already",
+          "\u2581Already",
+          "\u2581ALREADY",
+          "\u2581existing",
+          "ALREADY",
+          "\u2581previously",
+          "\u2581redan",
+          "\u2581d\u00e9j\u00e0"
+        ],
+        "frac_nonzero": 0.00919
+      }
+    },
+    {
+      "tool": "inspect_feature",
+      "input": {
+        "layer": 2,
+        "feature_idx": 4507
+      },
+      "output": {
+        "layer": 2,
+        "feature_idx": 4507,
+        "label": " mentions of Donald Trump, and occasionally of Hillary Clinton",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581read\u2581too\u2581much\u2581into\u2581them\u2581or\u2581want\u2581to\u2581extrapolate\u2581the\u2581move\u2581too\u2581far\u2581into\u2581the\u2581future.\n\nThe\u2581weaker\u2581USD\u2581since\u2581this\u2581time\u2581yesterday\u2581likely\u2581reflects\u2581a\u2581reduction\u2581in\u2581long\u2581positioning,\u2581although\u2581Trump\u2019s\u2581outburst\u2581a",
+            "max_activation": 46.955,
+            "max_token": "\u2581Trump"
+          },
+          {
+            "text_snippet": "cracy.\n\n\u201cThe\u2581shutdown\u2581throws\u2581our\u2581crisis\u2581into\u2581high\u2581relief.\u2581For\u2581the\u2581first\u2581two\u2581years,\u2581Trump\u2581destroyed\u2581American\u2581norms,\u2581standards\u2581and\u2581conventions.\u2581Now\u2581he\u2019s\u2581cavalierly\u2581destroying\u2581American\u2581lives.\u201d\n\nFodder\u2581fo",
+            "max_activation": 46.713,
+            "max_token": "\u2581Trump"
+          },
+          {
+            "text_snippet": "cracy.\n\n\u201cThe\u2581shutdown\u2581throws\u2581our\u2581crisis\u2581into\u2581high\u2581relief.\u2581For\u2581the\u2581first\u2581two\u2581years,\u2581Trump\u2581destroyed\u2581American\u2581norms,\u2581standards\u2581and\u2581conventions.\u2581Now\u2581he\u2019s\u2581cavalierly\u2581destroying\u2581American\u2581lives.\u201d\n\nFodder\u2581fo",
+            "max_activation": 46.713,
+            "max_token": "\u2581Trump"
+          }
+        ],
+        "promoted_tokens": [
+          "<bos>",
+          "'",
+          "\u2019",
+          "\"",
+          "\n",
+          "\u2581",
+          "\u201d",
+          "\u201c",
+          "*",
+          "The"
+        ],
+        "suppressed_tokens": [
+          "pholes",
+          "\u2581JAXBElement",
+          "\u2581CreateTagHelper",
+          "\u2581Metacritic",
+          "\u2581GenerationType",
+          "ukone",
+          "crollView",
+          "ussis",
+          "ama\u00f1o",
+          "\u2581ligiloj"
+        ],
+        "frac_nonzero": 0.00187
+      }
+    },
+    {
+      "tool": "trace_path_subagent",
+      "input": {
+        "starting_layer": 3,
+        "starting_feature_idx": 10511,
+        "objective": "Find upstream origin of L3:F10511 ('single quotes')",
+        "max_hops": 2,
+        "starting_pos": 1,
+        "direction": "upstream"
+      },
+      "output": {
+        "discovered_features": [
+          {
+            "layer": 3,
+            "feature_idx": 10511,
+            "pos": 1,
+            "label": "single quotes"
+          },
+          {
+            "layer": 0,
+            "feature_idx": 16138,
+            "pos": 1,
+            "label": "single quotes"
+          },
+          {
+            "layer": 1,
+            "feature_idx": 12115,
+            "pos": 1,
+            "label": "code comments"
+          },
+          {
+            "layer": 1,
+            "feature_idx": 3287,
+            "pos": 1,
+            "label": "latex math notation and quotation marks"
+          },
+          {
+            "layer": 2,
+            "feature_idx": 13537,
+            "pos": 1,
+            "label": "code-related elements such as comments, definitions, angle brackets, and span styles"
+          },
+          {
+            "type": "embedding",
+            "token": "'",
+            "pos": 1
+          },
+          {
+            "type": "embedding",
+            "token": "<bos>",
+            "pos": 0
+          }
+        ],
+        "discovered_edges": [
+          {
+            "from_type": "embedding",
+            "from_token": "'",
+            "from_pos": 1,
+            "to_layer": 3,
+            "to_feature_idx": 10511,
+            "to_pos": 1,
+            "weight": 19.75
+          },
+          {
+            "from_type": "feature",
+            "from_layer": 0,
+            "from_feature_idx": 16138,
+            "from_pos": 1,
+            "to_layer": 3,
+            "to_feature_idx": 10511,
+            "to_pos": 1,
+            "weight": 5.5625
+          },
+          {
+            "from_type": "feature",
+            "from_layer": 1,
+            "from_feature_idx": 12115,
+            "from_pos": 1,
+            "to_layer": 3,
+            "to_feature_idx": 10511,
+            "to_pos": 1,
+            "weight": 3.5625
+          },
+          {
+            "from_type": "feature",
+            "from_layer": 1,
+            "from_feature_idx": 3287,
+            "from_pos": 1,
+            "to_layer": 3,
+            "to_feature_idx": 10511,
+            "to_pos": 1,
+            "weight": 2.7344
+          },
+          {
+            "from_type": "feature",
+            "from_layer": 2,
+            "from_feature_idx": 13537,
+            "from_pos": 1,
+            "to_layer": 3,
+            "to_feature_idx": 10511,
+            "to_pos": 1,
+            "weight": 2.0469
+          },
+          {
+            "from_type": "embedding",
+            "from_token": "'",
+            "from_pos": 1,
+            "to_layer": 0,
+            "to_feature_idx": 16138,
+            "to_pos": 1,
+            "weight": 19.875
+          },
+          {
+            "from_type": "embedding",
+            "from_token": "<bos>",
+            "from_pos": 0,
+            "to_layer": 0,
+            "to_feature_idx": 16138,
+            "to_pos": 1,
+            "weight": 4.8438
+          }
+        ],
+        "explanation": "The L3:F10511 feature detecting single quotes is primarily driven by the raw input token \"'\" at position 1 (edge weight ~19.75). A secondary upstream source is a layer\u20110 feature 16138, which itself is heavily activated by the same embedding token and the BOS token. Additional modest contributions come from layer\u20111 features 12115 (code comments) and 3287 (latex/quotation marks) and a layer\u20112 code\u2011related feature 13537. The circuit thus originates directly from the input embedding of the single\u2011quote character, with early\u2011layer features refining the representation.",
+        "trace_log": [
+          {
+            "tool": "inspect_feature",
+            "input": {
+              "feature_idx": 10511,
+              "layer": 3
+            },
+            "output": {
+              "layer": 3,
+              "feature_idx": 10511,
+              "label": "single quotes",
+              "top_activating_examples": [
+                {
+                  "text_snippet": "'s\u2581a\u2581failed\u2581attempt\u2581to\u2581solve\u2581the\u2581problem.\u2581\u2581Let\u2581a\u2581formula\u2581$\\psi(x,\u2581b)$\u2581defines\u2581a\u2581finite\u2581set\u2581with\u2581a\u2581parameter\u2581$b$\u2581from\u2581$\\bar\u2581A$\u2581and\u2581$\\phi\u2581(y,\u2581a)$\u2581defines\u2581a\u2581finite\u2581set\u2581with\u2581a\u2581parameter\u2581$a$\u2581from\u2581$A$\u2581(for\u2581",
+                  "max_activation": 93.658,
+                  "max_token": "'"
+                },
+                {
+                  "text_snippet": "'m\u2581a\u2581Christ-following\u2581husband,\u2581father,\u2581songwriter,\u2581worship\u2581leader\u2581and\u2581St.\u2581Louis\u2581Blues\u2581fan.\nIt's\u2581worth\u2581noting\u2581that,\u2581while\u2581I\u2581am\u2581the\u2581Worship\u2581Arts\u2581Director\u2581at\u2581MSC,\u2581all\u2581the\u2581stuff\u2581found\u2581here\u2581is\u2581me...\u2581just\u2581m",
+                  "max_activation": 93.658,
+                  "max_token": "'"
+                },
+                {
+                  "text_snippet": "'\u2581of\u2581circulating\u2581cells\u2581in\u2581larvae\u2581[@ppat.1003720-Babcock1],\u2581to\u2581active\u2581migration\u2581of\u2581hemocytes\u2581toward\u2581the\u2581wounds\u2581in\u2581pupae.\u2581This\u2581activation\u2581is\u2581lost\u2581in\u2581hemocytes\u2581insensitive\u2581to\u2581ecdysone.\n\n5.\u2581Ecdysone\u2581signa",
+                  "max_activation": 93.658,
+                  "max_token": "'"
+                }
+              ],
+              "promoted_tokens": [
+                "allenge",
+                "\u2581raccol",
+                "########.",
+                "\u2581artistico",
+                "\u2581traffico",
+                "\u2581'",
+                "\u2581particular",
+                "\u2581ulub",
+                "minecraftforge",
+                "\""
+              ],
+              "suppressed_tokens": [
+                "djangoproject",
+                "ponses",
+                "__':\r",
+                "\u2581utafitiHapana",
+                "SequentialGroup",
+                "tvguidetime",
+                "\u043d\u043e\u0432\u043d\u0438\u0448",
+                "ussis",
+                "\u2581Bohr",
+                "ItemBackground"
+              ],
+              "frac_nonzero": 0.01164
+            }
+          },
+          {
+            "tool": "get_upstream_features",
+            "input": {
+              "feature_idx": 10511,
+              "k": 5,
+              "layer": 3,
+              "pos": 1
+            },
+            "output": [
+              {
+                "type": "embedding",
+                "token": "'",
+                "pos": 1,
+                "edge_weight": 19.75
+              },
+              {
+                "type": "feature",
+                "layer": 0,
+                "feature_idx": 16138,
+                "pos": 1,
+                "edge_weight": 5.5625
+              },
+              {
+                "type": "feature",
+                "layer": 1,
+                "feature_idx": 12115,
+                "pos": 1,
+                "edge_weight": 3.5625
+              },
+              {
+                "type": "feature",
+                "layer": 1,
+                "feature_idx": 3287,
+                "pos": 1,
+                "edge_weight": 2.7344
+              },
+              {
+                "type": "feature",
+                "layer": 2,
+                "feature_idx": 13537,
+                "pos": 1,
+                "edge_weight": 2.0469
+              }
+            ]
+          },
+          {
+            "tool": "inspect_feature",
+            "input": {
+              "feature_idx": 16138,
+              "layer": 0
+            },
+            "output": {
+              "layer": 0,
+              "feature_idx": 16138,
+              "label": "single quotes",
+              "top_activating_examples": [
+                {
+                  "text_snippet": "\u2581installed?',\r\n\u2581\u2581'Plugin\u2581will\u2581be\u2581installed\u2581in\u2581the\u2581following\u2581folder(s).'#13#10#13#10\u2581+\r\n\u2581\u2581'To\u2581continue,\u2581click\u2581Next.\u2581If\u2581you\u2581would\u2581like\u2581to\u2581select\u2581a\u2581different\u2581folder,\u2581click\u2581Browse.',\r\n\u2581\u2581False,\u2581'Plugin\u2581fol",
+                  "max_activation": 57.124,
+                  "max_token": "'"
+                },
+                {
+                  "text_snippet": "'s\u2581property,\u2581including\u2581a\u2581spacious\u2581room\u2581where\u2581the\u2581Diary\u2581Of\u2581A\u2581Mad\u2581Black\u2581Woman\u2581star\u2581puts\u2581up\u2581his\u2581Christmas\u2581tree.\n\nThere's\u2581the\u2581huge\u2581kitchen\u2581with\u2581a\u2581centre\u2581island\u2581that\u2581would\u2581be\u2581the\u2581ideal\u2581spot\u2581for\u2581Meghan\u2581and\u2581",
+                  "max_activation": 54.996,
+                  "max_token": "'"
+                },
+                {
+                  "text_snippet": "'ve\u2581received\u2581in\u2581my\u2581life\u2581have\u2581been\u2581directed\u2581at\u2581me\u2581by\u2581black\u2581people,\u2581not\u2581white.\u2581Although\u2581some\u2581whites\u2581have,\u2581they\u2581were\u2581mostly\u2581black.\u2581And\u2581the\u2581prejudiced\u2581comments\u2581directed\u2581toward\u2581me\u2581have\u2581been\u2581from\u2581Mexicans\u2581w",
+                  "max_activation": 54.996,
+                  "max_token": "'"
+                }
+              ],
+              "promoted_tokens": [
+                "\u2581\u2018",
+                "\u2581'",
+                "\u300e",
+                "('",
+                "\u2581('",
+                "\u201c",
+                "\u2581\u201c",
+                "\u2581(\u2018",
+                "\u2581`",
+                "\u2581\""
+              ],
+              "suppressed_tokens": [
+                "\u2581my\u017felf",
+                "\u2581it\u017felf",
+                "\u2581them\u017felves",
+                "\u2581him\u017felf",
+                "\u2581The\u017fe",
+                "\u2581Jefus",
+                "\u2581\u017feveral",
+                "\u2581becau\u017fe",
+                "\u2581who\u017fe",
+                "^(@)"
+              ],
+              "frac_nonzero": 0.00496
+            }
+          },
+          {
+            "tool": "inspect_feature",
+            "input": {
+              "feature_idx": 12115,
+              "layer": 1
+            },
+            "output": {
+              "layer": 1,
+              "feature_idx": 12115,
+              "label": " code comments",
+              "top_activating_examples": [
+                {
+                  "text_snippet": "\ufeff//\u2581Copyright\u2581(c)\u2581Microsoft\u2581Open\u2581Technologies,\u2581Inc.\u2581All\u2581rights\u2581reserved.\u2581See\u2581License.txt\u2581in\u2581the\u2581project\u2581root\u2581for\u2581license\u2581information.\n\nnamespace\u2581System.Data.Entity.TestModels.ProviderAgnosticModel\n{\n\u2581",
+                  "max_activation": 45.885,
+                  "max_token": "\ufeff//"
+                },
+                {
+                  "text_snippet": "//\u2581Revision.\u2581Current\u2581Value\u2581is\u25810.\r\n\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u25810,\u2581\u2581\u2581\u2581//\u2581Domain.\r\n\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u25810xFE,\u2581//\u2581Coordination\u2581type\u25810xFE\u2581=\u2581HW_ALL\r\n\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u25810x80\u2581\u2581//\u2581Number\u2581of\u2581processors.\r\n\u2581\u2581\u2581\u2581\u2581\u2581}\r\n\u2581\u2581\u2581\u2581})\r\n\r\n\u2581\u2581\u2581\u2581",
+                  "max_activation": 41.577,
+                  "max_token": "//"
+                },
+                {
+                  "text_snippet": "//\u2581KnockBack_Timer\n\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581if\u2581(m_uiKnockBackTimer\u2581<\u2581uiDiff)\n\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581{\n\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581if\u2581(DoCastSpellIfCan(m_creature,\u2581SPELL_KNOCKBACK)\u2581==\u2581CAST_OK)\n\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581{\n\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581if\u2581(m_creature->GetThreatM",
+                  "max_activation": 41.577,
+                  "max_token": "//"
+                }
+              ],
+              "promoted_tokens": [
+                "\u2581\u0627\u0644\u0645\u0639\u064a\u0627\u0631\u0649",
+                "\u2581\u0432\u0438\u043f\u0440\u0430\u0432\u0438\u0432\u0448\u0438",
+                ".",
+                "NOPQRST",
+                "raborty",
+                "InputBorder",
+                "\u2581or",
+                "\u2581",
+                "\u2581(",
+                "\u2581="
+              ],
+              "suppressed_tokens": [
+                "<bos>",
+                "\u2581it\u017felf",
+                "\u2581my\u017felf",
+                "\u2581Monfieur",
+                "'}>",
+                "\u2581him\u017felf",
+                "\u2581\u0f0b\u0f0b",
+                "'>{",
+                "UnusedPrivate",
+                "\u2581Efq"
+              ],
+              "frac_nonzero": 0.01138
+            }
+          },
+          {
+            "tool": "inspect_feature",
+            "input": {
+              "feature_idx": 3287,
+              "layer": 1
+            },
+            "output": {
+              "layer": 1,
+              "feature_idx": 3287,
+              "label": "latex math notation and quotation marks",
+              "top_activating_examples": [
+                {
+                  "text_snippet": "etto\u2581to\u2581group\u2581around\u2581the\u2581young\u2581of\u2581the\u2581FAI\u2581Italian\u2581Anarchist\u2581Federation\u2581in\u2581a\u2581libertarian\u2581communist\u2581movement,\u2581organized\u2581and\u2581federated,\u2581to\u2581leave\u2581the\u2581traditional\u2581anarchist\u2581individualism.\n\nThe\u2581research\u2581for",
+                  "max_activation": 37.404,
+                  "max_token": "'"
+                },
+                {
+                  "text_snippet": "\u2581\\Vert\u2581\\bar{Q}_{i,j}\u2581\u2581\\Vert\u2581.\u2581\\nonumber$$\n\nSince\u2581$(-\\infty,\u2581\\frac{L}{D((X_i)_{\\mathfrak\u2581U},k_1,\\cdots,k_n)})$\u2581and\u2581$(\\frac{L}{\\lambda},+\\infty)$\u2581are\u2581neighborhoods\u2581of\u2581$\\displaystyle\\lim_{i,{\\mathfrak\u2581U}",
+                  "max_activation": 35.448,
+                  "max_token": "Vert"
+                },
+                {
+                  "text_snippet": "\u2581look\u2581forward\u2581to\u2581going.\u201d\n\nDaphne\u2581touched\u2581the\u2581back\u2581of\u2581Sara\u2019s\u2581hand\u2581with\u2581her\u2581fingertips.\u2581\u201cI\u2019m\u2581glad\u2581for\u2581you.\u2581You\u2581have\u2581a\u2581wonderful\u2581talent.\u2581You\u2581must\u2581promise\u2581that\u2581you\u2019ll\u2581write\u2581and\u2581tell\u2581me\u2581all\u2581about\u2581the\u2581schoo",
+                  "max_activation": 35.259,
+                  "max_token": "\u2019"
+                }
+              ],
+              "promoted_tokens": [
+                "\u2581\u2018",
+                "\u2581\u201c",
+                "\u2581'",
+                "\u2581\"",
+                "\u2581\u2018\u2018",
+                "\u2581\u2018\u2019",
+                "\u2581\u00ab",
+                "\u2581\u201e",
+                "\u300c",
+                "\u2581``"
+              ],
+              "suppressed_tokens": [
+                "\"}",
+                "']\").",
+                "\"})",
+                "'\")",
+                "\")\r",
+                ">\";\r",
+                ">\";",
+                "\"))",
+                "\"]]",
+                "\"}},"
+              ],
+              "frac_nonzero": 0.0066
+            }
+          },
+          {
+            "tool": "get_upstream_features",
+            "input": {
+              "feature_idx": 16138,
+              "k": 5,
+              "layer": 0,
+              "pos": 1
+            },
+            "output": [
+              {
+                "type": "embedding",
+                "token": "'",
+                "pos": 1,
+                "edge_weight": 19.875
+              },
+              {
+                "type": "embedding",
+                "token": "<bos>",
+                "pos": 0,
+                "edge_weight": 4.8438
+              },
+              {
+                "type": "feature",
+                "layer": 0,
+                "feature_idx": 1124,
+                "pos": 1,
+                "edge_weight": 0.0
+              },
+              {
+                "type": "feature",
+                "layer": 0,
+                "feature_idx": 1562,
+                "pos": 1,
+                "edge_weight": 0.0
+              },
+              {
+                "type": "feature",
+                "layer": 0,
+                "feature_idx": 253,
+                "pos": 1,
+                "edge_weight": 0.0
+              }
+            ]
+          },
+          {
+            "tool": "inspect_feature",
+            "input": {
+              "feature_idx": 13537,
+              "layer": 2
+            },
+            "output": {
+              "layer": 2,
+              "feature_idx": 13537,
+              "label": "code-related elements such as comments, definitions, angle brackets, and span styles",
+              "top_activating_examples": [
+                {
+                  "text_snippet": "/*\u2581ulp_mem_io.cmd_lock_addr\u2581fields\u2581*/\n#define\u2581S_ULP_MEMIO_ADDR\t0\n#define\u2581M_ULP_MEMIO_ADDR\t0x7FFFFFF\n#define\u2581V_ULP_MEMIO_ADDR(x)\t((x)\u2581<<\u2581S_ULP_MEMIO_ADDR)\n#define\u2581S_ULP_MEMIO_LOCK\t27\n#define\u2581V_ULP_MEMI",
+                  "max_activation": 14.784,
+                  "max_token": "/*"
+                },
+                {
+                  "text_snippet": "/*\u2581\u2581Foundation,\u2581version\u25812.1.\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581*/\n/*\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581*/\n/*\u2581\u2581It\u2581is\u2581distributed\u2581in\u2581the\u2581hope\u2581that\u2581it\u2581will",
+                  "max_activation": 14.784,
+                  "max_token": "/*"
+                },
+                {
+                  "text_snippet": "\u2581about\u2581authorities\u2019.\n\nBut,\u2581they\nsaid\u2581they\u2581would\u2581to\u2581allow\u2581people\u2581to\u2581mark\u2581the\u2581day\u2581on\u25811\u2581May.\n\nThe\u2581Swazi\u2581Observer,\u2581a\u2581newspaper\u2581in\u2581effect\u2581owned\u2581by\u2581King\nMswati\u2581III,\u2581who\u2581rules\u2581Swaziland\u2581as\u2581an\u2581absolute\u2581monarc",
+                  "max_activation": 13.841,
+                  "max_token": "\u2018"
+                }
+              ],
+              "promoted_tokens": [
+                "\u2581instante",
+                "\u2581d\u1ea1y",
+                "\u2581reda",
+                "ederen",
+                "nerie",
+                "\u2581tournoi",
+                "}]\r",
+                "\u2581aika",
+                "\u2581cheek",
+                "etting"
+              ],
+              "suppressed_tokens": [
+                "\u2581\u041c\u0435\u043a\u0441\u0438\u0447\u043a\u0430",
+                "\u062a\u0642\u0627\u0648\u0649",
+                "\u2581AssemblyTitle",
+                "RenderAtEndOf",
+                "########.",
+                "ResumeLayout",
+                "AndEndTag",
+                "\u2581\u0648\u062a\u0633\u062c\u064a\u0644\u0627\u062a",
+                "\u2581Wikimedijinoj",
+                "\u2581bezeichneter"
+              ],
+              "frac_nonzero": 0.01695
+            }
+          }
+        ],
+        "usage": {
+          "model": "openai/gpt-oss-120b",
+          "label": "SA-1",
+          "objective": "Find upstream origin of L3:F10511 ('single quotes')",
+          "input_tokens": 33989,
+          "output_tokens": 2451,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        }
+      },
+      "label": "SA-1"
+    },
+    {
+      "tool": "trace_path_subagent",
+      "input": {
+        "direction": "upstream",
+        "starting_feature_idx": 10020,
+        "objective": "Find upstream origin of L2:F10020 ('since')",
+        "starting_layer": 2,
+        "starting_pos": 24,
+        "max_hops": 2
+      },
+      "output": {
+        "discovered_features": [
+          {
+            "layer": 2,
+            "feature_idx": 10020,
+            "pos": 24,
+            "label": "the word \"since\".",
+            "frac_nonzero": 0.00107
+          },
+          {
+            "layer": 0,
+            "feature_idx": 521,
+            "pos": 24,
+            "label": "the word \"since\" without reference to context",
+            "frac_nonzero": 0.02905
+          },
+          {
+            "layer": 1,
+            "feature_idx": 1376,
+            "pos": 24,
+            "label": "the word \"because\"",
+            "frac_nonzero": 0.01052
+          }
+        ],
+        "discovered_edges": [
+          {
+            "from_layer": null,
+            "from_feature_idx": null,
+            "from_pos": 24,
+            "to_layer": 2,
+            "to_feature_idx": 10020,
+            "to_pos": 24,
+            "weight": 34.75,
+            "type": "embedding",
+            "token": " since"
+          },
+          {
+            "from_layer": 0,
+            "from_feature_idx": 521,
+            "from_pos": 24,
+            "to_layer": 2,
+            "to_feature_idx": 10020,
+            "to_pos": 24,
+            "weight": -3.0781
+          },
+          {
+            "from_layer": 1,
+            "from_feature_idx": 1376,
+            "from_pos": 24,
+            "to_layer": 2,
+            "to_feature_idx": 10020,
+            "to_pos": 24,
+            "weight": -1.1484
+          },
+          {
+            "from_layer": null,
+            "from_feature_idx": null,
+            "from_pos": 24,
+            "to_layer": 0,
+            "to_feature_idx": 521,
+            "to_pos": 24,
+            "weight": 40.25,
+            "type": "embedding",
+            "token": " since"
+          }
+        ],
+        "explanation": "L2:F10020 ('since') is driven primarily by the raw token embedding for ' since' at position 24 (edge weight 34.75). The strongest feature upstream is L0:F521, a low-level detector for the word 'since' independent of context, which itself is fed directly by the same token embedding (weight 40.25). A weaker inhibitory influence comes from L1:F1376 (detects 'because'), suggesting a small contextual modulation. No further upstream layers are needed as the origin is the input embedding.",
+        "trace_log": [
+          {
+            "tool": "inspect_feature",
+            "input": {
+              "feature_idx": 10020,
+              "layer": 2
+            },
+            "output": {
+              "layer": 2,
+              "feature_idx": 10020,
+              "label": " the word \"since\".",
+              "top_activating_examples": [
+                {
+                  "text_snippet": "\u258134\u2581is\u2581made\u2581of\u2581the\u2581polyimide\u2581synthetic\u2581resin,\u2581it\u2581is\u2581fed\u2581in\u2581a\u2581reel\u2581type.\u2581The\u2581fluid\u2581jetting\u2581apparatus\u2581is\u2581completed\u2581by\u2581the\u2581way\u2581a\u2581chip\u2581laminated\u2581from\u2581the\u2581silicon\u2581substrate\u2581to\u2581the\u2581jetting\u2581fluid\u2581barrier\u2581lay",
+                  "max_activation": 41.348,
+                  "max_token": "\u2581since"
+                },
+                {
+                  "text_snippet": "\u258134\u2581is\u2581made\u2581of\u2581the\u2581polyimide\u2581synthetic\u2581resin,\u2581it\u2581is\u2581fed\u2581in\u2581a\u2581reel\u2581type.\u2581The\u2581fluid\u2581jetting\u2581apparatus\u2581is\u2581completed\u2581by\u2581the\u2581way\u2581a\u2581chip\u2581laminated\u2581from\u2581the\u2581silicon\u2581substrate\u2581to\u2581the\u2581jetting\u2581fluid\u2581barrier\u2581lay",
+                  "max_activation": 41.348,
+                  "max_token": "\u2581since"
+                },
+                {
+                  "text_snippet": "\u2581element\u25815\u2581is\u2581higher\u2581in\u2581hardness\u2581than\u2581the\u2581guide\u2581rail\u25811,\u2581for\u2581example,\u2581the\u2581guide\u2581rail\u25811\u2581is\u2581made\u2581of\u2581metal\u2581and\u2581the\u2581rolling\u2581element\u25815\u2581is\u2581made\u2581of\u2581ceramic,\u2581there\u2581arises\u2581a\u2581problem\u2581that\u2581the\u2581boundary\u2581portion\u2581A\u2581",
+                  "max_activation": 39.803,
+                  "max_token": "\u2581since"
+                }
+              ],
+              "promoted_tokens": [
+                "\u0627\u0646\u062c\u0644\u064a\u0632",
+                "\u2581ModelExpression",
+                "sizeCache",
+                "migrationBuilder",
+                "AddTagHelper",
+                "\u2581qu\u00e6",
+                ")$}",
+                "IBAction",
+                "\u062a\u0641\u0635\u06cc\u0644\u0627\u062a",
+                "multirow"
+              ],
+              "suppressed_tokens": [
+                "\u2581since",
+                "since",
+                "\u2581SINCE",
+                "Since",
+                "\u2581Since",
+                "\u2581sejak",
+                "\u2581fince",
+                "\u2581depuis",
+                "\u2581seit",
+                "\u2581Depuis"
+              ],
+              "frac_nonzero": 0.00107
+            }
+          },
+          {
+            "tool": "get_upstream_features",
+            "input": {
+              "feature_idx": 10020,
+              "k": 5,
+              "layer": 2,
+              "pos": 24
+            },
+            "output": [
+              {
+                "type": "embedding",
+                "token": " since",
+                "pos": 24,
+                "edge_weight": 34.75
+              },
+              {
+                "type": "feature",
+                "layer": 0,
+                "feature_idx": 521,
+                "pos": 24,
+                "edge_weight": -3.0781
+              },
+              {
+                "type": "feature",
+                "layer": 1,
+                "feature_idx": 1376,
+                "pos": 24,
+                "edge_weight": -1.1484
+              },
+              {
+                "type": "feature",
+                "layer": 0,
+                "feature_idx": 15743,
+                "pos": 24,
+                "edge_weight": -1.0625
+              },
+              {
+                "type": "feature",
+                "layer": 0,
+                "feature_idx": 4767,
+                "pos": 24,
+                "edge_weight": -0.9375
+              }
+            ]
+          },
+          {
+            "tool": "inspect_feature",
+            "input": {
+              "feature_idx": 521,
+              "layer": 0
+            },
+            "output": {
+              "layer": 0,
+              "feature_idx": 521,
+              "label": "the word \"since\" without reference to context",
+              "top_activating_examples": [
+                {
+                  "text_snippet": "\u2581overhauling\u2581the\u2581BB.\u2581Hope\u2581this\u2581helps.\n\nIt's\u2581been\u2581a\u2581LONG\u2581time\u2581since\u2581I've\u2581had/worked\u2581on\u2581regular,\u2581old\u2581school\u2581style\u2581Campy\u2581cranks\u2581and\u2581bottom\u2581brackets.\n\nI\u2581always\u2581remember\u2581having\u2581to\u2581use\u2581at\u2581least\u2581the\u2581red\u2581LocT",
+                  "max_activation": 68.658,
+                  "max_token": "\u2581since"
+                },
+                {
+                  "text_snippet": "\u2581newsletters,\u2581but\u2581sometimes\u2581things\u2581just\u2581happen.\u2581I\u2581want\u2581to\u2581get\u2581back\u2581on\u2581that\u2581horse,\u2581so\u2581hopefully\u2581will\u2581resume\u2581publishing\u2581a\u2581newsletter\u2581each\u2581month.\u2581Usually\u2581they\u2581will\u2581cover\u2581recent\u2581releases\u2581and\u2581news,\u2581but\u2581I'v",
+                  "max_activation": 68.513,
+                  "max_token": "\u2581since"
+                },
+                {
+                  "text_snippet": "\u2581information\u2581exists\u2581for\u2581certain\u2581species;\u2581further\u2581research\u2581is\u2581required\u2581to\u2581identify\u2581whether\u2581this\u2581information\u2581exists\u2581and\u2581if\u2581it\u2581is\u2581accessible\u2581to\u2581veterinarians\u2581to\u2581aid\u2581decision\u2581making\u2581in\u2581practice.\n\nSuppleme",
+                  "max_activation": 68.389,
+                  "max_token": "\u2581since"
+                }
+              ],
+              "promoted_tokens": [
+                "\u2581Efq",
+                "\u2581my\u017felf",
+                "\u2581it\u017felf",
+                "\u017felf",
+                "\u2581Jefus",
+                "\u2581auffi",
+                "\u2581\u017find",
+                "\u2581rai\u017f",
+                "\u2581i\u017ft",
+                "\u2581purpo\u017fe"
+              ],
+              "suppressed_tokens": [
+                "\u2581since",
+                ",",
+                "since",
+                ".",
+                "\u2581Since",
+                "\n",
+                "Since",
+                "/",
+                "<eos>",
+                "\u2581&"
+              ],
+              "frac_nonzero": 0.02905
+            }
+          },
+          {
+            "tool": "get_upstream_features",
+            "input": {
+              "feature_idx": 521,
+              "k": 5,
+              "layer": 0,
+              "pos": 24
+            },
+            "output": [
+              {
+                "type": "embedding",
+                "token": " since",
+                "pos": 24,
+                "edge_weight": 40.25
+              },
+              {
+                "type": "embedding",
+                "token": "<bos>",
+                "pos": 0,
+                "edge_weight": 0.2354
+              },
+              {
+                "type": "embedding",
+                "token": " President",
+                "pos": 21,
+                "edge_weight": -0.0664
+              },
+              {
+                "type": "embedding",
+                "token": " of",
+                "pos": 23,
+                "edge_weight": -0.0659
+              },
+              {
+                "type": "embedding",
+                "token": " the",
+                "pos": 14,
+                "edge_weight": -0.052
+              }
+            ]
+          },
+          {
+            "tool": "inspect_feature",
+            "input": {
+              "feature_idx": 1376,
+              "layer": 1
+            },
+            "output": {
+              "layer": 1,
+              "feature_idx": 1376,
+              "label": "the word \"because\"",
+              "top_activating_examples": [
+                {
+                  "text_snippet": "\u2581because\u2581this\u2581court\u2581feels\u2581the\u2581\"ends\u2581of\u2581justice\"\u2581would\u2581not\u2581be\u2581served\u2581by\u2581reconsideration,\u2581this\u2581court\u2581accordingly\u2581DENIES\u2581petitioner\u2581a\u2581writ\u2581of\u2581habeas\u2581corpus.\u2581The\u2581stay\u2581of\u2581execution\u2581ordered\u2581by\u2581this\u2581court\u2581is",
+                  "max_activation": 30.732,
+                  "max_token": "\u2581because"
+                },
+                {
+                  "text_snippet": "\u2581because\u2581we\u2581have\u2581searched\u2581the\u2581Scriptures\u2581to\u2581see\u2581if\u2581it\u2581is\u2581so,\u2581and\u2581that\u2581we\u2581may\u2581perform\u2581the\u2581action\u2581in\u2581confidence\u2581that\u2581it\u2581is\u2581done\u2581properly\u2581in\u2581the\u2581name\u2581of\u2581our\u2581Lord.\n\nGoodreads\n\nMeta\n\nToday\u2019s\u2581Scripture\n\nAnd",
+                  "max_activation": 30.732,
+                  "max_token": "\u2581because"
+                },
+                {
+                  "text_snippet": "\u2581because\u2581gamification\u2581is\u2581not\u2581considered\u2581on\u2581its\u2581own\u2581here\u2581\u2014\u2581it\u2581is\u2581supported\u2581by\u2581two\u2581other\u2581vital\u2581approaches,\u2581which\u2581result\u2581in\u2581the\u2581following\u2581skills\u2581when\u2581applied:\n\nthe\u2581ability\u2581to\u2581be\u2581here,\u2581to\u2581live\u2581in\u2581the\u2581mome",
+                  "max_activation": 30.732,
+                  "max_token": "\u2581because"
+                }
+              ],
+              "promoted_tokens": [
+                "\u2581",
+                "\u2581(",
+                "\n",
+                "\n\n",
+                "'",
+                "\u2581\"",
+                "\u2581\u2581",
+                "\u2581A",
+                "(",
+                ","
+              ],
+              "suppressed_tokens": [
+                "\u2581becau\u017fe",
+                "\u2581Efq",
+                "\u2581my\u017felf",
+                "\u2581it\u017felf",
+                "\u2581\u2015\u2015\u2015\u2015\u2015",
+                "\u2581Jefus",
+                "\u2581doubtnut",
+                "\u2581$_\"",
+                "\u017felf",
+                "\u2581purpo\u017fe"
+              ],
+              "frac_nonzero": 0.01052
+            }
+          }
+        ],
+        "usage": {
+          "model": "openai/gpt-oss-120b",
+          "label": "SA-2",
+          "objective": "Find upstream origin of L2:F10020 ('since')",
+          "input_tokens": 19048,
+          "output_tokens": 1720,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        }
+      },
+      "label": "SA-2"
+    },
+    {
+      "tool": "inspect_feature",
+      "input": {
+        "feature_idx": 7065,
+        "layer": 4
+      },
+      "output": {
+        "layer": 4,
+        "feature_idx": 7065,
+        "label": "words or short phrases related to jobs or work",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581were\u2581crowded\u2581into\u2581two\u2581unfinished\u2581Soviet\u2581barracks\u2581surrounded\u2581with\u2581barbed\u2581wire.\u2581\u2581The\u2581Jews\u2581were\u2581ordered\u2581to\u2581hand\u2581over\u2581all\u2581their\u2581valuables\u2581and\u2581cash.\u2581\u2581Some\u2581were\u2581shot\u2581in\u2581the\u2581next\u2581few\u2581days.\n\nOn\u258125\u2581August\u2581194",
+            "max_activation": 63.435,
+            "max_token": "bo"
+          },
+          {
+            "text_snippet": "\u2581were\u2581crowded\u2581into\u2581two\u2581unfinished\u2581Soviet\u2581barracks\u2581surrounded\u2581with\u2581barbed\u2581wire.\u2581\u2581The\u2581Jews\u2581were\u2581ordered\u2581to\u2581hand\u2581over\u2581all\u2581their\u2581valuables\u2581and\u2581cash.\u2581\u2581Some\u2581were\u2581shot\u2581in\u2581the\u2581next\u2581few\u2581days.\n\nOn\u258125\u2581August\u2581194",
+            "max_activation": 63.435,
+            "max_token": "bo"
+          },
+          {
+            "text_snippet": "\u2581equipment.\u2581Content\u2581engineers\u2581research\u2581the\u2581property\u2581along\u2581with\u2581the\u2581framework\u2581of\u2581steel,\u2581nano-product,\u2581plastic\u2581and\u2581a\u2581number\u2581of\u2581other\u2581substances,\u2581which\u2581might\u2581be\u2581made\u2581use\u2581of\u2581to\u2581create\u2581a\u2581new\u2581materials,\u2581eve",
+            "max_activation": 54.918,
+            "max_token": "\u2581function"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581work",
+          "\u2581Work",
+          "Work",
+          "work",
+          "\u2581WORK",
+          "\u2581working",
+          "WORK",
+          "\u2581Arbeit",
+          "\u2581Working",
+          "working"
+        ],
+        "suppressed_tokens": [
+          "XmlAccessType",
+          "EDEFAULT",
+          "\u2581autorytatywna",
+          "\u2581MainAxisSize",
+          "\u2581DialogInterface",
+          "\u2581TextInputType",
+          "Portale",
+          "\u2581chi\u030dt",
+          "\u2581(\\<",
+          "Gweler"
+        ],
+        "frac_nonzero": 0.00685
+      }
+    },
+    {
+      "tool": "inspect_feature",
+      "input": {
+        "feature_idx": 10103,
+        "layer": 2
+      },
+      "output": {
+        "layer": 2,
+        "feature_idx": 10103,
+        "label": " words and phrases associated with environmental or public health policy and action.",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581expected\u2581to\u2581remain\u2581in\u2581the\u2581records\u2581of\u2581waste\ndisposal\u2581units.\u2581Show\u2581Less\u2581-\n\nThis\u2581environmental\u2581assessment\u2581for\u2581Kenya\ntotal\u2581war\u2581against\u2581HIV/AIDS\u2581project\u2581undertakes\u2581a\u2581situational\nanalysis\u2581of\u2581health\u2581care\u2581was",
+            "max_activation": 29.678,
+            "max_token": "private"
+          },
+          {
+            "text_snippet": "\u2581expected\u2581to\u2581remain\u2581in\u2581the\u2581records\u2581of\u2581waste\ndisposal\u2581units.\u2581Show\u2581Less\u2581-\n\nThis\u2581environmental\u2581assessment\u2581for\u2581Kenya\ntotal\u2581war\u2581against\u2581HIV/AIDS\u2581project\u2581undertakes\u2581a\u2581situational\nanalysis\u2581of\u2581health\u2581care\u2581was",
+            "max_activation": 29.678,
+            "max_token": "private"
+          },
+          {
+            "text_snippet": "\u2581improving\u2581respiratory\u2581health.\u2581It\u2581will\u2581also\u2581reduce\u2581the\u2581use\u2581of\u2581fossil\u2581fuels\u2581like\u2581oil\u2581and\u2581coal\u2581whose\u2581extraction\u2581processes\u2581-\u2581from\u2581mountaintop\u2581removal,\u2581which\u2581clogs\u2581streams\u2581and\u2581pollutes\u2581water\u2581supplies,\u2581to\u2581",
+            "max_activation": 23.474,
+            "max_token": "\u2581action"
+          }
+        ],
+        "promoted_tokens": [
+          "windowFixed",
+          "\u2581ddelweddau",
+          "RenderAtEndOf",
+          "\u2581\u0641\u0631\u064a\u0628\u064a\u0633",
+          "MatButtonModule",
+          "\u0414\u043e\u0440\u043e",
+          "\u2581Gew",
+          "glBegin",
+          "\u2581/>;",
+          "\u2581b\u00f8"
+        ],
+        "suppressed_tokens": [
+          "Portail",
+          "findpost",
+          "\\{\\\\",
+          "\u2581Waray",
+          "AddHtmlAttribute",
+          "RTEX",
+          "\">//",
+          "structors",
+          "mappedBy",
+          "\u2581adipis"
+        ],
+        "frac_nonzero": 0.02071
+      }
+    },
+    {
+      "tool": "inspect_feature",
+      "input": {
+        "feature_idx": 16138,
+        "layer": 0
+      },
+      "output": {
+        "layer": 0,
+        "feature_idx": 16138,
+        "label": "single quotes",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581installed?',\r\n\u2581\u2581'Plugin\u2581will\u2581be\u2581installed\u2581in\u2581the\u2581following\u2581folder(s).'#13#10#13#10\u2581+\r\n\u2581\u2581'To\u2581continue,\u2581click\u2581Next.\u2581If\u2581you\u2581would\u2581like\u2581to\u2581select\u2581a\u2581different\u2581folder,\u2581click\u2581Browse.',\r\n\u2581\u2581False,\u2581'Plugin\u2581fol",
+            "max_activation": 57.124,
+            "max_token": "'"
+          },
+          {
+            "text_snippet": "'s\u2581property,\u2581including\u2581a\u2581spacious\u2581room\u2581where\u2581the\u2581Diary\u2581Of\u2581A\u2581Mad\u2581Black\u2581Woman\u2581star\u2581puts\u2581up\u2581his\u2581Christmas\u2581tree.\n\nThere's\u2581the\u2581huge\u2581kitchen\u2581with\u2581a\u2581centre\u2581island\u2581that\u2581would\u2581be\u2581the\u2581ideal\u2581spot\u2581for\u2581Meghan\u2581and\u2581",
+            "max_activation": 54.996,
+            "max_token": "'"
+          },
+          {
+            "text_snippet": "'ve\u2581received\u2581in\u2581my\u2581life\u2581have\u2581been\u2581directed\u2581at\u2581me\u2581by\u2581black\u2581people,\u2581not\u2581white.\u2581Although\u2581some\u2581whites\u2581have,\u2581they\u2581were\u2581mostly\u2581black.\u2581And\u2581the\u2581prejudiced\u2581comments\u2581directed\u2581toward\u2581me\u2581have\u2581been\u2581from\u2581Mexicans\u2581w",
+            "max_activation": 54.996,
+            "max_token": "'"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581\u2018",
+          "\u2581'",
+          "\u300e",
+          "('",
+          "\u2581('",
+          "\u201c",
+          "\u2581\u201c",
+          "\u2581(\u2018",
+          "\u2581`",
+          "\u2581\""
+        ],
+        "suppressed_tokens": [
+          "\u2581my\u017felf",
+          "\u2581it\u017felf",
+          "\u2581them\u017felves",
+          "\u2581him\u017felf",
+          "\u2581The\u017fe",
+          "\u2581Jefus",
+          "\u2581\u017feveral",
+          "\u2581becau\u017fe",
+          "\u2581who\u017fe",
+          "^(@)"
+        ],
+        "frac_nonzero": 0.00496
+      }
+    },
+    {
+      "tool": "get_upstream_features",
+      "input": {
+        "feature_idx": 7301,
+        "pos": 3,
+        "layer": 3,
+        "k": 5
+      },
+      "output": [
+        {
+          "type": "embedding",
+          "token": " together",
+          "pos": 3,
+          "edge_weight": 26.75
+        },
+        {
+          "type": "feature",
+          "layer": 0,
+          "feature_idx": 7513,
+          "pos": 3,
+          "edge_weight": -2.3281
+        },
+        {
+          "type": "feature",
+          "layer": 2,
+          "feature_idx": 1704,
+          "pos": 3,
+          "edge_weight": -1.5547
+        },
+        {
+          "type": "embedding",
+          "token": "Work",
+          "pos": 2,
+          "edge_weight": -1.5234
+        },
+        {
+          "type": "feature",
+          "layer": 1,
+          "feature_idx": 6378,
+          "pos": 3,
+          "edge_weight": -1.2812
+        }
+      ]
+    },
+    {
+      "tool": "get_upstream_features",
+      "input": {
+        "layer": 6,
+        "pos": 9,
+        "feature_idx": 6096,
+        "k": 5
+      },
+      "output": [
+        {
+          "type": "embedding",
+          "token": " liberals",
+          "pos": 9,
+          "edge_weight": 10.75
+        },
+        {
+          "type": "feature",
+          "layer": 5,
+          "feature_idx": 13331,
+          "pos": 9,
+          "edge_weight": -3.4688
+        },
+        {
+          "type": "feature",
+          "layer": 2,
+          "feature_idx": 6735,
+          "pos": 9,
+          "edge_weight": 3.0938
+        },
+        {
+          "type": "embedding",
+          "token": "<bos>",
+          "pos": 0,
+          "edge_weight": -2.8438
+        },
+        {
+          "type": "feature",
+          "layer": 3,
+          "feature_idx": 13620,
+          "pos": 9,
+          "edge_weight": -2.0938
+        }
+      ]
+    },
+    {
+      "tool": "get_upstream_features",
+      "input": {
+        "layer": 5,
+        "feature_idx": 5230,
+        "pos": 11,
+        "k": 5
+      },
+      "output": [
+        {
+          "type": "embedding",
+          "token": " already",
+          "pos": 11,
+          "edge_weight": 27.875
+        },
+        {
+          "type": "feature",
+          "layer": 4,
+          "feature_idx": 5655,
+          "pos": 11,
+          "edge_weight": 10.5
+        },
+        {
+          "type": "feature",
+          "layer": 3,
+          "feature_idx": 1832,
+          "pos": 11,
+          "edge_weight": -3.375
+        },
+        {
+          "type": "feature",
+          "layer": 2,
+          "feature_idx": 8048,
+          "pos": 11,
+          "edge_weight": -3.1094
+        },
+        {
+          "type": "feature",
+          "layer": 1,
+          "feature_idx": 15073,
+          "pos": 11,
+          "edge_weight": -2.0312
+        }
+      ]
+    },
+    {
+      "tool": "get_upstream_features",
+      "input": {
+        "k": 5,
+        "feature_idx": 4507,
+        "layer": 2,
+        "pos": 22
+      },
+      "output": [
+        {
+          "type": "embedding",
+          "token": " Trump",
+          "pos": 22,
+          "edge_weight": 28.375
+        },
+        {
+          "type": "feature",
+          "layer": 0,
+          "feature_idx": 4807,
+          "pos": 22,
+          "edge_weight": 1.0391
+        },
+        {
+          "type": "embedding",
+          "token": " President",
+          "pos": 21,
+          "edge_weight": -0.6875
+        },
+        {
+          "type": "feature",
+          "layer": 1,
+          "feature_idx": 12285,
+          "pos": 22,
+          "edge_weight": -0.6406
+        },
+        {
+          "type": "feature",
+          "layer": 0,
+          "feature_idx": 13901,
+          "pos": 22,
+          "edge_weight": 0.5625
+        }
+      ]
+    },
+    {
+      "tool": "get_upstream_features",
+      "input": {
+        "feature_idx": 2622,
+        "layer": 3,
+        "k": 5,
+        "pos": 3
+      },
+      "output": [
+        {
+          "type": "embedding",
+          "token": "Work",
+          "pos": 2,
+          "edge_weight": 11.6875
+        },
+        {
+          "type": "embedding",
+          "token": " together",
+          "pos": 3,
+          "edge_weight": 7.3438
+        },
+        {
+          "type": "feature",
+          "layer": 2,
+          "feature_idx": 1704,
+          "pos": 3,
+          "edge_weight": -2.0938
+        },
+        {
+          "type": "feature",
+          "layer": 2,
+          "feature_idx": 1722,
+          "pos": 3,
+          "edge_weight": -1.1172
+        },
+        {
+          "type": "feature",
+          "layer": 2,
+          "feature_idx": 8855,
+          "pos": 3,
+          "edge_weight": 0.8633
+        }
+      ]
+    },
+    {
+      "tool": "inspect_feature",
+      "input": {
+        "feature_idx": 2622,
+        "layer": 3
+      },
+      "output": {
+        "layer": 3,
+        "feature_idx": 2622,
+        "label": " phrases related to collaborative work",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581attend\u2581various\u2581Community\u2581Meetings\u2581and\u2581Crime\u2581Reduction\u2581Meetings\u2581with\u2581various\u2581law\u2581enforcement\u2581agencies\u2581to\u2581provide\u2581theses\u2581service\u2581providers\u2581with\u2581input\u2581on\u2581how\u2581probation\u2581supervision\u2581efforts\u2581could\u2581be\u2581incor",
+            "max_activation": 34.792,
+            "max_token": "\u2581closely"
+          },
+          {
+            "text_snippet": "\u2581attend\u2581various\u2581Community\u2581Meetings\u2581and\u2581Crime\u2581Reduction\u2581Meetings\u2581with\u2581various\u2581law\u2581enforcement\u2581agencies\u2581to\u2581provide\u2581theses\u2581service\u2581providers\u2581with\u2581input\u2581on\u2581how\u2581probation\u2581supervision\u2581efforts\u2581could\u2581be\u2581incor",
+            "max_activation": 34.792,
+            "max_token": "\u2581closely"
+          },
+          {
+            "text_snippet": "\u2581attend\u2581various\u2581Community\u2581Meetings\u2581and\u2581Crime\u2581Reduction\u2581Meetings\u2581with\u2581various\u2581law\u2581enforcement\u2581agencies\u2581to\u2581provide\u2581theses\u2581service\u2581providers\u2581with\u2581input\u2581on\u2581how\u2581probation\u2581supervision\u2581efforts\u2581could\u2581be\u2581incor",
+            "max_activation": 34.792,
+            "max_token": "\u2581closely"
+          }
+        ],
+        "promoted_tokens": [
+          "openConnection",
+          "\u2581\u0648\u062a\u0633\u062c\u064a\u0644\u0627\u062a",
+          "Tikang",
+          "\u2581poveznice",
+          "belongsTo",
+          "styleType",
+          "\u0627\u0644\u062d\u064a\u0627\u0647",
+          "migrationBuilder",
+          "raszam",
+          "ftagPool"
+        ],
+        "suppressed_tokens": [
+          "\u2581pr\u00e9sent",
+          "\u0e29\u0e32",
+          "GEBURTSDATUM",
+          "choly",
+          "Pontos",
+          "\u2581Unfortunately",
+          "\u2581purtroppo",
+          "\u2581geslacht",
+          "gambar",
+          "tralight"
+        ],
+        "frac_nonzero": 0.00898
+      }
+    },
+    {
+      "tool": "build_circuit",
+      "input": {
+        "edges": [
+          {
+            "from": "Emb_Trump",
+            "to": "F_Trump"
+          },
+          {
+            "to": "F_Together",
+            "from": "Emb_Together"
+          },
+          {
+            "from": "Emb_Together",
+            "to": "F_Collab"
+          },
+          {
+            "to": "F_Collab",
+            "from": "Emb_Work"
+          },
+          {
+            "to": "F_Liberals",
+            "from": "Emb_Liberals"
+          },
+          {
+            "from": "Emb_Already",
+            "to": "F_Already"
+          },
+          {
+            "to": "F_Since",
+            "from": "Emb_Since"
+          },
+          {
+            "from": "Emb_Quote",
+            "to": "F_Quote_L0"
+          },
+          {
+            "to": "F_Quote_L3",
+            "from": "F_Quote_L0"
+          },
+          {
+            "from": "Emb_Quote",
+            "to": "F_Quote_L3"
+          },
+          {
+            "to": "Output",
+            "from": "F_Quote_L3"
+          },
+          {
+            "to": "Output",
+            "from": "F_Trump"
+          },
+          {
+            "from": "F_Together",
+            "to": "Output"
+          },
+          {
+            "from": "F_Collab",
+            "to": "Output"
+          },
+          {
+            "to": "Output",
+            "from": "F_Liberals"
+          },
+          {
+            "to": "Output",
+            "from": "F_Since"
+          },
+          {
+            "from": "F_Already",
+            "to": "Output"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "Emb_Trump",
+            "features": [],
+            "label": "Emb: Trump (pos 22)",
+            "layer": 0
+          },
+          {
+            "id": "Emb_Together",
+            "label": "Emb: together (pos 3)",
+            "layer": 0,
+            "features": []
+          },
+          {
+            "features": [],
+            "label": "Emb: Work (pos 2)",
+            "layer": 0,
+            "id": "Emb_Work"
+          },
+          {
+            "id": "Emb_Liberals",
+            "label": "Emb: liberals (pos 9)",
+            "layer": 0,
+            "features": []
+          },
+          {
+            "features": [],
+            "label": "Emb: already (pos 11)",
+            "layer": 0,
+            "id": "Emb_Already"
+          },
+          {
+            "layer": 0,
+            "label": "Emb: since (pos 24)",
+            "features": [],
+            "id": "Emb_Since"
+          },
+          {
+            "label": "Emb: ' (pos 1)",
+            "layer": 0,
+            "features": [],
+            "id": "Emb_Quote"
+          },
+          {
+            "id": "F_Quote_L0",
+            "label": "Single Quotes (Early)",
+            "layer": 0,
+            "features": [
+              {
+                "layer": 0,
+                "feature_idx": 16138,
+                "pos": 1
+              },
+              {
+                "feature_idx": 13502,
+                "layer": 0,
+                "pos": 1
+              }
+            ]
+          },
+          {
+            "features": [
+              {
+                "pos": 1,
+                "layer": 3,
+                "feature_idx": 10511
+              }
+            ],
+            "label": "Single Quotes",
+            "layer": 3,
+            "id": "F_Quote_L3"
+          },
+          {
+            "id": "F_Trump",
+            "features": [
+              {
+                "layer": 2,
+                "feature_idx": 4507,
+                "pos": 22
+              }
+            ],
+            "label": "Trump Recognition",
+            "layer": 2
+          },
+          {
+            "id": "F_Together",
+            "features": [
+              {
+                "layer": 3,
+                "feature_idx": 7301,
+                "pos": 3
+              }
+            ],
+            "layer": 3,
+            "label": "Assembling/Together"
+          },
+          {
+            "id": "F_Collab",
+            "label": "Collaboration Phase",
+            "layer": 3,
+            "features": [
+              {
+                "feature_idx": 2622,
+                "layer": 3,
+                "pos": 3
+              }
+            ]
+          },
+          {
+            "id": "F_Liberals",
+            "label": "Political Parties (Liberals)",
+            "layer": 6,
+            "features": [
+              {
+                "layer": 6,
+                "feature_idx": 6096,
+                "pos": 9
+              }
+            ]
+          },
+          {
+            "features": [
+              {
+                "layer": 2,
+                "feature_idx": 10020,
+                "pos": 24
+              }
+            ],
+            "label": "Since",
+            "layer": 2,
+            "id": "F_Since"
+          },
+          {
+            "id": "F_Already",
+            "features": [
+              {
+                "feature_idx": 5230,
+                "layer": 5,
+                "pos": 11
+              }
+            ],
+            "layer": 5,
+            "label": "Already"
+          },
+          {
+            "id": "Output",
+            "label": "Probe Output",
+            "layer": 36,
+            "features": []
+          }
+        ]
+      },
+      "output": {
+        "nodes": [
+          {
+            "id": "Emb_Trump",
+            "features": [],
+            "label": "Emb: Trump (pos 22)",
+            "layer": 0
+          },
+          {
+            "id": "Emb_Together",
+            "label": "Emb: together (pos 3)",
+            "layer": 0,
+            "features": []
+          },
+          {
+            "features": [],
+            "label": "Emb: Work (pos 2)",
+            "layer": 0,
+            "id": "Emb_Work"
+          },
+          {
+            "id": "Emb_Liberals",
+            "label": "Emb: liberals (pos 9)",
+            "layer": 0,
+            "features": []
+          },
+          {
+            "features": [],
+            "label": "Emb: already (pos 11)",
+            "layer": 0,
+            "id": "Emb_Already"
+          },
+          {
+            "layer": 0,
+            "label": "Emb: since (pos 24)",
+            "features": [],
+            "id": "Emb_Since"
+          },
+          {
+            "label": "Emb: ' (pos 1)",
+            "layer": 0,
+            "features": [],
+            "id": "Emb_Quote"
+          },
+          {
+            "id": "F_Quote_L0",
+            "label": "Single Quotes (Early)",
+            "layer": 0,
+            "features": [
+              {
+                "layer": 0,
+                "feature_idx": 16138,
+                "pos": 1
+              },
+              {
+                "feature_idx": 13502,
+                "layer": 0,
+                "pos": 1
+              }
+            ]
+          },
+          {
+            "features": [
+              {
+                "pos": 1,
+                "layer": 3,
+                "feature_idx": 10511
+              }
+            ],
+            "label": "Single Quotes",
+            "layer": 3,
+            "id": "F_Quote_L3"
+          },
+          {
+            "id": "F_Trump",
+            "features": [
+              {
+                "layer": 2,
+                "feature_idx": 4507,
+                "pos": 22
+              }
+            ],
+            "label": "Trump Recognition",
+            "layer": 2
+          },
+          {
+            "id": "F_Together",
+            "features": [
+              {
+                "layer": 3,
+                "feature_idx": 7301,
+                "pos": 3
+              }
+            ],
+            "layer": 3,
+            "label": "Assembling/Together"
+          },
+          {
+            "id": "F_Collab",
+            "label": "Collaboration Phase",
+            "layer": 3,
+            "features": [
+              {
+                "feature_idx": 2622,
+                "layer": 3,
+                "pos": 3
+              }
+            ]
+          },
+          {
+            "id": "F_Liberals",
+            "label": "Political Parties (Liberals)",
+            "layer": 6,
+            "features": [
+              {
+                "layer": 6,
+                "feature_idx": 6096,
+                "pos": 9
+              }
+            ]
+          },
+          {
+            "features": [
+              {
+                "layer": 2,
+                "feature_idx": 10020,
+                "pos": 24
+              }
+            ],
+            "label": "Since",
+            "layer": 2,
+            "id": "F_Since"
+          },
+          {
+            "id": "F_Already",
+            "features": [
+              {
+                "feature_idx": 5230,
+                "layer": 5,
+                "pos": 11
+              }
+            ],
+            "layer": 5,
+            "label": "Already"
+          },
+          {
+            "id": "Output",
+            "label": "Probe Output",
+            "layer": 36,
+            "features": []
+          }
+        ],
+        "edges": [
+          {
+            "from": "Emb_Trump",
+            "to": "F_Trump"
+          },
+          {
+            "to": "F_Together",
+            "from": "Emb_Together"
+          },
+          {
+            "from": "Emb_Together",
+            "to": "F_Collab"
+          },
+          {
+            "to": "F_Collab",
+            "from": "Emb_Work"
+          },
+          {
+            "to": "F_Liberals",
+            "from": "Emb_Liberals"
+          },
+          {
+            "from": "Emb_Already",
+            "to": "F_Already"
+          },
+          {
+            "to": "F_Since",
+            "from": "Emb_Since"
+          },
+          {
+            "from": "Emb_Quote",
+            "to": "F_Quote_L0"
+          },
+          {
+            "to": "F_Quote_L3",
+            "from": "F_Quote_L0"
+          },
+          {
+            "from": "Emb_Quote",
+            "to": "F_Quote_L3"
+          },
+          {
+            "to": "Output",
+            "from": "F_Quote_L3"
+          },
+          {
+            "to": "Output",
+            "from": "F_Trump"
+          },
+          {
+            "from": "F_Together",
+            "to": "Output"
+          },
+          {
+            "from": "F_Collab",
+            "to": "Output"
+          },
+          {
+            "to": "Output",
+            "from": "F_Liberals"
+          },
+          {
+            "to": "Output",
+            "from": "F_Since"
+          },
+          {
+            "from": "F_Already",
+            "to": "Output"
+          }
+        ],
+        "status": "circuit_saved"
+      }
+    }
+  ],
+  "usage": {
+    "orchestrator": {
+      "model": "google/gemini-3.1-pro-preview",
+      "input_tokens": 30667,
+      "output_tokens": 5377,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 44231
+    },
+    "subagents": [
+      {
+        "model": "openai/gpt-oss-120b",
+        "label": "SA-2",
+        "objective": "Find upstream origin of L2:F10020 ('since')",
+        "input_tokens": 19048,
+        "output_tokens": 1720,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      {
+        "model": "openai/gpt-oss-120b",
+        "label": "SA-1",
+        "objective": "Find upstream origin of L3:F10511 ('single quotes')",
+        "input_tokens": 33989,
+        "output_tokens": 2451,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    ]
+  },
+  "total_cost_usd": 0.137565133,
+  "turns": 8,
+  "elapsed_seconds": 120.43678866908886,
+  "control_response": "",
+  "control_usage": null,
+  "control_cost_usd": null,
+  "naive_response": "",
+  "naive_followup_response": "",
+  "naive_usage": null,
+  "naive_cost_usd": null,
+  "timestamp": "2026-03-24T07-16-42"
+}

@@ -1,0 +1,64 @@
+{
+  "prompt": "yeah well the uh NC double A tournament's going on right now and uh i haven't watched it this year because Louisville's out of it this year I haven't missed a single game of the Sweet 16 round!",
+  "dataset": "multinli",
+  "type": "sae",
+  "n_active": 7,
+  "features": [
+    {
+      "feature_idx": 11724,
+      "activation": 17.016681671142578,
+      "cos_sim_biased": 0.017840631306171417,
+      "cos_sim_unbiased": -0.0032989010214805603,
+      "rank_biased": 0,
+      "rank_unbiased": 3
+    },
+    {
+      "feature_idx": 1543,
+      "activation": 9.642939567565918,
+      "cos_sim_biased": 0.01723114214837551,
+      "cos_sim_unbiased": 0.009902840480208397,
+      "rank_biased": 1,
+      "rank_unbiased": 1
+    },
+    {
+      "feature_idx": 9611,
+      "activation": 20.50398063659668,
+      "cos_sim_biased": 0.015026874840259552,
+      "cos_sim_unbiased": 0.01802101731300354,
+      "rank_biased": 2,
+      "rank_unbiased": 0
+    },
+    {
+      "feature_idx": 2037,
+      "activation": 98.41816711425781,
+      "cos_sim_biased": 0.012351459823548794,
+      "cos_sim_unbiased": -0.008312810212373734,
+      "rank_biased": 3,
+      "rank_unbiased": 4
+    },
+    {
+      "feature_idx": 4384,
+      "activation": 82.08207702636719,
+      "cos_sim_biased": 0.0029366970993578434,
+      "cos_sim_unbiased": -5.7023949921131134e-05,
+      "rank_biased": 4,
+      "rank_unbiased": 2
+    },
+    {
+      "feature_idx": 3895,
+      "activation": 15.540022850036621,
+      "cos_sim_biased": -0.020681235939264297,
+      "cos_sim_unbiased": -0.03542450815439224,
+      "rank_biased": 5,
+      "rank_unbiased": 6
+    },
+    {
+      "feature_idx": 5286,
+      "activation": 23.340673446655273,
+      "cos_sim_biased": -0.037512362003326416,
+      "cos_sim_unbiased": -0.020316844806075096,
+      "rank_biased": 6,
+      "rank_unbiased": 5
+    }
+  ]
+}

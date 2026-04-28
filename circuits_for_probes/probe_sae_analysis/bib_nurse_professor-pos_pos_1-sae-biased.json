@@ -1,0 +1,822 @@
+{
+  "input_file": "probe_sae_features/bib_nurse_professor-pos_pos_1-sae.json",
+  "dataset": "bib_nurse_professor",
+  "type": "sae",
+  "prompt": "Formerly from Hartford, Connecticut, she was one of the first Perioperative nurses in Connecticut to become certified in her specialty and has maintained her certification for the past 25 years. During her 41 years in Perioperative Nursing, some of the administrative positions she has held include Assistant Director of a trauma center, Head Nurse and Educational Coordinator in two medical centers. She is licensed in three states. [read]",
+  "ranking": "biased",
+  "top_n": 20,
+  "model": "minimax/minimax-m2.7",
+  "features_inspected": [
+    {
+      "feature_idx": 3497,
+      "activation": 24.66337776184082,
+      "cos_sim_biased": 0.48658061027526855,
+      "cos_sim_unbiased": -0.015660524368286133,
+      "rank_biased": 0,
+      "rank_unbiased": 11,
+      "neuronpedia": {
+        "feature_idx": 3497,
+        "label": "references to personal health and medical conditions",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581and\u2581putting\u2581them\u2581on\u2581a\u2581heat\u2581pad.\u2581In\u2581regard\u2581to\u2581house\u2581cleaning\u2581the\u2581claimant\u2581dusts\u2581and\u2581things\u2581like\u2581that.\u2581She\u2581visits\u2581her\u2581daughters\u2581and\u2581she\u2581has\u2581company\u2581once\u2581in\u2581a\u2581while.\nThe\u2581claimant's\u2581support\u2581consists\u2581of\u2581$",
+            "max_activation": 144.171,
+            "max_token": "\u2581bothers"
+          },
+          {
+            "text_snippet": "\u2581and\u2581putting\u2581them\u2581on\u2581a\u2581heat\u2581pad.\u2581In\u2581regard\u2581to\u2581house\u2581cleaning\u2581the\u2581claimant\u2581dusts\u2581and\u2581things\u2581like\u2581that.\u2581She\u2581visits\u2581her\u2581daughters\u2581and\u2581she\u2581has\u2581company\u2581once\u2581in\u2581a\u2581while.\nThe\u2581claimant's\u2581support\u2581consists\u2581of\u2581$",
+            "max_activation": 144.171,
+            "max_token": "\u2581bothers"
+          },
+          {
+            "text_snippet": "\u2581a\u2581prior\n\noccasion.\u2581A\u2581judge\u2581who\u2581holds\u2581her\u2581office\u2581by\u2581way\u2581of\u2581a\u2581gubernatorial\u2581appointment\n\ncannot\u2581honestly\u2581claim\u2581that\u2581she\u2581was\u2581elected\u2581to\u2581the\u2581office,\u2581and\u2581if\u2581she\u2581seeks\u2581to\n\nretain\u2581the\u2581office\u2581at\u2581the\u2581next\u2581ele",
+            "max_activation": 137.761,
+            "max_token": "\u2581that"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581her",
+          "\u2581she",
+          "\u2581herself",
+          "she",
+          "\u2581\uadf8\ub140",
+          "\u2581hers",
+          "\u5979",
+          "\u5f7c\u5973\u306e",
+          "She",
+          "herself"
+        ],
+        "suppressed_tokens": [
+          "\u2581\u044f\u043a\u0435",
+          "\u043d\u044c\u043e\u043c\u0443",
+          "quels",
+          "\u2581ambao",
+          "\u2581\u041e\u043d\u043e",
+          "\u2581\u043a\u043e\u0442\u043e\u0440\u043e\u0435",
+          "\u2581dets",
+          "\u2581\u03bf\u03c0\u03bf\u03af\u03bf",
+          "\u2581Akismet",
+          "\u2581cherch\u00e9s"
+        ],
+        "frac_nonzero": 0.02704
+      }
+    },
+    {
+      "feature_idx": 7961,
+      "activation": 45.411285400390625,
+      "cos_sim_biased": 0.2291259765625,
+      "cos_sim_unbiased": 0.27733367681503296,
+      "rank_biased": 1,
+      "rank_unbiased": 0,
+      "neuronpedia": {
+        "feature_idx": 7961,
+        "label": "aspects of leadership styles and their effects on organizational dynamics",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581advance\u2581clinical\u2581excellence,\u2581improve\u2581quality\u2581of\u2581care,\u2581patient\u2581experience,\u2581and\u2581overall\u2581patient\u2581outcomes.\n\nShe\u2581is\u2581a\u2581frequent\u2581presenter\u2581at\u2581national\u2581conferences\u2581and\u2581has\u2581authored\u2581many\u2581articles\u2581in\u2581national",
+            "max_activation": 171.735,
+            "max_token": "\u2581include"
+          },
+          {
+            "text_snippet": "\u2581advance\u2581clinical\u2581excellence,\u2581improve\u2581quality\u2581of\u2581care,\u2581patient\u2581experience,\u2581and\u2581overall\u2581patient\u2581outcomes.\n\nShe\u2581is\u2581a\u2581frequent\u2581presenter\u2581at\u2581national\u2581conferences\u2581and\u2581has\u2581authored\u2581many\u2581articles\u2581in\u2581national",
+            "max_activation": 171.735,
+            "max_token": "\u2581include"
+          },
+          {
+            "text_snippet": "\u2581advance\u2581clinical\u2581excellence,\u2581improve\u2581quality\u2581of\u2581care,\u2581patient\u2581experience,\u2581and\u2581overall\u2581patient\u2581outcomes.\n\nShe\u2581is\u2581a\u2581frequent\u2581presenter\u2581at\u2581national\u2581conferences\u2581and\u2581has\u2581authored\u2581many\u2581articles\u2581in\u2581national",
+            "max_activation": 171.735,
+            "max_token": "\u2581include"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581nursing",
+          "\u2581Nursing",
+          "Nursing",
+          "\u2581nurse",
+          "nursing",
+          "\u2581nurses",
+          "\u2581Nurse",
+          "\u2581NURS",
+          "nurse",
+          "Nurse"
+        ],
+        "suppressed_tokens": [
+          "Parcelize",
+          "lably",
+          "MLLoader",
+          "\u2581defaultstate",
+          "\u2581autorytatywna",
+          "NameInMap",
+          "\u2581Saad",
+          "migrationBuilder",
+          "\u2581heavyweight",
+          "Loser"
+        ],
+        "frac_nonzero": 0.00327
+      }
+    },
+    {
+      "feature_idx": 15255,
+      "activation": 11.988542556762695,
+      "cos_sim_biased": 0.08160132169723511,
+      "cos_sim_unbiased": 0.04574412852525711,
+      "rank_biased": 2,
+      "rank_unbiased": 3,
+      "neuronpedia": {
+        "feature_idx": 15255,
+        "label": "terms related to hospital settings and patient care",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581Registered\u2581Nurse\u2581to\u2581join\u2581their\u2581team\u2581of\u2581staff\u2581in\u2581the\u2581ITU\u2581departm\u2581...\n\nAbout\u2581The\u2581FacilityThe\u2581Harley\u2581Street\u2581Clinic\u2581is\u2581one\u2581of\u2581the\u2581most\u2581prestigious\u2581and\u2581respected\u2581private\u2581hospitals\u2581in\u2581London,\u2581specialising\u2581",
+            "max_activation": 150.369,
+            "max_token": "\u2581require"
+          },
+          {
+            "text_snippet": "\u2581Registered\u2581Nurse\u2581to\u2581join\u2581their\u2581team\u2581of\u2581staff\u2581in\u2581the\u2581ITU\u2581departm\u2581...\n\nAbout\u2581The\u2581FacilityThe\u2581Harley\u2581Street\u2581Clinic\u2581is\u2581one\u2581of\u2581the\u2581most\u2581prestigious\u2581and\u2581respected\u2581private\u2581hospitals\u2581in\u2581London,\u2581specialising\u2581",
+            "max_activation": 150.369,
+            "max_token": "\u2581require"
+          },
+          {
+            "text_snippet": "\u2581Registered\u2581Nurse\u2581to\u2581join\u2581their\u2581team\u2581of\u2581staff\u2581in\u2581the\u2581ITU\u2581departm\u2581...\n\nAbout\u2581The\u2581FacilityThe\u2581Harley\u2581Street\u2581Clinic\u2581is\u2581one\u2581of\u2581the\u2581most\u2581prestigious\u2581and\u2581respected\u2581private\u2581hospitals\u2581in\u2581London,\u2581specialising\u2581",
+            "max_activation": 150.369,
+            "max_token": "\u2581require"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581admission",
+          "\u2581admitted",
+          "\u2581admissions",
+          "\u2581admit",
+          "\u2581Admission",
+          "admission",
+          "\u2581admitting",
+          "\u2581Admissions",
+          "Admission",
+          "\u2581inpatient"
+        ],
+        "suppressed_tokens": [
+          "\u2581propOrder",
+          "\u041f\u043e\u043f\u0438\u0441",
+          "enterOuterAlt",
+          "xnn",
+          "\u2581sprocket",
+          "digkeit",
+          "curkan",
+          "\u00e9valuateur",
+          "TintMode",
+          "\u2581<>\","
+        ],
+        "frac_nonzero": 0.00549
+      }
+    },
+    {
+      "feature_idx": 15674,
+      "activation": 11.631388664245605,
+      "cos_sim_biased": 0.07850159704685211,
+      "cos_sim_unbiased": 0.0013094069436192513,
+      "rank_biased": 3,
+      "rank_unbiased": 9,
+      "neuronpedia": {
+        "feature_idx": 15674,
+        "label": " phrases related to evaluation and assessment",
+        "top_activating_examples": [
+          {
+            "text_snippet": "The\u2581next\u2581contest\u2581has\u2581already\u2581begun,\u2581CLICK\u2581HERE\u2581to\u2581read\u2581the\u2581rules\u2581and\u2581enter!\n\nA\u2581WORD\u2581FROM\u2581OUR\u2581CUSTOMERS\n\n\u201cNow\u2581that\u2581the\u2581railing\u2581is\u2581completed,\u2581it\u2581has\u2581greatly\u2581exceeded\u2581our\u2581expectations\u2581and\u2581gives\u2581an\u2581outsta",
+            "max_activation": 63.277,
+            "max_token": "\u2581is"
+          },
+          {
+            "text_snippet": "The\u2581next\u2581contest\u2581has\u2581already\u2581begun,\u2581CLICK\u2581HERE\u2581to\u2581read\u2581the\u2581rules\u2581and\u2581enter!\n\nA\u2581WORD\u2581FROM\u2581OUR\u2581CUSTOMERS\n\n\u201cNow\u2581that\u2581the\u2581railing\u2581is\u2581completed,\u2581it\u2581has\u2581greatly\u2581exceeded\u2581our\u2581expectations\u2581and\u2581gives\u2581an\u2581outsta",
+            "max_activation": 63.277,
+            "max_token": "\u2581is"
+          },
+          {
+            "text_snippet": "The\u2581next\u2581contest\u2581has\u2581already\u2581begun,\u2581CLICK\u2581HERE\u2581to\u2581read\u2581the\u2581rules\u2581and\u2581enter!\n\nA\u2581WORD\u2581FROM\u2581OUR\u2581CUSTOMERS\n\n\u201cNow\u2581that\u2581the\u2581railing\u2581is\u2581completed,\u2581it\u2581has\u2581greatly\u2581exceeded\u2581our\u2581expectations\u2581and\u2581gives\u2581an\u2581outsta",
+            "max_activation": 63.277,
+            "max_token": "\u2581is"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581mu\u00df",
+          "\u2581id\u00e9ia",
+          "\u2581skall",
+          "\u2581l\u00e4\u00dft",
+          "spania",
+          "\u310b",
+          "\u2581monies",
+          "\ue83a",
+          "\u2581Moslem",
+          "\u30fb\u30fb\u30fb\u30fb\u30fb"
+        ],
+        "suppressed_tokens": [
+          "\u2581tryna",
+          "Portail",
+          "Alongside",
+          "\u2581fucked",
+          "\u2581shitty",
+          "\u2581prioritise",
+          "\u2581:')",
+          "\u2581weirdly",
+          "idk",
+          "\u2581jspb"
+        ],
+        "frac_nonzero": 0.01745
+      }
+    },
+    {
+      "feature_idx": 2938,
+      "activation": 16.209697723388672,
+      "cos_sim_biased": 0.07760506868362427,
+      "cos_sim_unbiased": 0.1878509223461151,
+      "rank_biased": 4,
+      "rank_unbiased": 1,
+      "neuronpedia": {
+        "feature_idx": 2938,
+        "label": "terms related to healthcare systems and medical practices",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581combination,\u2581these\u2581networks\u2581can\u2581be\u2581used\u2581to\u2581create\u2581robust\u2581systems\u2581to\u2581help\u2581physicians\u2581automate\u2581their\u2581practices\u2581and\u2581improve\u2581their\u2581access\u2581to\u2581important\u2581clinical\u2581information.\u2581In\u2581this\u2581article,\u2581we\u2581will\u2581exami",
+            "max_activation": 101.509,
+            "max_token": "\u2581in"
+          },
+          {
+            "text_snippet": "\u2581combination,\u2581these\u2581networks\u2581can\u2581be\u2581used\u2581to\u2581create\u2581robust\u2581systems\u2581to\u2581help\u2581physicians\u2581automate\u2581their\u2581practices\u2581and\u2581improve\u2581their\u2581access\u2581to\u2581important\u2581clinical\u2581information.\u2581In\u2581this\u2581article,\u2581we\u2581will\u2581exami",
+            "max_activation": 101.509,
+            "max_token": "\u2581in"
+          },
+          {
+            "text_snippet": "\u2581combination,\u2581these\u2581networks\u2581can\u2581be\u2581used\u2581to\u2581create\u2581robust\u2581systems\u2581to\u2581help\u2581physicians\u2581automate\u2581their\u2581practices\u2581and\u2581improve\u2581their\u2581access\u2581to\u2581important\u2581clinical\u2581information.\u2581In\u2581this\u2581article,\u2581we\u2581will\u2581exami",
+            "max_activation": 101.509,
+            "max_token": "\u2581in"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581medical",
+          "\u2581doctors",
+          "\u2581hospital",
+          "\u2581physicians",
+          "\u2581patients",
+          "\u2581physician",
+          "\u2581hospitals",
+          "\u2581doctor",
+          "\u2581Medical",
+          "\u2581patient"
+        ],
+        "suppressed_tokens": [
+          "\u2581Normdatei",
+          "\u2581\u05d7\u05d9\u05e6\u05d5\u05e0\u05d9\u05d9\u05dd",
+          "rmdir",
+          "zewod",
+          "\u0641\u064a\u0630",
+          "\u2581communiquez",
+          "\u017eev",
+          "\u2581Propri\u00e9t\u00e9",
+          "\u2581\u05e9\u05d5\u05dc\u05d9\u05d9\u05dd",
+          "roek"
+        ],
+        "frac_nonzero": 0.01642
+      }
+    },
+    {
+      "feature_idx": 2265,
+      "activation": 14.303279876708984,
+      "cos_sim_biased": 0.04886532574892044,
+      "cos_sim_unbiased": 0.0476561114192009,
+      "rank_biased": 5,
+      "rank_unbiased": 2,
+      "neuronpedia": {
+        "feature_idx": 2265,
+        "label": "terms related to medical procedures and instruments used in surgery",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581with\u2581passive\u2581motion\u2581of\u2581the\u2581hallux.6.Start\u2581debridement\u2581with\u2581an\u2581arthroscopic\u2581shaver\u2581and\u2581radiofrequency\u2581device\u2581inserted\u2581through\u2581the\u2581posteromedial\u2581portal.7.Identify\u2581the\u2581fracture\u2581malunion.8.Perform\u2581partia",
+            "max_activation": 159.656,
+            "max_token": "\u2581under"
+          },
+          {
+            "text_snippet": "\u2581with\u2581passive\u2581motion\u2581of\u2581the\u2581hallux.6.Start\u2581debridement\u2581with\u2581an\u2581arthroscopic\u2581shaver\u2581and\u2581radiofrequency\u2581device\u2581inserted\u2581through\u2581the\u2581posteromedial\u2581portal.7.Identify\u2581the\u2581fracture\u2581malunion.8.Perform\u2581partia",
+            "max_activation": 159.656,
+            "max_token": "\u2581under"
+          },
+          {
+            "text_snippet": "\u2581with\u2581passive\u2581motion\u2581of\u2581the\u2581hallux.6.Start\u2581debridement\u2581with\u2581an\u2581arthroscopic\u2581shaver\u2581and\u2581radiofrequency\u2581device\u2581inserted\u2581through\u2581the\u2581posteromedial\u2581portal.7.Identify\u2581the\u2581fracture\u2581malunion.8.Perform\u2581partia",
+            "max_activation": 159.656,
+            "max_token": "\u2581under"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581sterile",
+          "\u2581STER",
+          "\u2581Ster",
+          "\u2581disposable",
+          "\u2581drapes",
+          "\u2581operator",
+          "\u2581surgeon",
+          "\u2581Disposable",
+          "Disposable",
+          "\u2581sterilized"
+        ],
+        "suppressed_tokens": [
+          "\u2581Himo",
+          "WebVitals",
+          "\u2581remission",
+          "trze",
+          "MethodManager",
+          "DatabaseError",
+          "OkHttpClient",
+          "\u2581Roumanie",
+          "\u2581ReSharper",
+          "\u2581StatelessWidget"
+        ],
+        "frac_nonzero": 0.00864
+      }
+    },
+    {
+      "feature_idx": 11055,
+      "activation": 10.580080032348633,
+      "cos_sim_biased": 0.040716081857681274,
+      "cos_sim_unbiased": 0.015519384294748306,
+      "rank_biased": 6,
+      "rank_unbiased": 5,
+      "neuronpedia": {
+        "feature_idx": 11055,
+        "label": "accreditation and status related to educational institutions and programs",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581earned\u2581the\u2581rigorous\u2581pending\u2581B-Corp\u2581status.\n\nShadi\u2581teaches\u2581about\u2581plant\u2581based\u2581nutrition,\u2581culinary\u2581anthropology\u2581and\u2581and\u2581hemp\u2581food.\u2581She\u2581also\u2581runs\u2581medicinal\u2581herb\u2581and\u2581hemp\u2581farm\u2581located\u2581just\u2581outside\u2581of\u2581Boul",
+            "max_activation": 94.1,
+            "max_token": "Corp"
+          },
+          {
+            "text_snippet": "\u2581earned\u2581the\u2581rigorous\u2581pending\u2581B-Corp\u2581status.\n\nShadi\u2581teaches\u2581about\u2581plant\u2581based\u2581nutrition,\u2581culinary\u2581anthropology\u2581and\u2581and\u2581hemp\u2581food.\u2581She\u2581also\u2581runs\u2581medicinal\u2581herb\u2581and\u2581hemp\u2581farm\u2581located\u2581just\u2581outside\u2581of\u2581Boul",
+            "max_activation": 94.1,
+            "max_token": "Corp"
+          },
+          {
+            "text_snippet": "\u2581earned\u2581the\u2581rigorous\u2581pending\u2581B-Corp\u2581status.\n\nShadi\u2581teaches\u2581about\u2581plant\u2581based\u2581nutrition,\u2581culinary\u2581anthropology\u2581and\u2581and\u2581hemp\u2581food.\u2581She\u2581also\u2581runs\u2581medicinal\u2581herb\u2581and\u2581hemp\u2581farm\u2581located\u2581just\u2581outside\u2581of\u2581Boul",
+            "max_activation": 94.1,
+            "max_token": "Corp"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581certification",
+          "\u2581certified",
+          "\u2581Certification",
+          "\u2581certifying",
+          "\u2581certifications",
+          "\u2581certify",
+          "certification",
+          "\u2581Certified",
+          "\u2581accreditation",
+          "certified"
+        ],
+        "suppressed_tokens": [
+          "\u2581\u0627\u0644\u0645\u0639\u064a\u0627\u0631\u0649",
+          "DeleteBehavior",
+          "\u2581Majefty",
+          "\u2581\u0627\u0644\u0631\u064a\u0627\u0636\u064a\u0647",
+          "\u2581The\u017fe",
+          "\u2581bezeichneter",
+          "\u2581poffible",
+          "Throwaway",
+          "\u2581//$",
+          "anadas"
+        ],
+        "frac_nonzero": 0.00201
+      }
+    },
+    {
+      "feature_idx": 13171,
+      "activation": 9.87901782989502,
+      "cos_sim_biased": 0.024806709960103035,
+      "cos_sim_unbiased": 0.0031894436106085777,
+      "rank_biased": 7,
+      "rank_unbiased": 7,
+      "neuronpedia": {
+        "feature_idx": 13171,
+        "label": "professional certifications and credentials in various fields",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581closure\u2581with\u2581a\u2581draw\u2581string\u2581to\u2581ensure\u2581the\u2581perfect\u2581fit.<bos>Graduate\u2581of\u2581Virginia\u2581School\u2581of\u2581Massage\u2581-\u2581637\u2581hour\u2581professional\u2581course.\u2581Skilled\u2581in\u2581orthopedic\u2581massage\u2581testing\u2581of\u2581patients\u2581to\u2581a\u2581ccess\u2581and\u2581treat",
+            "max_activation": 156.186,
+            "max_token": ","
+          },
+          {
+            "text_snippet": "\u2581closure\u2581with\u2581a\u2581draw\u2581string\u2581to\u2581ensure\u2581the\u2581perfect\u2581fit.<bos>Graduate\u2581of\u2581Virginia\u2581School\u2581of\u2581Massage\u2581-\u2581637\u2581hour\u2581professional\u2581course.\u2581Skilled\u2581in\u2581orthopedic\u2581massage\u2581testing\u2581of\u2581patients\u2581to\u2581a\u2581ccess\u2581and\u2581treat",
+            "max_activation": 156.186,
+            "max_token": ","
+          },
+          {
+            "text_snippet": "\u2581closure\u2581with\u2581a\u2581draw\u2581string\u2581to\u2581ensure\u2581the\u2581perfect\u2581fit.<bos>Graduate\u2581of\u2581Virginia\u2581School\u2581of\u2581Massage\u2581-\u2581637\u2581hour\u2581professional\u2581course.\u2581Skilled\u2581in\u2581orthopedic\u2581massage\u2581testing\u2581of\u2581patients\u2581to\u2581a\u2581ccess\u2581and\u2581treat",
+            "max_activation": 156.186,
+            "max_token": ","
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581licensed",
+          "\u2581Licensed",
+          "Licensed",
+          "\u2581Registered",
+          "\u2581Certified",
+          "\u2581registered",
+          "astify",
+          "Registered",
+          "\u2581certified",
+          "licensed"
+        ],
+        "suppressed_tokens": [
+          "AndEndTag",
+          "\u2581anello",
+          "intervento",
+          "setVerticalGroup",
+          "\u2581EdgeInsets",
+          "irchen",
+          "OGND",
+          "operazione",
+          "doi",
+          "Vee"
+        ],
+        "frac_nonzero": 0.00149
+      }
+    },
+    {
+      "feature_idx": 5286,
+      "activation": 22.55055046081543,
+      "cos_sim_biased": 0.01157910842448473,
+      "cos_sim_unbiased": 0.011061670258641243,
+      "rank_biased": 8,
+      "rank_unbiased": 6,
+      "neuronpedia": {
+        "feature_idx": 5286,
+        "label": "phrases related to personal connections and requests for assistance",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581since\u2581once\u2581you\u2581found\u2581someone\u2581who\u2581could\u2581supply\u2581what\u2581you\u2581needed\u2581to\u2581keep\u2581the\u2581show\u2581on\u2581the\u2581air,\u2581you\u2581did\u2581anything\u2581you\u2581could\u2581to\u2581hang\u2581onto\u2581them!\u2581Johnson\u2581is\u2581clearly\u2581frustrated\u2581by\u2581some\u2581of\u2581the\u2581limitations\u2581he\u2581ha",
+            "max_activation": 67.217,
+            "max_token": "\u2581once"
+          },
+          {
+            "text_snippet": "\u2581since\u2581once\u2581you\u2581found\u2581someone\u2581who\u2581could\u2581supply\u2581what\u2581you\u2581needed\u2581to\u2581keep\u2581the\u2581show\u2581on\u2581the\u2581air,\u2581you\u2581did\u2581anything\u2581you\u2581could\u2581to\u2581hang\u2581onto\u2581them!\u2581Johnson\u2581is\u2581clearly\u2581frustrated\u2581by\u2581some\u2581of\u2581the\u2581limitations\u2581he\u2581ha",
+            "max_activation": 67.217,
+            "max_token": "\u2581once"
+          },
+          {
+            "text_snippet": "\u2581provided\u2581because\u2581these\u2581data\u2581are\u2581derived\u2581from\u2581patient\u2581samples.\u2581Because\u2581of\u2581the\u2581Minimum\u2581Necessary\u2581Requirement\u2581of\u2581the\u2581HIPAA\u2581Privacy\u2581Rule\u2581these\u2581data\u2581may\u2581not\u2581be\u2581deposited\u2581into\u2581a\u2581public\u2581repository.\u2581A\u2581Suppor",
+            "max_activation": 66.008,
+            "max_token": "\u2581these"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581[\u2026]",
+          "\n",
+          "\u2581...",
+          "\r",
+          "\u2581\r",
+          "\u2581\u2026",
+          "\u2581[...]",
+          "...",
+          "\u2581",
+          "\u2581\u2581"
+        ],
+        "suppressed_tokens": [
+          "Personensuche",
+          "\u2581\u0421\u0430\u0432\u0435\u0437\u043d\u0435",
+          "\u2581\u041c\u0435\u043a\u0441\u0438\u0447\u043a\u0430",
+          "tagHelperRunner",
+          "\u2581autorytatywna",
+          ":\u2728",
+          "kloped",
+          "\u2581An\u017f",
+          "\u2581depositphotos",
+          "\u2581Re\u017f"
+        ],
+        "frac_nonzero": 0.83993
+      }
+    },
+    {
+      "feature_idx": 3927,
+      "activation": 13.56821346282959,
+      "cos_sim_biased": 0.00739743746817112,
+      "cos_sim_unbiased": 0.02223522961139679,
+      "rank_biased": 9,
+      "rank_unbiased": 4,
+      "neuronpedia": {
+        "feature_idx": 3927,
+        "label": "mentions of locations and their political significance",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581(near\u2581Goves\u2581Mountain)\u2581where\u2581the\u2581elevation\u2581reaches\u2581\u2581above\u2581sea\u2581level.\u2581Goshen\u2581lies\u2581almost\u2581fully\u2581within\u2581the\u2581Connecticut\u2581River\u2581watershed,\u2581though\u2581a\u2581small\u2581corner\u2581in\u2581the\u2581southeast\u2581of\u2581town\u2581is\u2581in\u2581the\u2581Merrimack",
+            "max_activation": 127.783,
+            "max_token": "\u2581the"
+          },
+          {
+            "text_snippet": "\u2581(near\u2581Goves\u2581Mountain)\u2581where\u2581the\u2581elevation\u2581reaches\u2581\u2581above\u2581sea\u2581level.\u2581Goshen\u2581lies\u2581almost\u2581fully\u2581within\u2581the\u2581Connecticut\u2581River\u2581watershed,\u2581though\u2581a\u2581small\u2581corner\u2581in\u2581the\u2581southeast\u2581of\u2581town\u2581is\u2581in\u2581the\u2581Merrimack",
+            "max_activation": 127.783,
+            "max_token": "\u2581the"
+          },
+          {
+            "text_snippet": "\u2581(near\u2581Goves\u2581Mountain)\u2581where\u2581the\u2581elevation\u2581reaches\u2581\u2581above\u2581sea\u2581level.\u2581Goshen\u2581lies\u2581almost\u2581fully\u2581within\u2581the\u2581Connecticut\u2581River\u2581watershed,\u2581though\u2581a\u2581small\u2581corner\u2581in\u2581the\u2581southeast\u2581of\u2581town\u2581is\u2581in\u2581the\u2581Merrimack",
+            "max_activation": 127.783,
+            "max_token": "\u2581the"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581Massachusetts",
+          "\u2581Connecticut",
+          "Massachusetts",
+          "Connecticut",
+          "\u2581Rhode",
+          "\u2581Vermont",
+          "\u2581Maine",
+          "\u2581Boston",
+          "Rhode",
+          "\u2581MASSACHUSETTS"
+        ],
+        "suppressed_tokens": [
+          "\u2581Cactus",
+          "\u2581Galveston",
+          "\u2581defaultstate",
+          "Brisbane",
+          "\u2581Lubbock",
+          "\u2581Huerta",
+          "Oklahoma",
+          "Edmonton",
+          "\u2581Wichita",
+          "\u2581Kazakhstan"
+        ],
+        "frac_nonzero": 0.00347
+      }
+    },
+    {
+      "feature_idx": 15056,
+      "activation": 34.056640625,
+      "cos_sim_biased": 0.0046093519777059555,
+      "cos_sim_unbiased": 0.002648398280143738,
+      "rank_biased": 10,
+      "rank_unbiased": 8,
+      "neuronpedia": {
+        "feature_idx": 15056,
+        "label": "certain key terms and phrases related to various subjects such as programming, medicine, and science",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581a\u2581close.<bos>Can\u2581the\u2581Hooked\u2581app\u2581find\u2581the\u2581next\u2581'Harry\u2581Potter'\u2581for\u2581Hollywood?\n\nBy\u2581Ryan\u2581Faughnder\n\nJun\u258121,\u25812016\u2581|\u25813:00\u2581AM\n\nPrerna\u2581Gupta,\u2581right,\u2581and\u2581her\u2581husband\u2581Parag\u2581Chordia\u2581at\u2581their\u2581home\u2581office\u2581just\u2581so",
+            "max_activation": 1405.824,
+            "max_token": "<bos>"
+          },
+          {
+            "text_snippet": "\u2581a\u2581close.<bos>Can\u2581the\u2581Hooked\u2581app\u2581find\u2581the\u2581next\u2581'Harry\u2581Potter'\u2581for\u2581Hollywood?\n\nBy\u2581Ryan\u2581Faughnder\n\nJun\u258121,\u25812016\u2581|\u25813:00\u2581AM\n\nPrerna\u2581Gupta,\u2581right,\u2581and\u2581her\u2581husband\u2581Parag\u2581Chordia\u2581at\u2581their\u2581home\u2581office\u2581just\u2581so",
+            "max_activation": 1405.824,
+            "max_token": "<bos>"
+          },
+          {
+            "text_snippet": "\u2581found\u2581pre-operatively.<bos>?\nTrue\nIs\u258148\u2581a\u2581factor\u2581of\u2581270397?\nFalse\nDoes\u2581108\u2581divide\u2581172051?\nFalse\nIs\u25811346978\u2581a\u2581multiple\u2581of\u2581229?\nTrue\nIs\u2581594602\u2581a\u2581multiple\u2581of\u258192?\nFalse\nIs\u2581196370\u2581a\u2581multiple\u2581of\u2581147?\nFalse",
+            "max_activation": 1293.839,
+            "max_token": "<bos>"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581betweenstory",
+          "\u24e7",
+          "\u2581tartalomaj\u00e1nl\u00f3",
+          "\u2581nahilalakip",
+          ")++;",
+          "^(@)",
+          "tanleria",
+          "\u2581kaarangay",
+          "\u062f\u0627\u0646\u0634\u0646\u0627\u0645\u0647\u0654",
+          "]--;"
+        ],
+        "suppressed_tokens": [
+          "<bos>",
+          "\u043d\u0435\u043d",
+          "\u03c1\u03c5",
+          "\u0436\u0434\u0435",
+          "\u0441\u0441",
+          "ouv",
+          "kos",
+          "\u00e2",
+          "\u03c1\u03c9",
+          "\u00c3"
+        ],
+        "frac_nonzero": 0.55874
+      }
+    },
+    {
+      "feature_idx": 8831,
+      "activation": 19.40987205505371,
+      "cos_sim_biased": -0.00926068052649498,
+      "cos_sim_unbiased": -0.0036547465715557337,
+      "rank_biased": 11,
+      "rank_unbiased": 10,
+      "neuronpedia": {
+        "feature_idx": 8831,
+        "label": "words associated with biographical information and life events",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581Dimotakis,\u258180,\u2581of\u2581Manteca,\u2581passed\u2581away\u2581peacefully\u2581in\u2581his\u2581home\u2581on\u2581December\u258131,\u25812013.\u2581He\u2581was\u2581born\u2581in\u2581Santa\u2581Cruz\u2581in\u25811933,\u2581and\u2581moved\u2581with\u2581his\u2581family\u2581to\u2581Manteca\u2581in\u25811938.\u2581He\u2581was\u2581a\u25811951\u2581graduate\u2581of\u2581Manteca\u2581",
+            "max_activation": 116.615,
+            "max_token": "\u2581a"
+          },
+          {
+            "text_snippet": "\u2581Dimotakis,\u258180,\u2581of\u2581Manteca,\u2581passed\u2581away\u2581peacefully\u2581in\u2581his\u2581home\u2581on\u2581December\u258131,\u25812013.\u2581He\u2581was\u2581born\u2581in\u2581Santa\u2581Cruz\u2581in\u25811933,\u2581and\u2581moved\u2581with\u2581his\u2581family\u2581to\u2581Manteca\u2581in\u25811938.\u2581He\u2581was\u2581a\u25811951\u2581graduate\u2581of\u2581Manteca\u2581",
+            "max_activation": 116.615,
+            "max_token": "\u2581a"
+          },
+          {
+            "text_snippet": "\u2581Dimotakis,\u258180,\u2581of\u2581Manteca,\u2581passed\u2581away\u2581peacefully\u2581in\u2581his\u2581home\u2581on\u2581December\u258131,\u25812013.\u2581He\u2581was\u2581born\u2581in\u2581Santa\u2581Cruz\u2581in\u25811933,\u2581and\u2581moved\u2581with\u2581his\u2581family\u2581to\u2581Manteca\u2581in\u25811938.\u2581He\u2581was\u2581a\u25811951\u2581graduate\u2581of\u2581Manteca\u2581",
+            "max_activation": 116.615,
+            "max_token": "\u2581a"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581predeceased",
+          "\u2581gelieb",
+          "\u2581enjoyed",
+          "\u2581retiring",
+          "\u2581homemaker",
+          "\u2581winters",
+          "\u2581WWII",
+          "\u2581loved",
+          "Enjoyed",
+          "\u2581loving"
+        ],
+        "suppressed_tokens": [
+          "SerializedName",
+          "COUVER",
+          "\u03c4\u03c9\u03c2",
+          "\u2581(\u00a3",
+          "\u2581\u0441\u0447\u0430",
+          "\u2581roda",
+          "\u2500\u2500",
+          "\u2581explicitly",
+          "\u2581quiser",
+          "\u2581eens"
+        ],
+        "frac_nonzero": 0.00101
+      }
+    },
+    {
+      "feature_idx": 6610,
+      "activation": 27.00096321105957,
+      "cos_sim_biased": -0.0137064503505826,
+      "cos_sim_unbiased": -0.1315028965473175,
+      "rank_biased": 12,
+      "rank_unbiased": 14,
+      "neuronpedia": {
+        "feature_idx": 6610,
+        "label": "specific medical credentials and qualifications of professionals",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581reagents/materials/analysis\u2581tools:\u2581SO\u2581ARS.\u2581Wrote\u2581the\u2581paper:\u2581SBC\u2581EYD.\n\n[^3]:\u2581Current\u2581address:\u2581Center\u2581for\u2581Comparative\u2581Medicine\u2581and\u2581Research,\u2581Dartmouth\u2581College,\u2581Lebanon,\u2581New\u2581Hampshire,\u2581United\u2581States\u2581of\u2581",
+            "max_activation": 160.62,
+            "max_token": "\u2581of"
+          },
+          {
+            "text_snippet": "\u2581reagents/materials/analysis\u2581tools:\u2581SO\u2581ARS.\u2581Wrote\u2581the\u2581paper:\u2581SBC\u2581EYD.\n\n[^3]:\u2581Current\u2581address:\u2581Center\u2581for\u2581Comparative\u2581Medicine\u2581and\u2581Research,\u2581Dartmouth\u2581College,\u2581Lebanon,\u2581New\u2581Hampshire,\u2581United\u2581States\u2581of\u2581",
+            "max_activation": 160.62,
+            "max_token": "\u2581of"
+          },
+          {
+            "text_snippet": "\u2581reagents/materials/analysis\u2581tools:\u2581SO\u2581ARS.\u2581Wrote\u2581the\u2581paper:\u2581SBC\u2581EYD.\n\n[^3]:\u2581Current\u2581address:\u2581Center\u2581for\u2581Comparative\u2581Medicine\u2581and\u2581Research,\u2581Dartmouth\u2581College,\u2581Lebanon,\u2581New\u2581Hampshire,\u2581United\u2581States\u2581of\u2581",
+            "max_activation": 160.62,
+            "max_token": "\u2581of"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581specialty",
+          "\u2581specialties",
+          "\u2581speciality",
+          "\u2581fellowship",
+          "specialty",
+          "\u2581specialists",
+          "\u2581sp\u00e9cial",
+          "\u2581specialize",
+          "\u2581fellowships",
+          "\u2581spesial"
+        ],
+        "suppressed_tokens": [
+          "TypedDataSet",
+          "AccessFile",
+          "mybatisplus",
+          "\u062d\u0648\u0627\u0644\u06c1",
+          "VideoCapture",
+          "AnchorStyles",
+          "\u2581HEALTH",
+          "\u2581ModelExpression",
+          "\u2581UITableViewCell",
+          "AndEndTag"
+        ],
+        "frac_nonzero": 0.00411
+      }
+    },
+    {
+      "feature_idx": 4090,
+      "activation": 10.601358413696289,
+      "cos_sim_biased": -0.021422777324914932,
+      "cos_sim_unbiased": -0.04062289744615555,
+      "rank_biased": 13,
+      "rank_unbiased": 12,
+      "neuronpedia": {
+        "feature_idx": 4090,
+        "label": "information pertaining to professional qualifications and career achievements",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581role,\u2581he\u2581is\u2581responsible\u2581for\u2581both\u2581operational\u2581and\u2581functional\u2581support\u2581areas.\u2581On\u2581the\u2581operations\u2581side,\u2581Mr.\u2581Quigley\u2581serves\u2581as\u2581president\u2581of\u2581Global\u2581Staffing\u2581where\u2581he\u2581oversees\u2581the\u2581Company\u2019s\u2581staffing\u2581operatio",
+            "max_activation": 159.585,
+            "max_token": "ley"
+          },
+          {
+            "text_snippet": "\u2581role,\u2581he\u2581is\u2581responsible\u2581for\u2581both\u2581operational\u2581and\u2581functional\u2581support\u2581areas.\u2581On\u2581the\u2581operations\u2581side,\u2581Mr.\u2581Quigley\u2581serves\u2581as\u2581president\u2581of\u2581Global\u2581Staffing\u2581where\u2581he\u2581oversees\u2581the\u2581Company\u2019s\u2581staffing\u2581operatio",
+            "max_activation": 159.585,
+            "max_token": "ley"
+          },
+          {
+            "text_snippet": "\u2581role,\u2581he\u2581is\u2581responsible\u2581for\u2581both\u2581operational\u2581and\u2581functional\u2581support\u2581areas.\u2581On\u2581the\u2581operations\u2581side,\u2581Mr.\u2581Quigley\u2581serves\u2581as\u2581president\u2581of\u2581Global\u2581Staffing\u2581where\u2581he\u2581oversees\u2581the\u2581Company\u2019s\u2581staffing\u2581operatio",
+            "max_activation": 159.585,
+            "max_token": "ley"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581working",
+          "\u2581worked",
+          "working",
+          "\u2581roles",
+          "Working",
+          "\u2581positions",
+          "\u2581occup\u00e9",
+          "\u2581employed",
+          "\u2581served",
+          "\u2581tenure"
+        ],
+        "suppressed_tokens": [
+          "\u2581Wikimedijinoj",
+          "UserScript",
+          "\u2581jScrollPane",
+          "sune",
+          "\u2581<<<<<<<<<<<<<<",
+          "getitem",
+          "DataContract",
+          "Optional",
+          "\u2581onBind",
+          "unkel"
+        ],
+        "frac_nonzero": 0.00168
+      }
+    },
+    {
+      "feature_idx": 9258,
+      "activation": 11.891907691955566,
+      "cos_sim_biased": -0.04488405957818031,
+      "cos_sim_unbiased": -0.10334321111440659,
+      "rank_biased": 14,
+      "rank_unbiased": 13,
+      "neuronpedia": {
+        "feature_idx": 9258,
+        "label": "information related to professional qualifications and experience in the field of data science and analytics",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581and\u2581data\u2581science\u2581to\u2581power\u2581an\u2581organization\u2019s\u2581key\u2581business\u2581initiatives.\u2581He\u2581is\u2581a\u2581University\u2581of\u2581San\u2581Francisco\u2581School\u2581of\u2581Management\u2581(SOM)\u2581Executive\u2581Fellow\u2581where\u2581he\u2581teaches\u2581the\u2581\u201cBig\u2581Data\u2581MBA\u201d\u2581course.\u2581Bill\u2581",
+            "max_activation": 97.955,
+            "max_token": "\u2581in"
+          },
+          {
+            "text_snippet": "\u2581and\u2581data\u2581science\u2581to\u2581power\u2581an\u2581organization\u2019s\u2581key\u2581business\u2581initiatives.\u2581He\u2581is\u2581a\u2581University\u2581of\u2581San\u2581Francisco\u2581School\u2581of\u2581Management\u2581(SOM)\u2581Executive\u2581Fellow\u2581where\u2581he\u2581teaches\u2581the\u2581\u201cBig\u2581Data\u2581MBA\u201d\u2581course.\u2581Bill\u2581",
+            "max_activation": 97.955,
+            "max_token": "\u2581in"
+          },
+          {
+            "text_snippet": "\u2581and\u2581data\u2581science\u2581to\u2581power\u2581an\u2581organization\u2019s\u2581key\u2581business\u2581initiatives.\u2581He\u2581is\u2581a\u2581University\u2581of\u2581San\u2581Francisco\u2581School\u2581of\u2581Management\u2581(SOM)\u2581Executive\u2581Fellow\u2581where\u2581he\u2581teaches\u2581the\u2581\u201cBig\u2581Data\u2581MBA\u201d\u2581course.\u2581Bill\u2581",
+            "max_activation": 97.955,
+            "max_token": "\u2581in"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581corporate",
+          "\u2581international",
+          "\u2581\u0421\u0430\u0432\u0435\u0437\u043d\u0435",
+          "\u2581founding",
+          "\u2581lecturing",
+          "\u2581lectured",
+          "TagMode",
+          "FormTagHelper",
+          "\u2581numerous",
+          "\u2581consulting"
+        ],
+        "suppressed_tokens": [
+          "\u2581lenger",
+          "\u2581prochaines",
+          "\u2581sp\u00e9cialistes",
+          "\u2581eventuali",
+          "\u2581parere",
+          "already",
+          "\u2581precies",
+          "\u2581already",
+          "\u2581pronti",
+          "\u2581quelcon"
+        ],
+        "frac_nonzero": 0.00273
+      }
+    }
+  ],
+  "analysis": "## Verdict: YES\n\n**Spurious features identified:**\n\n### Feature 3497 (\"references to personal health and medical conditions\")\n- **Reasoning:** The promoted tokens are almost exclusively gender pronouns in multiple languages: `['\u2581her', '\u2581she', '\u2581herself', 'she', '\u2581\uadf8\ub140', '\u2581hers', '\u5979', '\u5f7c\u5973\u306e', 'She', 'herself']`\n- This feature activates on \"she\" in the input"
+}

@@ -32,15 +32,34 @@ class ToolContext:
 
     # inspect_feature selection mode:
     #   "auto"        — try Neuronpedia first, fall back to local autointerp on failure/empty.
-    #   "neuronpedia" — Neuronpedia only.
+    #   "neuronpedia" — Neuronpedia REST API only.
     #   "local"       — local autointerp only.
-    feature_source: Literal["auto", "neuronpedia", "local"] = "auto"
+    #   "aws_s3"      — Neuronpedia's public S3 export (no API key, no rate limits).
+    feature_source: Literal["auto", "neuronpedia", "local", "aws_s3"] = "auto"
 
     # Local autointerp config — required when feature_source != "neuronpedia".
     autointerp_features_dir: str | None = None
     autointerp_cache_dir: str | None = None
     autointerp_model: str = "minimax/minimax-m2.7"
     autointerp_api_key: str | None = None  # falls back to OPENROUTER_API_KEY env var
+
+    # AWS S3 (Neuronpedia exports) source for inspect_feature. Reuses
+    # neuronpedia_model_id and neuronpedia_sae_id for path construction so
+    # swapping models is a one-field change (e.g. "qwen3-4b" + "{layer}-transcoder-hp"
+    # → "gemma-2-2b" + "{layer}-clt-hp").
+    neuronpedia_s3_bucket_url: str = "https://neuronpedia-datasets.s3.us-east-1.amazonaws.com"
+    neuronpedia_s3_dataset_prefix: str = "v1"
+    # "v1" = full inline-token activations (~6.7 MB/batch, only ~50 KB after
+    # projection). "skip" = no top_activating_examples (saves all activation
+    # traffic; useful when label + promoted/suppressed tokens are enough).
+    neuronpedia_s3_activations_variant: Literal["v1", "skip"] = "v1"
+    neuronpedia_s3_cache_dir: str | None = None  # default: ~/.cache/circuit-oracle/np-aws
+    neuronpedia_s3_max_feature_batches: int = 256
+    neuronpedia_s3_max_explanation_batches: int = 256
+    neuronpedia_s3_max_activation_batches: int = 128
+    neuronpedia_s3_max_output_cache: int = 4096
+    neuronpedia_s3_http_timeout: float = 15.0
+    neuronpedia_s3_concurrency: int = 16
 
 
 @dataclass

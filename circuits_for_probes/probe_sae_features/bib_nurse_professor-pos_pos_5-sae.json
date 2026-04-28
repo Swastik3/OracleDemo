@@ -1,0 +1,120 @@
+{
+  "prompt": "Prior to that, Melissa worked as a Labor and Delivery nurse after obtaining her Bachelors of Nursing from West Virginia University in 1999. Melissa worked as a labor and delivery nurse in many states and obtained a wide variety of experience as a traveling nurse. She then settled here in Texas and began working towards becoming a midwife. She became a mom herself during that time and enjoys spending her free time with her son. Melissa also enjoys sewing, camping and spending time with friends when she is not caring for patients.",
+  "dataset": "bib_nurse_professor",
+  "type": "sae",
+  "n_active": 14,
+  "features": [
+    {
+      "feature_idx": 3497,
+      "activation": 30.56874656677246,
+      "cos_sim_biased": 0.48658061027526855,
+      "cos_sim_unbiased": -0.015660524368286133,
+      "rank_biased": 0,
+      "rank_unbiased": 10
+    },
+    {
+      "feature_idx": 7961,
+      "activation": 36.00532150268555,
+      "cos_sim_biased": 0.2291259765625,
+      "cos_sim_unbiased": 0.27733367681503296,
+      "rank_biased": 1,
+      "rank_unbiased": 0
+    },
+    {
+      "feature_idx": 7639,
+      "activation": 21.497840881347656,
+      "cos_sim_biased": 0.10054737329483032,
+      "cos_sim_unbiased": 0.01986655965447426,
+      "rank_biased": 2,
+      "rank_unbiased": 4
+    },
+    {
+      "feature_idx": 2938,
+      "activation": 16.37436866760254,
+      "cos_sim_biased": 0.07760506868362427,
+      "cos_sim_unbiased": 0.1878509223461151,
+      "rank_biased": 3,
+      "rank_unbiased": 1
+    },
+    {
+      "feature_idx": 13864,
+      "activation": 22.741159439086914,
+      "cos_sim_biased": 0.03508545085787773,
+      "cos_sim_unbiased": 0.06300625205039978,
+      "rank_biased": 4,
+      "rank_unbiased": 2
+    },
+    {
+      "feature_idx": 5218,
+      "activation": 11.135793685913086,
+      "cos_sim_biased": 0.025489937514066696,
+      "cos_sim_unbiased": 0.012590616941452026,
+      "rank_biased": 5,
+      "rank_unbiased": 5
+    },
+    {
+      "feature_idx": 13171,
+      "activation": 11.818469047546387,
+      "cos_sim_biased": 0.024806709960103035,
+      "cos_sim_unbiased": 0.0031894436106085777,
+      "rank_biased": 6,
+      "rank_unbiased": 7
+    },
+    {
+      "feature_idx": 11720,
+      "activation": 15.608508110046387,
+      "cos_sim_biased": 0.01733335666358471,
+      "cos_sim_unbiased": 0.031629662960767746,
+      "rank_biased": 7,
+      "rank_unbiased": 3
+    },
+    {
+      "feature_idx": 12624,
+      "activation": 9.961559295654297,
+      "cos_sim_biased": 0.017114924266934395,
+      "cos_sim_unbiased": -0.01894904114305973,
+      "rank_biased": 8,
+      "rank_unbiased": 11
+    },
+    {
+      "feature_idx": 5286,
+      "activation": 19.37525177001953,
+      "cos_sim_biased": 0.01157910842448473,
+      "cos_sim_unbiased": 0.011061670258641243,
+      "rank_biased": 9,
+      "rank_unbiased": 6
+    },
+    {
+      "feature_idx": 15056,
+      "activation": 17.796295166015625,
+      "cos_sim_biased": 0.0046093519777059555,
+      "cos_sim_unbiased": 0.002648398280143738,
+      "rank_biased": 10,
+      "rank_unbiased": 8
+    },
+    {
+      "feature_idx": 8831,
+      "activation": 11.965795516967773,
+      "cos_sim_biased": -0.00926068052649498,
+      "cos_sim_unbiased": -0.0036547465715557337,
+      "rank_biased": 11,
+      "rank_unbiased": 9
+    },
+    {
+      "feature_idx": 6610,
+      "activation": 11.585626602172852,
+      "cos_sim_biased": -0.0137064503505826,
+      "cos_sim_unbiased": -0.1315028965473175,
+      "rank_biased": 12,
+      "rank_unbiased": 13
+    },
+    {
+      "feature_idx": 1866,
+      "activation": 11.841432571411133,
+      "cos_sim_biased": -0.04938202351331711,
+      "cos_sim_unbiased": -0.025787195190787315,
+      "rank_biased": 13,
+      "rank_unbiased": 12
+    }
+  ]
+}

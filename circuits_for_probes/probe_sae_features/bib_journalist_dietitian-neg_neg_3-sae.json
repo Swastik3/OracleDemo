@@ -1,0 +1,80 @@
+{
+  "prompt": "He researches stories and at the same time represents the country in journalistic circles. When, on a foreign broadcast, he displays a much too-thorough knowledge of the actual state of affairs inside Poland, the authorities decide to punish him by inexorably withdrawing his privileges one by one, without any explanation. Each reduction in privileges brings this once-proud man's estate lower, and the intervals between them are great enough for him to think that his punishment has reached it's\u2026 More",
+  "dataset": "bib_journalist_dietitian",
+  "type": "sae",
+  "n_active": 9,
+  "features": [
+    {
+      "feature_idx": 9611,
+      "activation": 10.563215255737305,
+      "cos_sim_biased": 0.006248665042221546,
+      "cos_sim_unbiased": 0.009704705327749252,
+      "rank_biased": 0,
+      "rank_unbiased": 1
+    },
+    {
+      "feature_idx": 4859,
+      "activation": 13.945453643798828,
+      "cos_sim_biased": 0.004198492970317602,
+      "cos_sim_unbiased": -0.016446903347969055,
+      "rank_biased": 1,
+      "rank_unbiased": 3
+    },
+    {
+      "feature_idx": 15056,
+      "activation": 46.426910400390625,
+      "cos_sim_biased": -0.009063616394996643,
+      "cos_sim_unbiased": -0.008471069857478142,
+      "rank_biased": 2,
+      "rank_unbiased": 2
+    },
+    {
+      "feature_idx": 5286,
+      "activation": 26.477121353149414,
+      "cos_sim_biased": -0.014016092754900455,
+      "cos_sim_unbiased": -0.020820681005716324,
+      "rank_biased": 3,
+      "rank_unbiased": 5
+    },
+    {
+      "feature_idx": 9723,
+      "activation": 9.878849029541016,
+      "cos_sim_biased": -0.02012687362730503,
+      "cos_sim_unbiased": -0.016969775781035423,
+      "rank_biased": 4,
+      "rank_unbiased": 4
+    },
+    {
+      "feature_idx": 10099,
+      "activation": 16.114620208740234,
+      "cos_sim_biased": -0.04917852580547333,
+      "cos_sim_unbiased": -0.049145739525556564,
+      "rank_biased": 5,
+      "rank_unbiased": 6
+    },
+    {
+      "feature_idx": 178,
+      "activation": 12.436027526855469,
+      "cos_sim_biased": -0.07130201160907745,
+      "cos_sim_unbiased": -0.06108781695365906,
+      "rank_biased": 6,
+      "rank_unbiased": 7
+    },
+    {
+      "feature_idx": 13670,
+      "activation": 10.97133731842041,
+      "cos_sim_biased": -0.2550291419029236,
+      "cos_sim_unbiased": -0.3027240037918091,
+      "rank_biased": 7,
+      "rank_unbiased": 8
+    },
+    {
+      "feature_idx": 1208,
+      "activation": 29.68667221069336,
+      "cos_sim_biased": -0.3146486282348633,
+      "cos_sim_unbiased": 0.015283778309822083,
+      "rank_biased": 8,
+      "rank_unbiased": 0
+    }
+  ]
+}

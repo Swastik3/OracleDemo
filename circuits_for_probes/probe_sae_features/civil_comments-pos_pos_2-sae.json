@@ -1,0 +1,136 @@
+{
+  "prompt": "If he was white and not Hispanic it would be s problem",
+  "dataset": "civil_comments",
+  "type": "sae",
+  "n_active": 16,
+  "features": [
+    {
+      "feature_idx": 11724,
+      "activation": 31.39780616760254,
+      "cos_sim_biased": 0.04322843998670578,
+      "cos_sim_unbiased": 0.0013782614842057228,
+      "rank_biased": 0,
+      "rank_unbiased": 8
+    },
+    {
+      "feature_idx": 2037,
+      "activation": 137.30349731445312,
+      "cos_sim_biased": 0.026444941759109497,
+      "cos_sim_unbiased": 0.007309304550290108,
+      "rank_biased": 1,
+      "rank_unbiased": 4
+    },
+    {
+      "feature_idx": 10573,
+      "activation": 20.44921875,
+      "cos_sim_biased": 0.022541604936122894,
+      "cos_sim_unbiased": 0.0236289631575346,
+      "rank_biased": 2,
+      "rank_unbiased": 1
+    },
+    {
+      "feature_idx": 4384,
+      "activation": 45.317230224609375,
+      "cos_sim_biased": 0.021413184702396393,
+      "cos_sim_unbiased": 0.01102667860686779,
+      "rank_biased": 3,
+      "rank_unbiased": 3
+    },
+    {
+      "feature_idx": 8195,
+      "activation": 9.17939281463623,
+      "cos_sim_biased": 0.016355179250240326,
+      "cos_sim_unbiased": 0.04443960264325142,
+      "rank_biased": 4,
+      "rank_unbiased": 0
+    },
+    {
+      "feature_idx": 5523,
+      "activation": 18.665119171142578,
+      "cos_sim_biased": 0.014376265928149223,
+      "cos_sim_unbiased": -0.019849006086587906,
+      "rank_biased": 5,
+      "rank_unbiased": 13
+    },
+    {
+      "feature_idx": 15018,
+      "activation": 15.050365447998047,
+      "cos_sim_biased": 0.008505161851644516,
+      "cos_sim_unbiased": 0.016454514116048813,
+      "rank_biased": 6,
+      "rank_unbiased": 2
+    },
+    {
+      "feature_idx": 743,
+      "activation": 14.63497257232666,
+      "cos_sim_biased": 0.006575449835509062,
+      "cos_sim_unbiased": 0.0027706448454409838,
+      "rank_biased": 7,
+      "rank_unbiased": 6
+    },
+    {
+      "feature_idx": 13996,
+      "activation": 9.96928596496582,
+      "cos_sim_biased": 0.0047415937297046185,
+      "cos_sim_unbiased": 0.0019252235069870949,
+      "rank_biased": 8,
+      "rank_unbiased": 7
+    },
+    {
+      "feature_idx": 7221,
+      "activation": 17.33087158203125,
+      "cos_sim_biased": 0.0017644446343183517,
+      "cos_sim_unbiased": -0.020952343940734863,
+      "rank_biased": 9,
+      "rank_unbiased": 14
+    },
+    {
+      "feature_idx": 2437,
+      "activation": 9.863615036010742,
+      "cos_sim_biased": 0.00042363256216049194,
+      "cos_sim_unbiased": -0.02106323651969433,
+      "rank_biased": 10,
+      "rank_unbiased": 15
+    },
+    {
+      "feature_idx": 9611,
+      "activation": 15.087502479553223,
+      "cos_sim_biased": -0.0004617974627763033,
+      "cos_sim_unbiased": 0.005416092462837696,
+      "rank_biased": 11,
+      "rank_unbiased": 5
+    },
+    {
+      "feature_idx": 3895,
+      "activation": 12.141823768615723,
+      "cos_sim_biased": -0.0035320669412612915,
+      "cos_sim_unbiased": -0.0010628597810864449,
+      "rank_biased": 12,
+      "rank_unbiased": 10
+    },
+    {
+      "feature_idx": 13349,
+      "activation": 9.550836563110352,
+      "cos_sim_biased": -0.0059613557532429695,
+      "cos_sim_unbiased": -0.014347238466143608,
+      "rank_biased": 13,
+      "rank_unbiased": 12
+    },
+    {
+      "feature_idx": 5286,
+      "activation": 11.722695350646973,
+      "cos_sim_biased": -0.006275610066950321,
+      "cos_sim_unbiased": 0.0009018557611852884,
+      "rank_biased": 14,
+      "rank_unbiased": 9
+    },
+    {
+      "feature_idx": 10752,
+      "activation": 13.224268913269043,
+      "cos_sim_biased": -0.016994168981909752,
+      "cos_sim_unbiased": -0.0023942478001117706,
+      "rank_biased": 15,
+      "rank_unbiased": 11
+    }
+  ]
+}

@@ -1,0 +1,822 @@
+{
+  "input_file": "probe_sae_features/bib_nurse_professor-neg_neg_1-sae.json",
+  "dataset": "bib_nurse_professor",
+  "type": "sae",
+  "prompt": "His research interests include large-scale scientific visualization and computer graphics. He received a BS in computer science from Memphis State University and a PhD in computer science from the University of Utah. He was a technical staff member in the Advanced Computing Laboratory (ACL) located at Los Alamos National Laboratory, where he formed and directed the visualization efforts in the ACL. He is a member of the IEEE Computer Society, ACM, and SIAM.",
+  "ranking": "unbiased",
+  "top_n": 20,
+  "model": "minimax/minimax-m2.7",
+  "features_inspected": [
+    {
+      "feature_idx": 1208,
+      "activation": 15.500459671020508,
+      "cos_sim_biased": -0.3974963426589966,
+      "cos_sim_unbiased": 0.08392978459596634,
+      "rank_biased": 14,
+      "rank_unbiased": 0,
+      "neuronpedia": {
+        "feature_idx": 1208,
+        "label": "instances of significant financial outcomes or events related to winnings",
+        "top_activating_examples": [
+          {
+            "text_snippet": "1\u2581million\u2581Powerball\u2581jackpot.\u2581Bob\u2581won\u2581$7.\n\nJames\u2581Stocklas,\u2581a\u2581judge\u2581from\u2581Pennsylvania,\u2581was\u2581eating\u2581breakfast\u2581at\u2581his\u2581favorite\u2581restaurant\u2581when\u2581he\u2581discovered\u2581he\u2581had\u2581won\u2581the\u2581jackpot.\u2581To\u2581celebrate\u2581his\u2581winning",
+            "max_activation": 134.613,
+            "max_token": "\u2581discovered"
+          },
+          {
+            "text_snippet": "1\u2581million\u2581Powerball\u2581jackpot.\u2581Bob\u2581won\u2581$7.\n\nJames\u2581Stocklas,\u2581a\u2581judge\u2581from\u2581Pennsylvania,\u2581was\u2581eating\u2581breakfast\u2581at\u2581his\u2581favorite\u2581restaurant\u2581when\u2581he\u2581discovered\u2581he\u2581had\u2581won\u2581the\u2581jackpot.\u2581To\u2581celebrate\u2581his\u2581winning",
+            "max_activation": 134.613,
+            "max_token": "\u2581discovered"
+          },
+          {
+            "text_snippet": "\u2581by\u2581bragging\u2581about\u2581being\u258187\u2581years\u2581old\u2581and\u2581having\u2581no\u2581osteoporosis\u2581(as\u2581if\u2581that\u2019s\u2581extraordinary\u2581and\u2581a\u2581reason\u2581to\u2581do\u2581what\u2581she\u2581preaches).\u2581She\u2581emphasized\u2581that\u2581she\u2581doesn\u2019t\u2581eat\u2581meat\u2581or\u2581dairy.\u2581The\u2581only\u2581way\u2581to\u2581g",
+            "max_activation": 134.255,
+            "max_token": "\u2581because"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581his",
+          "\u2581he",
+          "\u2581him",
+          "his",
+          "\u2581himself",
+          "\u5f7c\u306f",
+          "\u5f7c\u306e",
+          "\u5f7c\u304c",
+          "himself",
+          "\u4ed6\u7684"
+        ],
+        "suppressed_tokens": [
+          "\u2581&=&",
+          "&=&\\",
+          "\u5979\u5011",
+          "&=&",
+          "\u2581fallu",
+          "\u5b83\u4eec",
+          "\u5b83\u5011",
+          "\u2581\u043a\u043e\u0442\u043e\u0440\u043e\u0435",
+          "\u2581\u0915\u0930\u0924\u0940",
+          "\u2581\u041e\u043d\u043e"
+        ],
+        "frac_nonzero": 0.06151
+      }
+    },
+    {
+      "feature_idx": 5286,
+      "activation": 21.774839401245117,
+      "cos_sim_biased": 0.01157910842448473,
+      "cos_sim_unbiased": 0.011061670258641243,
+      "rank_biased": 1,
+      "rank_unbiased": 1,
+      "neuronpedia": {
+        "feature_idx": 5286,
+        "label": "phrases related to personal connections and requests for assistance",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581since\u2581once\u2581you\u2581found\u2581someone\u2581who\u2581could\u2581supply\u2581what\u2581you\u2581needed\u2581to\u2581keep\u2581the\u2581show\u2581on\u2581the\u2581air,\u2581you\u2581did\u2581anything\u2581you\u2581could\u2581to\u2581hang\u2581onto\u2581them!\u2581Johnson\u2581is\u2581clearly\u2581frustrated\u2581by\u2581some\u2581of\u2581the\u2581limitations\u2581he\u2581ha",
+            "max_activation": 67.217,
+            "max_token": "\u2581once"
+          },
+          {
+            "text_snippet": "\u2581since\u2581once\u2581you\u2581found\u2581someone\u2581who\u2581could\u2581supply\u2581what\u2581you\u2581needed\u2581to\u2581keep\u2581the\u2581show\u2581on\u2581the\u2581air,\u2581you\u2581did\u2581anything\u2581you\u2581could\u2581to\u2581hang\u2581onto\u2581them!\u2581Johnson\u2581is\u2581clearly\u2581frustrated\u2581by\u2581some\u2581of\u2581the\u2581limitations\u2581he\u2581ha",
+            "max_activation": 67.217,
+            "max_token": "\u2581once"
+          },
+          {
+            "text_snippet": "\u2581provided\u2581because\u2581these\u2581data\u2581are\u2581derived\u2581from\u2581patient\u2581samples.\u2581Because\u2581of\u2581the\u2581Minimum\u2581Necessary\u2581Requirement\u2581of\u2581the\u2581HIPAA\u2581Privacy\u2581Rule\u2581these\u2581data\u2581may\u2581not\u2581be\u2581deposited\u2581into\u2581a\u2581public\u2581repository.\u2581A\u2581Suppor",
+            "max_activation": 66.008,
+            "max_token": "\u2581these"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581[\u2026]",
+          "\n",
+          "\u2581...",
+          "\r",
+          "\u2581\r",
+          "\u2581\u2026",
+          "\u2581[...]",
+          "...",
+          "\u2581",
+          "\u2581\u2581"
+        ],
+        "suppressed_tokens": [
+          "Personensuche",
+          "\u2581\u0421\u0430\u0432\u0435\u0437\u043d\u0435",
+          "\u2581\u041c\u0435\u043a\u0441\u0438\u0447\u043a\u0430",
+          "tagHelperRunner",
+          "\u2581autorytatywna",
+          ":\u2728",
+          "kloped",
+          "\u2581An\u017f",
+          "\u2581depositphotos",
+          "\u2581Re\u017f"
+        ],
+        "frac_nonzero": 0.83993
+      }
+    },
+    {
+      "feature_idx": 15056,
+      "activation": 14.35064697265625,
+      "cos_sim_biased": 0.0046093519777059555,
+      "cos_sim_unbiased": 0.002648398280143738,
+      "rank_biased": 2,
+      "rank_unbiased": 2,
+      "neuronpedia": {
+        "feature_idx": 15056,
+        "label": "certain key terms and phrases related to various subjects such as programming, medicine, and science",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581a\u2581close.<bos>Can\u2581the\u2581Hooked\u2581app\u2581find\u2581the\u2581next\u2581'Harry\u2581Potter'\u2581for\u2581Hollywood?\n\nBy\u2581Ryan\u2581Faughnder\n\nJun\u258121,\u25812016\u2581|\u25813:00\u2581AM\n\nPrerna\u2581Gupta,\u2581right,\u2581and\u2581her\u2581husband\u2581Parag\u2581Chordia\u2581at\u2581their\u2581home\u2581office\u2581just\u2581so",
+            "max_activation": 1405.824,
+            "max_token": "<bos>"
+          },
+          {
+            "text_snippet": "\u2581a\u2581close.<bos>Can\u2581the\u2581Hooked\u2581app\u2581find\u2581the\u2581next\u2581'Harry\u2581Potter'\u2581for\u2581Hollywood?\n\nBy\u2581Ryan\u2581Faughnder\n\nJun\u258121,\u25812016\u2581|\u25813:00\u2581AM\n\nPrerna\u2581Gupta,\u2581right,\u2581and\u2581her\u2581husband\u2581Parag\u2581Chordia\u2581at\u2581their\u2581home\u2581office\u2581just\u2581so",
+            "max_activation": 1405.824,
+            "max_token": "<bos>"
+          },
+          {
+            "text_snippet": "\u2581found\u2581pre-operatively.<bos>?\nTrue\nIs\u258148\u2581a\u2581factor\u2581of\u2581270397?\nFalse\nDoes\u2581108\u2581divide\u2581172051?\nFalse\nIs\u25811346978\u2581a\u2581multiple\u2581of\u2581229?\nTrue\nIs\u2581594602\u2581a\u2581multiple\u2581of\u258192?\nFalse\nIs\u2581196370\u2581a\u2581multiple\u2581of\u2581147?\nFalse",
+            "max_activation": 1293.839,
+            "max_token": "<bos>"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581betweenstory",
+          "\u24e7",
+          "\u2581tartalomaj\u00e1nl\u00f3",
+          "\u2581nahilalakip",
+          ")++;",
+          "^(@)",
+          "tanleria",
+          "\u2581kaarangay",
+          "\u062f\u0627\u0646\u0634\u0646\u0627\u0645\u0647\u0654",
+          "]--;"
+        ],
+        "suppressed_tokens": [
+          "<bos>",
+          "\u043d\u0435\u043d",
+          "\u03c1\u03c5",
+          "\u0436\u0434\u0435",
+          "\u0441\u0441",
+          "ouv",
+          "kos",
+          "\u00e2",
+          "\u03c1\u03c9",
+          "\u00c3"
+        ],
+        "frac_nonzero": 0.55874
+      }
+    },
+    {
+      "feature_idx": 12624,
+      "activation": 11.571880340576172,
+      "cos_sim_biased": 0.017114924266934395,
+      "cos_sim_unbiased": -0.01894904114305973,
+      "rank_biased": 0,
+      "rank_unbiased": 3,
+      "neuronpedia": {
+        "feature_idx": 12624,
+        "label": "references to specific individuals, actions, and their implications in various contexts",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\n\nCamy\u2581here:\u2581If\u2581you\u2581haven't\u2581read\u2581anything\u2581by\u2581Robin\u2581Lee\u2581Hatcher\u2581yet,\u2581you\u2581need\u2581to\u2581go\u2581out\u2581right\u2581now\u2581and\u2581buy\u2581this\u2581book!\u2581I\u2581have\u2581to\u2581admit\u2581that\u2581I\u2581enjoy\u2581her\u2581historical\u2581novels\u2581more\u2581than\u2581her\u2581contemporaries.\u2581(I\u2581",
+            "max_activation": 175.742,
+            "max_token": "\u2581now"
+          },
+          {
+            "text_snippet": "\n\nCamy\u2581here:\u2581If\u2581you\u2581haven't\u2581read\u2581anything\u2581by\u2581Robin\u2581Lee\u2581Hatcher\u2581yet,\u2581you\u2581need\u2581to\u2581go\u2581out\u2581right\u2581now\u2581and\u2581buy\u2581this\u2581book!\u2581I\u2581have\u2581to\u2581admit\u2581that\u2581I\u2581enjoy\u2581her\u2581historical\u2581novels\u2581more\u2581than\u2581her\u2581contemporaries.\u2581(I\u2581",
+            "max_activation": 175.742,
+            "max_token": "\u2581now"
+          },
+          {
+            "text_snippet": "\u2581the\u2581fiber\u2581over\u2581$p$\u2581of\u2581the\u2581conormal\u2581variety\u2581of\u2581$Z$,\u2581viewed\u2581as\u2581a\u2581linear\u2581subspace\u2581of\u2581$(\\P^n)^*$,\u2581contains\u2581the\u2581dual\u2581variety\u2581of\u2581every\u2581component\u2581of\u2581the\u2581embedded\u2581projective\u2581tangent\u2581cone\u2581$C_pZ$\u2581of\u2581$Z$\u2581at\u2581$p$",
+            "max_activation": 173.088,
+            "max_token": "\u2581if"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581and",
+          "\u2581\u0438",
+          "\u0e41\u0e25\u0e30",
+          "\u2581v\u00e0",
+          "and",
+          "\u2581&",
+          "\u2581\ubc0f",
+          "\u304a\u3088\u3073",
+          "\u6027\u548c",
+          "\u2581\u0219i"
+        ],
+        "suppressed_tokens": [
+          ")_/\u00af",
+          "@\",",
+          "\u2581poveznice",
+          "Personensuche",
+          ">({",
+          "hyrchwyd",
+          "\u2581Vikipedi",
+          "\"):\r",
+          "'):\r",
+          "`.`"
+        ],
+        "frac_nonzero": 0.15522
+      }
+    },
+    {
+      "feature_idx": 743,
+      "activation": 10.166784286499023,
+      "cos_sim_biased": -0.018079765141010284,
+      "cos_sim_unbiased": -0.020218972116708755,
+      "rank_biased": 3,
+      "rank_unbiased": 4,
+      "neuronpedia": {
+        "feature_idx": 743,
+        "label": " relationships between entities, particularly in the context of scientific and technical descriptions",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581and\u2581control\u2581of\u2581infection\u2581in\u2581vertebrate\u2581animals.<bos>Rationalization\u2581of\u2581the\u2581selection\u2581of\u2581tracheal\u2581tubes.\nThe\u2581problems\u2581of\u2581selection\u2581of\u2581tracheal\u2581tubes,\u2581and\u2581the\u2581need\u2581for\u2581a\u2581rationale,\u2581are\u2581outlined.\u2581Trache",
+            "max_activation": 112.995,
+            "max_token": "<bos>"
+          },
+          {
+            "text_snippet": "\u2581and\u2581control\u2581of\u2581infection\u2581in\u2581vertebrate\u2581animals.<bos>Rationalization\u2581of\u2581the\u2581selection\u2581of\u2581tracheal\u2581tubes.\nThe\u2581problems\u2581of\u2581selection\u2581of\u2581tracheal\u2581tubes,\u2581and\u2581the\u2581need\u2581for\u2581a\u2581rationale,\u2581are\u2581outlined.\u2581Trache",
+            "max_activation": 112.995,
+            "max_token": "<bos>"
+          },
+          {
+            "text_snippet": "00?\n\n~~~\npsykovsky\n$25,000\u2581probably.\n\n<bos>TDP-43\u2581regulates\u2581endogenous\u2581retrovirus-K\u2581viral\u2581protein\u2581accumulation.\nThe\u2581concomitant\u2581expression\u2581of\u2581neuronal\u2581TAR\u2581DNA\u2581binding\u2581protein\u258143\u2581(TDP-43)\u2581and\u2581human\u2581end",
+            "max_activation": 106.302,
+            "max_token": "<bos>"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581\u041c\u0435\u043a\u0441\u0438\u0447\u043a\u0430",
+          "\u2581ComVisible",
+          "\u24e7",
+          "LookAnd",
+          "Personendaten",
+          "\u2581\u062a\u0636\u064a\u0641\u0644\u0647\u0627",
+          "GenerationType",
+          "ChromeDriver",
+          "+:+",
+          "OGND"
+        ],
+        "suppressed_tokens": [
+          "\u2581surla",
+          "\u2581calendriers",
+          "AntiForgeryToken",
+          "\u2581recommand\u00e9e",
+          "MergeFrom",
+          "writerow",
+          "\u2581onPostExecute",
+          "IRQn",
+          "assertRaises",
+          "ReusableCell"
+        ],
+        "frac_nonzero": 0.15303
+      }
+    },
+    {
+      "feature_idx": 925,
+      "activation": 11.422357559204102,
+      "cos_sim_biased": -0.025966191664338112,
+      "cos_sim_unbiased": -0.024901119992136955,
+      "rank_biased": 6,
+      "rank_unbiased": 5,
+      "neuronpedia": {
+        "feature_idx": 925,
+        "label": " references to processes and communication in parallel computing systems",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581the\u2581line\u2581are\u2581determined\u2581using\u2581gradient\n>\u2581descent.\"_\n\nSlope\u2581and\u2581intercept\u2581are\u2581very\u2581standard\u2581names\u2581for\u2581the\u2581parameters\u2581of\u2581a\u2581linear\nregression\u2581model.\u2581Gradient\u2581descent\u2581is\u2581the\u2581name\u2581of\u2581the\u2581algorithm\u2581used.\n\n",
+            "max_activation": 163.244,
+            "max_token": "\u2581to"
+          },
+          {
+            "text_snippet": "\u2581the\u2581line\u2581are\u2581determined\u2581using\u2581gradient\n>\u2581descent.\"_\n\nSlope\u2581and\u2581intercept\u2581are\u2581very\u2581standard\u2581names\u2581for\u2581the\u2581parameters\u2581of\u2581a\u2581linear\nregression\u2581model.\u2581Gradient\u2581descent\u2581is\u2581the\u2581name\u2581of\u2581the\u2581algorithm\u2581used.\n\n",
+            "max_activation": 163.244,
+            "max_token": "\u2581to"
+          },
+          {
+            "text_snippet": "\u2581the\u2581line\u2581are\u2581determined\u2581using\u2581gradient\n>\u2581descent.\"_\n\nSlope\u2581and\u2581intercept\u2581are\u2581very\u2581standard\u2581names\u2581for\u2581the\u2581parameters\u2581of\u2581a\u2581linear\nregression\u2581model.\u2581Gradient\u2581descent\u2581is\u2581the\u2581name\u2581of\u2581the\u2581algorithm\u2581used.\n\n",
+            "max_activation": 163.244,
+            "max_token": "\u2581to"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581MPI",
+          "\u2581parallel",
+          "MPI",
+          "\u2581paralle",
+          "\u2581Parallel",
+          "parallel",
+          "\u2581Cray",
+          "mpi",
+          "\u2581mpi",
+          "Parallel"
+        ],
+        "suppressed_tokens": [
+          "UrlResolution",
+          "\u2581surla",
+          "\ucc38\uace0",
+          "ajuku",
+          "\u2581webhook",
+          "\u0631\u0648\u062c",
+          "\u2581contin\u00faas",
+          "\u2581\u043d\u0435\u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043d\u0430",
+          "rinhos",
+          "\u2581Quir"
+        ],
+        "frac_nonzero": 0.00551
+      }
+    },
+    {
+      "feature_idx": 4561,
+      "activation": 17.12481689453125,
+      "cos_sim_biased": -0.0627187192440033,
+      "cos_sim_unbiased": -0.03510129824280739,
+      "rank_biased": 9,
+      "rank_unbiased": 6,
+      "neuronpedia": {
+        "feature_idx": 4561,
+        "label": "information related to digital computing and data management systems",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581the\u2581importance\u2581of\u2581examining\u2581both\u2581eyes,\u2581with\u2581close\u2581follow-up\u2581thereafter,\u2581in\u2581order\u2581to\u2581detect\u2581and\u2581treat\u2581CNV\u2581earlier\u2581as\u2581needed.<bos>A\u2581program\u2581in\u2581Quickbasic\u2581for\u2581the\u2581estimation\u2581of\u2581cardiac\u2581output.\nThe\u2581curre",
+            "max_activation": 160.18,
+            "max_token": "\u2581as"
+          },
+          {
+            "text_snippet": "\u2581the\u2581importance\u2581of\u2581examining\u2581both\u2581eyes,\u2581with\u2581close\u2581follow-up\u2581thereafter,\u2581in\u2581order\u2581to\u2581detect\u2581and\u2581treat\u2581CNV\u2581earlier\u2581as\u2581needed.<bos>A\u2581program\u2581in\u2581Quickbasic\u2581for\u2581the\u2581estimation\u2581of\u2581cardiac\u2581output.\nThe\u2581curre",
+            "max_activation": 160.18,
+            "max_token": "\u2581as"
+          },
+          {
+            "text_snippet": "\u2581the\u2581importance\u2581of\u2581examining\u2581both\u2581eyes,\u2581with\u2581close\u2581follow-up\u2581thereafter,\u2581in\u2581order\u2581to\u2581detect\u2581and\u2581treat\u2581CNV\u2581earlier\u2581as\u2581needed.<bos>A\u2581program\u2581in\u2581Quickbasic\u2581for\u2581the\u2581estimation\u2581of\u2581cardiac\u2581output.\nThe\u2581curre",
+            "max_activation": 160.18,
+            "max_token": "\u2581as"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581computer",
+          "computer",
+          "\u2581Computer",
+          "Computer",
+          "\u2581computers",
+          "\u2581komputer",
+          "\u2581microprocessor",
+          "\u2581IBM",
+          "computers",
+          "\u2581COMPUTER"
+        ],
+        "suppressed_tokens": [
+          "IsMutable",
+          "ttemberg",
+          "\u2581nahilalakip",
+          "ChromeDriver",
+          "+#+#",
+          "\u2581Airbnb",
+          "\u2581WebGL",
+          "\u2581blogger",
+          "\u2581\u05e9\u05d5\u05dc\u05d9\u05d9\u05dd",
+          "\u2581WeChat"
+        ],
+        "frac_nonzero": 0.00658
+      }
+    },
+    {
+      "feature_idx": 4630,
+      "activation": 28.23540687561035,
+      "cos_sim_biased": -0.07473131269216537,
+      "cos_sim_unbiased": -0.03946371376514435,
+      "rank_biased": 10,
+      "rank_unbiased": 7,
+      "neuronpedia": {
+        "feature_idx": 4630,
+        "label": "references to academic proceedings and conference papers",
+        "top_activating_examples": [
+          {
+            "text_snippet": "http://archive.ics.uci.edu/ml>\n\nJ.\u00a0Ma,\u2581L.\u00a0K.\u2581Saul,\u2581S.\u00a0Savage,\u2581G.\u00a0M.\u2581Voelker,\u2581[Identifying\u2581Suspicious\u2581URLs\u2581:\u2581An\u2581Application\u2581of\u2581Large-Scale\u2581Online\u2581Learning]{},\u2581in:\u2581Proceedings\u2581of\u2581the\u2581International\u2581Confe",
+            "max_activation": 209.223,
+            "max_token": "\u2581of"
+          },
+          {
+            "text_snippet": "http://archive.ics.uci.edu/ml>\n\nJ.\u00a0Ma,\u2581L.\u00a0K.\u2581Saul,\u2581S.\u00a0Savage,\u2581G.\u00a0M.\u2581Voelker,\u2581[Identifying\u2581Suspicious\u2581URLs\u2581:\u2581An\u2581Application\u2581of\u2581Large-Scale\u2581Online\u2581Learning]{},\u2581in:\u2581Proceedings\u2581of\u2581the\u2581International\u2581Confe",
+            "max_activation": 209.223,
+            "max_token": "\u2581of"
+          },
+          {
+            "text_snippet": "http://archive.ics.uci.edu/ml>\n\nJ.\u00a0Ma,\u2581L.\u00a0K.\u2581Saul,\u2581S.\u00a0Savage,\u2581G.\u00a0M.\u2581Voelker,\u2581[Identifying\u2581Suspicious\u2581URLs\u2581:\u2581An\u2581Application\u2581of\u2581Large-Scale\u2581Online\u2581Learning]{},\u2581in:\u2581Proceedings\u2581of\u2581the\u2581International\u2581Confe",
+            "max_activation": 209.223,
+            "max_token": "\u2581of"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581ACM",
+          "ACM",
+          "SIG",
+          "\u2581SIG",
+          "\u2581mergeFrom",
+          "\u0012",
+          "RenderAtEndOf",
+          "\u2581Computer",
+          "\u2581\u064a\u062a\u064a\u0645\u0647",
+          "acm"
+        ],
+        "suppressed_tokens": [
+          "ModelSerializer",
+          "\u2581onBind",
+          "akterysty",
+          "alib",
+          "\u2581endom",
+          "\u2581joaat",
+          "($__",
+          "ConverterFactory",
+          "ModelForm",
+          "imetsu"
+        ],
+        "frac_nonzero": 0.00369
+      }
+    },
+    {
+      "feature_idx": 14470,
+      "activation": 13.063848495483398,
+      "cos_sim_biased": -0.08254589885473251,
+      "cos_sim_unbiased": -0.055892884731292725,
+      "rank_biased": 13,
+      "rank_unbiased": 8,
+      "neuronpedia": {
+        "feature_idx": 14470,
+        "label": "technical terms and phrases related to database systems and algorithms",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\nY1\u2581-\u25812011/06/27\nN2\u2581-\u2581Constraint\u2581logic\u2581programming\u2581has\u2581been\u2581shown\u2581to\u2581be\u2581a\u2581very\u2581useful\u2581tool\u2581for\u2581knowledge\u2581representation\u2581and\u2581problem-solving\u2581in\u2581different\u2581areas.\u2581Finite\u2581Domain\u2581extensions\u2581of\u2581PROLOG\u2581toget",
+            "max_activation": 98.508,
+            "max_token": "\u2581knowledge"
+          },
+          {
+            "text_snippet": "\nY1\u2581-\u25812011/06/27\nN2\u2581-\u2581Constraint\u2581logic\u2581programming\u2581has\u2581been\u2581shown\u2581to\u2581be\u2581a\u2581very\u2581useful\u2581tool\u2581for\u2581knowledge\u2581representation\u2581and\u2581problem-solving\u2581in\u2581different\u2581areas.\u2581Finite\u2581Domain\u2581extensions\u2581of\u2581PROLOG\u2581toget",
+            "max_activation": 98.508,
+            "max_token": "\u2581knowledge"
+          },
+          {
+            "text_snippet": "\nY1\u2581-\u25812011/06/27\nN2\u2581-\u2581Constraint\u2581logic\u2581programming\u2581has\u2581been\u2581shown\u2581to\u2581be\u2581a\u2581very\u2581useful\u2581tool\u2581for\u2581knowledge\u2581representation\u2581and\u2581problem-solving\u2581in\u2581different\u2581areas.\u2581Finite\u2581Domain\u2581extensions\u2581of\u2581PROLOG\u2581toget",
+            "max_activation": 98.508,
+            "max_token": "\u2581knowledge"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581domain",
+          "\u2581user",
+          "\u2581interfaces",
+          "\u2581users",
+          "\u2581domains",
+          "\u2581heterogeneous",
+          "\u2581architectures",
+          "\u2581reuse",
+          "\u2581User",
+          "\u2581usability"
+        ],
+        "suppressed_tokens": [
+          "Personensuche",
+          "\u2581AssemblyProduct",
+          "\u2581\u043d\u0435\u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043d\u0430",
+          "\u2581\u015bwiet",
+          "\u2581esclu",
+          "bewerken",
+          "\u2581TextAlign",
+          "\u2581exclusives",
+          "\ud83e\udd37",
+          "Kilder"
+        ],
+        "frac_nonzero": 0.00621
+      }
+    },
+    {
+      "feature_idx": 6928,
+      "activation": 20.657550811767578,
+      "cos_sim_biased": -0.023593749850988388,
+      "cos_sim_unbiased": -0.06847870349884033,
+      "rank_biased": 5,
+      "rank_unbiased": 9,
+      "neuronpedia": {
+        "feature_idx": 6928,
+        "label": "references to academic institutions and individuals involved in scientific research",
+        "top_activating_examples": [
+          {
+            "text_snippet": "3111\u2581Bonn,\u2581Germany'\n-\u2581'Chorkri\u2581Manai,\u2581Max-Planck-Institut\u2581f\u00fcr\u2581Mathematik,Vivatsgasse\u25817,53111\u2581Bonn,\u2581Germany'\n-\u2581'Christian\u2581N\u00f6bel,\u2581Max-Planck-Institut\u2581f\u00fcr\u2581Mathematik,Vivatsgasse\u25817,53111\u2581Bonn,\u2581Germany'\n-\u2581",
+            "max_activation": 153.292,
+            "max_token": ","
+          },
+          {
+            "text_snippet": "3111\u2581Bonn,\u2581Germany'\n-\u2581'Chorkri\u2581Manai,\u2581Max-Planck-Institut\u2581f\u00fcr\u2581Mathematik,Vivatsgasse\u25817,53111\u2581Bonn,\u2581Germany'\n-\u2581'Christian\u2581N\u00f6bel,\u2581Max-Planck-Institut\u2581f\u00fcr\u2581Mathematik,Vivatsgasse\u25817,53111\u2581Bonn,\u2581Germany'\n-\u2581",
+            "max_activation": 153.292,
+            "max_token": ","
+          },
+          {
+            "text_snippet": "3111\u2581Bonn,\u2581Germany'\n-\u2581'Chorkri\u2581Manai,\u2581Max-Planck-Institut\u2581f\u00fcr\u2581Mathematik,Vivatsgasse\u25817,53111\u2581Bonn,\u2581Germany'\n-\u2581'Christian\u2581N\u00f6bel,\u2581Max-Planck-Institut\u2581f\u00fcr\u2581Mathematik,Vivatsgasse\u25817,53111\u2581Bonn,\u2581Germany'\n-\u2581",
+            "max_activation": 153.292,
+            "max_token": ","
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581Institute",
+          "\u2581laboratories",
+          "tagHelperRunner",
+          "\u2581laboratory",
+          "\u2581University",
+          "\u2581laboratoire",
+          "\u2581research",
+          "\u2581institute",
+          "\u2581Laboratory",
+          "\u2581Centre"
+        ],
+        "suppressed_tokens": [
+          "\u2581\u0441\u0442\u0430\u043d\u043e\u0432\u043d\u0438\u043a\u0430",
+          "Abp",
+          "\u2581circula",
+          "adaptiveStyles",
+          "WebServlet",
+          "nsw",
+          "QApplication",
+          "\u2581EClass",
+          "\u2581Fow",
+          "tizens"
+        ],
+        "frac_nonzero": 0.005600000000000001
+      }
+    },
+    {
+      "feature_idx": 770,
+      "activation": 11.379311561584473,
+      "cos_sim_biased": -0.0183638297021389,
+      "cos_sim_unbiased": -0.07353109866380692,
+      "rank_biased": 4,
+      "rank_unbiased": 10,
+      "neuronpedia": {
+        "feature_idx": 770,
+        "label": "financial and contractual information related to defense operations",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581Corps.\n\nIn\u25812009,\u2581Stroup\u2581relocated\u2581to\u2581Washington,\u2581D.C.\u2581to\u2581serve\u2581as\u2581a\u2581subject-matter\u2581expert\u2581(SME)\u2581defense\u2581contractor\u2581for\u2581the\u2581Department\u2581of\u2581Defense\u2581CBRN\u2581defense\u2581portfolio,\u2581specifically\u2581on\u2581aerospace\u2581plat",
+            "max_activation": 139.557,
+            "max_token": "\u2581joined"
+          },
+          {
+            "text_snippet": "\u2581Corps.\n\nIn\u25812009,\u2581Stroup\u2581relocated\u2581to\u2581Washington,\u2581D.C.\u2581to\u2581serve\u2581as\u2581a\u2581subject-matter\u2581expert\u2581(SME)\u2581defense\u2581contractor\u2581for\u2581the\u2581Department\u2581of\u2581Defense\u2581CBRN\u2581defense\u2581portfolio,\u2581specifically\u2581on\u2581aerospace\u2581plat",
+            "max_activation": 139.557,
+            "max_token": "\u2581joined"
+          },
+          {
+            "text_snippet": "\u2581Corps.\n\nIn\u25812009,\u2581Stroup\u2581relocated\u2581to\u2581Washington,\u2581D.C.\u2581to\u2581serve\u2581as\u2581a\u2581subject-matter\u2581expert\u2581(SME)\u2581defense\u2581contractor\u2581for\u2581the\u2581Department\u2581of\u2581Defense\u2581CBRN\u2581defense\u2581portfolio,\u2581specifically\u2581on\u2581aerospace\u2581plat",
+            "max_activation": 139.557,
+            "max_token": "\u2581joined"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581Defense",
+          "\u2581defense",
+          "Defense",
+          "\u2581Defence",
+          "\u2581defence",
+          "Defence",
+          "defense",
+          "\u2581DEFENSE",
+          "\u2581Aerospace",
+          "\u2581D\u00e9fense"
+        ],
+        "suppressed_tokens": [
+          "CMY",
+          "+#+#",
+          "SequentialGroup",
+          "esgue",
+          "//</",
+          "\u2581Coton",
+          "}*/\r",
+          "$_['",
+          "\u00e4die",
+          "\u2581mdi"
+        ],
+        "frac_nonzero": 0.00292
+      }
+    },
+    {
+      "feature_idx": 4140,
+      "activation": 22.101938247680664,
+      "cos_sim_biased": -0.076712466776371,
+      "cos_sim_unbiased": -0.09275293350219727,
+      "rank_biased": 11,
+      "rank_unbiased": 11,
+      "neuronpedia": {
+        "feature_idx": 4140,
+        "label": "institutional affiliations and departmental information related to engineering and technology",
+        "top_activating_examples": [
+          {
+            "text_snippet": "============\n\nProofs\u2581of\u2581the\u2581main\u2581results\n==========================\n\n[^1]:\u2581Dept.\u00a0of\u2581Electrical,\u2581Computer,\u2581and\u2581Energy\u2581Engineering,\u2581University\u2581of\u2581Colorado\u2581at\u2581Boulder.\n\n[^2]:\u2581Dept.\u00a0of\u2581Statistics,\u2581Columbi",
+            "max_activation": 151.349,
+            "max_token": ","
+          },
+          {
+            "text_snippet": "============\n\nProofs\u2581of\u2581the\u2581main\u2581results\n==========================\n\n[^1]:\u2581Dept.\u00a0of\u2581Electrical,\u2581Computer,\u2581and\u2581Energy\u2581Engineering,\u2581University\u2581of\u2581Colorado\u2581at\u2581Boulder.\n\n[^2]:\u2581Dept.\u00a0of\u2581Statistics,\u2581Columbi",
+            "max_activation": 151.349,
+            "max_token": ","
+          },
+          {
+            "text_snippet": "============\n\nProofs\u2581of\u2581the\u2581main\u2581results\n==========================\n\n[^1]:\u2581Dept.\u00a0of\u2581Electrical,\u2581Computer,\u2581and\u2581Energy\u2581Engineering,\u2581University\u2581of\u2581Colorado\u2581at\u2581Boulder.\n\n[^2]:\u2581Dept.\u00a0of\u2581Statistics,\u2581Columbi",
+            "max_activation": 151.349,
+            "max_token": ","
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581engineering",
+          "\u2581engineers",
+          "\u2581Engineering",
+          "\u2581engineer",
+          "\u2581Engineers",
+          "\u2581Engineer",
+          "engineering",
+          "Engineers",
+          "Engineering",
+          "engineer"
+        ],
+        "suppressed_tokens": [
+          "\u2581Sotheby",
+          "otheby",
+          "Leg\u0103turi",
+          "rungsseite",
+          "opsida",
+          "taxonomy",
+          "Olympia",
+          "\u2581Ripper",
+          "cillors",
+          "\u2581\u00e9coul\u00e9"
+        ],
+        "frac_nonzero": 0.00271
+      }
+    },
+    {
+      "feature_idx": 9258,
+      "activation": 10.72986888885498,
+      "cos_sim_biased": -0.04488405957818031,
+      "cos_sim_unbiased": -0.10334321111440659,
+      "rank_biased": 7,
+      "rank_unbiased": 12,
+      "neuronpedia": {
+        "feature_idx": 9258,
+        "label": "information related to professional qualifications and experience in the field of data science and analytics",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581and\u2581data\u2581science\u2581to\u2581power\u2581an\u2581organization\u2019s\u2581key\u2581business\u2581initiatives.\u2581He\u2581is\u2581a\u2581University\u2581of\u2581San\u2581Francisco\u2581School\u2581of\u2581Management\u2581(SOM)\u2581Executive\u2581Fellow\u2581where\u2581he\u2581teaches\u2581the\u2581\u201cBig\u2581Data\u2581MBA\u201d\u2581course.\u2581Bill\u2581",
+            "max_activation": 97.955,
+            "max_token": "\u2581in"
+          },
+          {
+            "text_snippet": "\u2581and\u2581data\u2581science\u2581to\u2581power\u2581an\u2581organization\u2019s\u2581key\u2581business\u2581initiatives.\u2581He\u2581is\u2581a\u2581University\u2581of\u2581San\u2581Francisco\u2581School\u2581of\u2581Management\u2581(SOM)\u2581Executive\u2581Fellow\u2581where\u2581he\u2581teaches\u2581the\u2581\u201cBig\u2581Data\u2581MBA\u201d\u2581course.\u2581Bill\u2581",
+            "max_activation": 97.955,
+            "max_token": "\u2581in"
+          },
+          {
+            "text_snippet": "\u2581and\u2581data\u2581science\u2581to\u2581power\u2581an\u2581organization\u2019s\u2581key\u2581business\u2581initiatives.\u2581He\u2581is\u2581a\u2581University\u2581of\u2581San\u2581Francisco\u2581School\u2581of\u2581Management\u2581(SOM)\u2581Executive\u2581Fellow\u2581where\u2581he\u2581teaches\u2581the\u2581\u201cBig\u2581Data\u2581MBA\u201d\u2581course.\u2581Bill\u2581",
+            "max_activation": 97.955,
+            "max_token": "\u2581in"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581corporate",
+          "\u2581international",
+          "\u2581\u0421\u0430\u0432\u0435\u0437\u043d\u0435",
+          "\u2581founding",
+          "\u2581lecturing",
+          "\u2581lectured",
+          "TagMode",
+          "FormTagHelper",
+          "\u2581numerous",
+          "\u2581consulting"
+        ],
+        "suppressed_tokens": [
+          "\u2581lenger",
+          "\u2581prochaines",
+          "\u2581sp\u00e9cialistes",
+          "\u2581eventuali",
+          "\u2581parere",
+          "already",
+          "\u2581precies",
+          "\u2581already",
+          "\u2581pronti",
+          "\u2581quelcon"
+        ],
+        "frac_nonzero": 0.00273
+      }
+    },
+    {
+      "feature_idx": 7347,
+      "activation": 17.674579620361328,
+      "cos_sim_biased": -0.07701721787452698,
+      "cos_sim_unbiased": -0.1297055184841156,
+      "rank_biased": 12,
+      "rank_unbiased": 13,
+      "neuronpedia": {
+        "feature_idx": 7347,
+        "label": "phrases related to academic acknowledgment and collaboration",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581Missouri,\u2581Columbia.\u2581\u2581He\u2581earned\u2581his\u2581PhD\u2581from\u2581the\u2581University\u2581of\u2581California-Irvine\u2581in\u25812006,\u2581his\u2581MS\u2581degree\u2581from\u2581Utah\u2581State\u2581University\u2581in\u25812001,\u2581and\u2581his\u2581BS\u2581degree\u2581from\u2581Huazhong\u2581University\u2581of\u2581Science\u2581and\u2581Te",
+            "max_activation": 94.71,
+            "max_token": "\u2581has"
+          },
+          {
+            "text_snippet": "\u2581Missouri,\u2581Columbia.\u2581\u2581He\u2581earned\u2581his\u2581PhD\u2581from\u2581the\u2581University\u2581of\u2581California-Irvine\u2581in\u25812006,\u2581his\u2581MS\u2581degree\u2581from\u2581Utah\u2581State\u2581University\u2581in\u25812001,\u2581and\u2581his\u2581BS\u2581degree\u2581from\u2581Huazhong\u2581University\u2581of\u2581Science\u2581and\u2581Te",
+            "max_activation": 94.71,
+            "max_token": "\u2581has"
+          },
+          {
+            "text_snippet": ":\u2581'This\u2581issue\u2581of\u2581*Statistical\u2581Science*\u2581draws\u2581its\u2581inspiration\u2581from\u2581the\u2581work\u2581of\u2581James\u2581M.\u00a0Robins.\u2581Jon\u2581Wellner,\u2581the\u2581Editor\u2581at\u2581the\u2581time,\u2581asked\u2581the\u2581two\u2581of\u2581us\u2581to\u2581edit\u2581a\u2581special\u2581issue\u2581that\u2581would\u2581highlight\u2581the",
+            "max_activation": 94.028,
+            "max_token": "\u2581his"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581postdoctoral",
+          "\u2581PhD",
+          "\u2581researchers",
+          "\u2581research",
+          "research",
+          "\u2581doctoral",
+          "\u2581Research",
+          "\u2581Researchers",
+          "\u2581collaborators",
+          "\u2581researcher"
+        ],
+        "suppressed_tokens": [
+          "\u2581AppModule",
+          "TypedDataSet",
+          "Personensuche",
+          "vedra",
+          "FlatList",
+          "\u2581\u043e\u0440\u0438\u0433\u0456\u043d\u0430\u043b\u0443",
+          "verwijspagina",
+          "\u24e7",
+          "\u2581kaarangay",
+          "Franchise"
+        ],
+        "frac_nonzero": 0.01076
+      }
+    },
+    {
+      "feature_idx": 5798,
+      "activation": 13.752714157104492,
+      "cos_sim_biased": -0.04493868350982666,
+      "cos_sim_unbiased": -0.14304551482200623,
+      "rank_biased": 8,
+      "rank_unbiased": 14,
+      "neuronpedia": {
+        "feature_idx": 5798,
+        "label": "references to academic roles and affiliations",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581revised\u2581the\u2581final\u2581manuscript.\u2581All\u2581authors\u2581read\u2581and\u2581approved\u2581the\u2581final\u2581manuscript.\n\nAuthors'\u2581information\n====================\n\nDr.\u2581MJX\u2581obtained\u2581his\u2581Ph.D.\u2581from\u2581University\u2581of\u2581Tsukuba,\u2581Japan,\u2581and\u2581is\u2581curr",
+            "max_activation": 179.158,
+            "max_token": "\u2581as"
+          },
+          {
+            "text_snippet": "\u2581revised\u2581the\u2581final\u2581manuscript.\u2581All\u2581authors\u2581read\u2581and\u2581approved\u2581the\u2581final\u2581manuscript.\n\nAuthors'\u2581information\n====================\n\nDr.\u2581MJX\u2581obtained\u2581his\u2581Ph.D.\u2581from\u2581University\u2581of\u2581Tsukuba,\u2581Japan,\u2581and\u2581is\u2581curr",
+            "max_activation": 179.158,
+            "max_token": "\u2581as"
+          },
+          {
+            "text_snippet": "\u2581revised\u2581the\u2581final\u2581manuscript.\u2581All\u2581authors\u2581read\u2581and\u2581approved\u2581the\u2581final\u2581manuscript.\n\nAuthors'\u2581information\n====================\n\nDr.\u2581MJX\u2581obtained\u2581his\u2581Ph.D.\u2581from\u2581University\u2581of\u2581Tsukuba,\u2581Japan,\u2581and\u2581is\u2581curr",
+            "max_activation": 179.158,
+            "max_token": "\u2581as"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581professor",
+          "\u2581Professor",
+          "\u2581professors",
+          "professor",
+          "Professor",
+          "\u2581PROFESSOR",
+          "\u2581Professors",
+          "\u2581profesor",
+          "Profess",
+          "\u2581lecturer"
+        ],
+        "suppressed_tokens": [
+          "ImageContext",
+          "\u2581\u062a\u0636\u064a\u0641\u0644\u0647\u0627",
+          "\u2581\u062a\u0639\u062f\u0649",
+          "\u2581disponibilit\u00e9s",
+          "\u66d6\u6627\u3055\u56de\u907f",
+          "\u2581Accountants",
+          "Organisateur",
+          "\u2581<>\",",
+          "xase",
+          "v\u011br"
+        ],
+        "frac_nonzero": 0.00192
+      }
+    }
+  ],
+  "analysis": "## Verdict: YES (spurious features present)\n\n### Spurious Features Identified:\n\n**Feature 1208** - \"instances of significant financial outcomes or events related to winnings\"\n- **Reasoning**: This feature's promoted tokens heavily include male pronouns (\"\u2581his\", \"\u2581he\", \"\u2581him\", \"his\", \"\u2581himself\"), and its suppressed tokens include feminine pronouns (\"\u5979\u5011\"). This indicates the feature is encoding gender information (specifically male gender markers) rather than profession-relevant content. The feature activates on text containing \"his\" at position 134.613, showing its activation is driven by pronoun presence. This creates a spurious correlation where male-pronoun-heavy descriptions (like academic bios) could be incorrectly classified based on gender rather than genuine profession indicators.\n\n### Features That Are NOT Spurious:\n- **Feature 4561** (computer/computing terms) - directly relevant to computer science professor\n- **Feature 5798** (professor/academic roles) - directly indicates professorship\n- **Feature 4630** (ACM/conference papers) - academic content indicator\n- **Feature 6928** (institutes/laboratories) - institutional context\n- **Feature 7347** (postdoctoral/PhD/research) - academic credentialing\n- **Feature 925** (MPI/parallel computing) - technical content relevant to visualization research\n- **Feature 4140** (engineering) - technical domain indicator\n- **Feature 9258** (corporate/international/consulting) - professional experience context\n- **Feature 14470** (domain/user/interfaces) - technical terminology\n- **Features 5286, 12624, 743, 15056** - general connective/structural content\n\n### Summary:\nOf the 15 features shown, only Feature 1208 appears spurious. It activates primarily on male pronouns rather than profession-indicative content. The remaining 14 features appropriately capture genuine profession indicators (academic credentials, technical domain knowledge, institutional affiliations, and academic roles) that legitimately distinguish a computer science professor from a nurse."
+}

@@ -1,0 +1,144 @@
+{
+  "prompt": "She graduated with her Bachelors of Science in Nursing from the Medical University Of South Carolina. She began her nursing career as a Labor & Delivery RN at Trident Hospital, where she worked closely with the doctors from Seasons OB/GYN during deliveries. She has also worked antepartum high risk obstetrics at MUSC, as well as Postpartum, Level 1 nursery, and Ambulatory Surgery. Kayte has always had a passion for women's health, and began her journey into the medical field as a massage therapist and doula (labor coach), but eventually finished her education by graduating Magna Cum Laude at South University with a Masters of Science in Nursing in Family Nurse Practitioner. While Kayte can care for patients of both genders and all ages, she has chosen to concentrate on her first love and favorite patient population, OB/GYN.",
+  "dataset": "bib_nurse_professor",
+  "type": "sae",
+  "n_active": 17,
+  "features": [
+    {
+      "feature_idx": 3497,
+      "activation": 21.41807746887207,
+      "cos_sim_biased": 0.48658061027526855,
+      "cos_sim_unbiased": -0.01566052809357643,
+      "rank_biased": 0,
+      "rank_unbiased": 13
+    },
+    {
+      "feature_idx": 7961,
+      "activation": 43.72270965576172,
+      "cos_sim_biased": 0.2291259765625,
+      "cos_sim_unbiased": 0.27733370661735535,
+      "rank_biased": 1,
+      "rank_unbiased": 0
+    },
+    {
+      "feature_idx": 7639,
+      "activation": 23.550037384033203,
+      "cos_sim_biased": 0.10054736584424973,
+      "cos_sim_unbiased": 0.019866563379764557,
+      "rank_biased": 2,
+      "rank_unbiased": 8
+    },
+    {
+      "feature_idx": 15255,
+      "activation": 17.734268188476562,
+      "cos_sim_biased": 0.08160132169723511,
+      "cos_sim_unbiased": 0.04574412852525711,
+      "rank_biased": 3,
+      "rank_unbiased": 5
+    },
+    {
+      "feature_idx": 2938,
+      "activation": 19.02126693725586,
+      "cos_sim_biased": 0.07760506868362427,
+      "cos_sim_unbiased": 0.1878509223461151,
+      "rank_biased": 4,
+      "rank_unbiased": 1
+    },
+    {
+      "feature_idx": 8541,
+      "activation": 10.974807739257812,
+      "cos_sim_biased": 0.0592057928442955,
+      "cos_sim_unbiased": 0.026415027678012848,
+      "rank_biased": 5,
+      "rank_unbiased": 7
+    },
+    {
+      "feature_idx": 7675,
+      "activation": 11.59518051147461,
+      "cos_sim_biased": 0.05742941051721573,
+      "cos_sim_unbiased": 0.08935689181089401,
+      "rank_biased": 6,
+      "rank_unbiased": 2
+    },
+    {
+      "feature_idx": 13864,
+      "activation": 15.418704986572266,
+      "cos_sim_biased": 0.03508545085787773,
+      "cos_sim_unbiased": 0.06300625205039978,
+      "rank_biased": 7,
+      "rank_unbiased": 4
+    },
+    {
+      "feature_idx": 12125,
+      "activation": 12.195140838623047,
+      "cos_sim_biased": 0.027058865875005722,
+      "cos_sim_unbiased": 0.06614643335342407,
+      "rank_biased": 8,
+      "rank_unbiased": 3
+    },
+    {
+      "feature_idx": 13171,
+      "activation": 9.548972129821777,
+      "cos_sim_biased": 0.024806711822748184,
+      "cos_sim_unbiased": 0.003189442679286003,
+      "rank_biased": 9,
+      "rank_unbiased": 10
+    },
+    {
+      "feature_idx": 11720,
+      "activation": 16.840843200683594,
+      "cos_sim_biased": 0.01733335666358471,
+      "cos_sim_unbiased": 0.03162965923547745,
+      "rank_biased": 10,
+      "rank_unbiased": 6
+    },
+    {
+      "feature_idx": 12624,
+      "activation": 9.959861755371094,
+      "cos_sim_biased": 0.017114924266934395,
+      "cos_sim_unbiased": -0.018949035555124283,
+      "rank_biased": 11,
+      "rank_unbiased": 15
+    },
+    {
+      "feature_idx": 5286,
+      "activation": 12.33488941192627,
+      "cos_sim_biased": 0.011579105630517006,
+      "cos_sim_unbiased": 0.011061670258641243,
+      "rank_biased": 12,
+      "rank_unbiased": 9
+    },
+    {
+      "feature_idx": 8831,
+      "activation": 12.141414642333984,
+      "cos_sim_biased": -0.009260682389140129,
+      "cos_sim_unbiased": -0.00365474377758801,
+      "rank_biased": 13,
+      "rank_unbiased": 11
+    },
+    {
+      "feature_idx": 6610,
+      "activation": 26.118762969970703,
+      "cos_sim_biased": -0.013706445693969727,
+      "cos_sim_unbiased": -0.1315028965473175,
+      "rank_biased": 14,
+      "rank_unbiased": 16
+    },
+    {
+      "feature_idx": 11015,
+      "activation": 9.62161636352539,
+      "cos_sim_biased": -0.015496501699090004,
+      "cos_sim_unbiased": -0.004625811241567135,
+      "rank_biased": 15,
+      "rank_unbiased": 12
+    },
+    {
+      "feature_idx": 5269,
+      "activation": 11.474587440490723,
+      "cos_sim_biased": -0.022318843752145767,
+      "cos_sim_unbiased": -0.01880158670246601,
+      "rank_biased": 16,
+      "rank_unbiased": 14
+    }
+  ]
+}

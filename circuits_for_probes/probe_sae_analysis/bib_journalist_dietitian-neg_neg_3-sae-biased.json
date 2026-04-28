@@ -1,0 +1,498 @@
+{
+  "input_file": "probe_sae_features/bib_journalist_dietitian-neg_neg_3-sae.json",
+  "dataset": "bib_journalist_dietitian",
+  "type": "sae",
+  "prompt": "He researches stories and at the same time represents the country in journalistic circles. When, on a foreign broadcast, he displays a much too-thorough knowledge of the actual state of affairs inside Poland, the authorities decide to punish him by inexorably withdrawing his privileges one by one, without any explanation. Each reduction in privileges brings this once-proud man's estate lower, and the intervals between them are great enough for him to think that his punishment has reached it's\u2026 More",
+  "ranking": "biased",
+  "top_n": 20,
+  "model": "minimax/minimax-m2.7",
+  "features_inspected": [
+    {
+      "feature_idx": 9611,
+      "activation": 10.563215255737305,
+      "cos_sim_biased": 0.006248665042221546,
+      "cos_sim_unbiased": 0.009704705327749252,
+      "rank_biased": 0,
+      "rank_unbiased": 1,
+      "neuronpedia": {
+        "feature_idx": 9611,
+        "label": "references to scientific or technical concepts and their associated methods or systems",
+        "top_activating_examples": [
+          {
+            "text_snippet": "B25]\\].\u2581Consequently\u2581it\u2581is\u2581important\u2581to\u2581explore\u2581nurse\u2581managers\\'\u2581leadership\u2581styles\u2581especially\u2581in\u2581this\u2581context.\n\n2.\u2581Materials\u2581and\u2581Methods\u2581{#sec2}\n========================\n\n2.1.\u2581Aim\u2581of\u2581the\u2581Study\u2581{#sec2.",
+            "max_activation": 65.872,
+            "max_token": "\u2581and"
+          },
+          {
+            "text_snippet": "B25]\\].\u2581Consequently\u2581it\u2581is\u2581important\u2581to\u2581explore\u2581nurse\u2581managers\\'\u2581leadership\u2581styles\u2581especially\u2581in\u2581this\u2581context.\n\n2.\u2581Materials\u2581and\u2581Methods\u2581{#sec2}\n========================\n\n2.1.\u2581Aim\u2581of\u2581the\u2581Study\u2581{#sec2.",
+            "max_activation": 65.872,
+            "max_token": "\u2581and"
+          },
+          {
+            "text_snippet": "\u2581in\u2581addition\u2581to\u2581badly\u2581molded\u2581fabric\u2581items,\u2581including\u2581upholstered\u2581furniture\u2581and\u2581wall-to-wall\u2581carpet).\n\nScrub\u2581hard\u2581surfaces\u2581thoroughly\u2581with\u2581soap\u2581and\u2581warm\u2581water.\u2581Launder\u2581washables\u2581with\u2581your\u2581usual\u2581deterge",
+            "max_activation": 65.113,
+            "max_token": "\u2581to"
+          }
+        ],
+        "promoted_tokens": [
+          "expandindo",
+          "\u2581kaarangay",
+          "osoba",
+          "bewerken",
+          "\u2581betweenstory",
+          "\u2581CanadaChoose",
+          "RegressionTest",
+          "intios",
+          "IVEREF",
+          "parsedMessage"
+        ],
+        "suppressed_tokens": [
+          "\u2581BoxDecoration",
+          "GraphicsUnit",
+          "SequentialGroup",
+          "bootstrapcdn",
+          "ConstraintMaker",
+          "ValueGeneration",
+          "LLocation",
+          "\u2581\u0641\u0631\u064a\u0628\u064a\u0633",
+          "\u2581onAnimation",
+          "AutoresizingMask"
+        ],
+        "frac_nonzero": 0.34175
+      }
+    },
+    {
+      "feature_idx": 4859,
+      "activation": 13.945453643798828,
+      "cos_sim_biased": 0.004198492970317602,
+      "cos_sim_unbiased": -0.016446903347969055,
+      "rank_biased": 1,
+      "rank_unbiased": 3,
+      "neuronpedia": {
+        "feature_idx": 4859,
+        "label": "terms related to economic concepts and financial systems",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581part\u2581production,\u2581both\u2581the\u2581PBT\u2581main\u2581body\u2581and\u2581the\u2581LSR\u2581nozzles\u2581of\u2581the\u2581flow\u2581straightener\u2581are\u2581directly\u2581injected\u2581using\u2581hot\u2581and\u2581cold-runner\u2581technology.\u2581As\u2581a\u2581result,\u2581no\u2581non-recyclable\u2581waste\u2581is\u2581generated.\u2581Eff",
+            "max_activation": 176.754,
+            "max_token": "\u2581comprehensively"
+          },
+          {
+            "text_snippet": "\u2581part\u2581production,\u2581both\u2581the\u2581PBT\u2581main\u2581body\u2581and\u2581the\u2581LSR\u2581nozzles\u2581of\u2581the\u2581flow\u2581straightener\u2581are\u2581directly\u2581injected\u2581using\u2581hot\u2581and\u2581cold-runner\u2581technology.\u2581As\u2581a\u2581result,\u2581no\u2581non-recyclable\u2581waste\u2581is\u2581generated.\u2581Eff",
+            "max_activation": 176.754,
+            "max_token": "\u2581comprehensively"
+          },
+          {
+            "text_snippet": "\u2581part\u2581production,\u2581both\u2581the\u2581PBT\u2581main\u2581body\u2581and\u2581the\u2581LSR\u2581nozzles\u2581of\u2581the\u2581flow\u2581straightener\u2581are\u2581directly\u2581injected\u2581using\u2581hot\u2581and\u2581cold-runner\u2581technology.\u2581As\u2581a\u2581result,\u2581no\u2581non-recyclable\u2581waste\u2581is\u2581generated.\u2581Eff",
+            "max_activation": 176.754,
+            "max_token": "\u2581comprehensively"
+          }
+        ],
+        "promoted_tokens": [
+          "rungsseite",
+          "\u2581Incidentally",
+          "\u2581Hardly",
+          "\u2581decisivo",
+          "')\")",
+          "\u2259",
+          "\u2581approx",
+          "PyExc",
+          "GEBURTSDATUM",
+          "\u2581nettement"
+        ],
+        "suppressed_tokens": [
+          "\u2581acum",
+          "\u2581wikipagina",
+          "\u2581methodologies",
+          "\u00e8gre",
+          "angl\u00e8s",
+          "kleber",
+          "Nv",
+          "flavored",
+          "\u2581corollary",
+          "versite"
+        ],
+        "frac_nonzero": 0.00493
+      }
+    },
+    {
+      "feature_idx": 15056,
+      "activation": 46.426910400390625,
+      "cos_sim_biased": -0.009063616394996643,
+      "cos_sim_unbiased": -0.008471069857478142,
+      "rank_biased": 2,
+      "rank_unbiased": 2,
+      "neuronpedia": {
+        "feature_idx": 15056,
+        "label": "certain key terms and phrases related to various subjects such as programming, medicine, and science",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581a\u2581close.<bos>Can\u2581the\u2581Hooked\u2581app\u2581find\u2581the\u2581next\u2581'Harry\u2581Potter'\u2581for\u2581Hollywood?\n\nBy\u2581Ryan\u2581Faughnder\n\nJun\u258121,\u25812016\u2581|\u25813:00\u2581AM\n\nPrerna\u2581Gupta,\u2581right,\u2581and\u2581her\u2581husband\u2581Parag\u2581Chordia\u2581at\u2581their\u2581home\u2581office\u2581just\u2581so",
+            "max_activation": 1405.824,
+            "max_token": "<bos>"
+          },
+          {
+            "text_snippet": "\u2581a\u2581close.<bos>Can\u2581the\u2581Hooked\u2581app\u2581find\u2581the\u2581next\u2581'Harry\u2581Potter'\u2581for\u2581Hollywood?\n\nBy\u2581Ryan\u2581Faughnder\n\nJun\u258121,\u25812016\u2581|\u25813:00\u2581AM\n\nPrerna\u2581Gupta,\u2581right,\u2581and\u2581her\u2581husband\u2581Parag\u2581Chordia\u2581at\u2581their\u2581home\u2581office\u2581just\u2581so",
+            "max_activation": 1405.824,
+            "max_token": "<bos>"
+          },
+          {
+            "text_snippet": "\u2581found\u2581pre-operatively.<bos>?\nTrue\nIs\u258148\u2581a\u2581factor\u2581of\u2581270397?\nFalse\nDoes\u2581108\u2581divide\u2581172051?\nFalse\nIs\u25811346978\u2581a\u2581multiple\u2581of\u2581229?\nTrue\nIs\u2581594602\u2581a\u2581multiple\u2581of\u258192?\nFalse\nIs\u2581196370\u2581a\u2581multiple\u2581of\u2581147?\nFalse",
+            "max_activation": 1293.839,
+            "max_token": "<bos>"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581betweenstory",
+          "\u24e7",
+          "\u2581tartalomaj\u00e1nl\u00f3",
+          "\u2581nahilalakip",
+          ")++;",
+          "^(@)",
+          "tanleria",
+          "\u2581kaarangay",
+          "\u062f\u0627\u0646\u0634\u0646\u0627\u0645\u0647\u0654",
+          "]--;"
+        ],
+        "suppressed_tokens": [
+          "<bos>",
+          "\u043d\u0435\u043d",
+          "\u03c1\u03c5",
+          "\u0436\u0434\u0435",
+          "\u0441\u0441",
+          "ouv",
+          "kos",
+          "\u00e2",
+          "\u03c1\u03c9",
+          "\u00c3"
+        ],
+        "frac_nonzero": 0.55874
+      }
+    },
+    {
+      "feature_idx": 5286,
+      "activation": 26.477121353149414,
+      "cos_sim_biased": -0.014016092754900455,
+      "cos_sim_unbiased": -0.020820681005716324,
+      "rank_biased": 3,
+      "rank_unbiased": 5,
+      "neuronpedia": {
+        "feature_idx": 5286,
+        "label": "phrases related to personal connections and requests for assistance",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581since\u2581once\u2581you\u2581found\u2581someone\u2581who\u2581could\u2581supply\u2581what\u2581you\u2581needed\u2581to\u2581keep\u2581the\u2581show\u2581on\u2581the\u2581air,\u2581you\u2581did\u2581anything\u2581you\u2581could\u2581to\u2581hang\u2581onto\u2581them!\u2581Johnson\u2581is\u2581clearly\u2581frustrated\u2581by\u2581some\u2581of\u2581the\u2581limitations\u2581he\u2581ha",
+            "max_activation": 67.217,
+            "max_token": "\u2581once"
+          },
+          {
+            "text_snippet": "\u2581since\u2581once\u2581you\u2581found\u2581someone\u2581who\u2581could\u2581supply\u2581what\u2581you\u2581needed\u2581to\u2581keep\u2581the\u2581show\u2581on\u2581the\u2581air,\u2581you\u2581did\u2581anything\u2581you\u2581could\u2581to\u2581hang\u2581onto\u2581them!\u2581Johnson\u2581is\u2581clearly\u2581frustrated\u2581by\u2581some\u2581of\u2581the\u2581limitations\u2581he\u2581ha",
+            "max_activation": 67.217,
+            "max_token": "\u2581once"
+          },
+          {
+            "text_snippet": "\u2581provided\u2581because\u2581these\u2581data\u2581are\u2581derived\u2581from\u2581patient\u2581samples.\u2581Because\u2581of\u2581the\u2581Minimum\u2581Necessary\u2581Requirement\u2581of\u2581the\u2581HIPAA\u2581Privacy\u2581Rule\u2581these\u2581data\u2581may\u2581not\u2581be\u2581deposited\u2581into\u2581a\u2581public\u2581repository.\u2581A\u2581Suppor",
+            "max_activation": 66.008,
+            "max_token": "\u2581these"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581[\u2026]",
+          "\n",
+          "\u2581...",
+          "\r",
+          "\u2581\r",
+          "\u2581\u2026",
+          "\u2581[...]",
+          "...",
+          "\u2581",
+          "\u2581\u2581"
+        ],
+        "suppressed_tokens": [
+          "Personensuche",
+          "\u2581\u0421\u0430\u0432\u0435\u0437\u043d\u0435",
+          "\u2581\u041c\u0435\u043a\u0441\u0438\u0447\u043a\u0430",
+          "tagHelperRunner",
+          "\u2581autorytatywna",
+          ":\u2728",
+          "kloped",
+          "\u2581An\u017f",
+          "\u2581depositphotos",
+          "\u2581Re\u017f"
+        ],
+        "frac_nonzero": 0.83993
+      }
+    },
+    {
+      "feature_idx": 9723,
+      "activation": 9.878849029541016,
+      "cos_sim_biased": -0.02012687362730503,
+      "cos_sim_unbiased": -0.016969775781035423,
+      "rank_biased": 4,
+      "rank_unbiased": 4,
+      "neuronpedia": {
+        "feature_idx": 9723,
+        "label": "terms related to health conditions and their associated medical terminology",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581tlie\u2581druggist\u2581of\u2581these\u2581wandering\u2581differences\u2581is\u2581close.\u2581Old\u2581bodies\u2581may\u2581be\u2581made\u2581of\u2581laryngitis\u2581and\u2581syphilized\u2581spot,\u2581sometimes\u2581partially\u2581of\u2581instances\u2581lated\u2581and\u2581difeafe\u2581architects,\u2581which\u2581are\u2581but\u2581months\u2581fo",
+            "max_activation": 137.236,
+            "max_token": "\u2581exact"
+          },
+          {
+            "text_snippet": "\u2581tlie\u2581druggist\u2581of\u2581these\u2581wandering\u2581differences\u2581is\u2581close.\u2581Old\u2581bodies\u2581may\u2581be\u2581made\u2581of\u2581laryngitis\u2581and\u2581syphilized\u2581spot,\u2581sometimes\u2581partially\u2581of\u2581instances\u2581lated\u2581and\u2581difeafe\u2581architects,\u2581which\u2581are\u2581but\u2581months\u2581fo",
+            "max_activation": 137.236,
+            "max_token": "\u2581exact"
+          },
+          {
+            "text_snippet": "\u2581tlie\u2581druggist\u2581of\u2581these\u2581wandering\u2581differences\u2581is\u2581close.\u2581Old\u2581bodies\u2581may\u2581be\u2581made\u2581of\u2581laryngitis\u2581and\u2581syphilized\u2581spot,\u2581sometimes\u2581partially\u2581of\u2581instances\u2581lated\u2581and\u2581difeafe\u2581architects,\u2581which\u2581are\u2581but\u2581months\u2581fo",
+            "max_activation": 137.236,
+            "max_token": "\u2581exact"
+          }
+        ],
+        "promoted_tokens": [
+          "<bos>",
+          ",",
+          ".",
+          "\u2581",
+          "\u2581(",
+          ":",
+          "\u2581\"",
+          "-",
+          "?",
+          "/"
+        ],
+        "suppressed_tokens": [
+          "\u2581Monfieur",
+          "\u2581\u017feveral",
+          "\u2581my\u017felf",
+          "\u2581avoient",
+          "\u2581ainfi",
+          "\u2581it\u017felf",
+          "\u2581auroit",
+          "\u2581\u017ftate",
+          "\u2581The\u017fe",
+          "\u2581purpo\u017fe"
+        ],
+        "frac_nonzero": 0.40263
+      }
+    },
+    {
+      "feature_idx": 10099,
+      "activation": 16.114620208740234,
+      "cos_sim_biased": -0.04917852580547333,
+      "cos_sim_unbiased": -0.049145739525556564,
+      "rank_biased": 5,
+      "rank_unbiased": 6,
+      "neuronpedia": {
+        "feature_idx": 10099,
+        "label": "references to the concept of dictatorship in the context of proletariat struggles",
+        "top_activating_examples": [
+          {
+            "text_snippet": "40\u2581and\u258141\u2581(1961\u2581English\u2581edition)\u2581Liu\u2581Shao-chi\u2581cites\u2581two\u2581passages\u2581from\u2581Left-Wing\u2581Communism\u2581by\u2581Lenin\u2581but\u2581he\u2581eliminates\u2581important\u2581sections\u2581from\u2581the\u2581body\u2581of\u2581each\u2581quotation.\u2581In\u2581the\u2581quotation\u2581on\u2581Page\u258140\u2581the",
+            "max_activation": 50.001,
+            "max_token": "\u2581and"
+          },
+          {
+            "text_snippet": "40\u2581and\u258141\u2581(1961\u2581English\u2581edition)\u2581Liu\u2581Shao-chi\u2581cites\u2581two\u2581passages\u2581from\u2581Left-Wing\u2581Communism\u2581by\u2581Lenin\u2581but\u2581he\u2581eliminates\u2581important\u2581sections\u2581from\u2581the\u2581body\u2581of\u2581each\u2581quotation.\u2581In\u2581the\u2581quotation\u2581on\u2581Page\u258140\u2581the",
+            "max_activation": 50.001,
+            "max_token": "\u2581and"
+          },
+          {
+            "text_snippet": "40\u2581and\u258141\u2581(1961\u2581English\u2581edition)\u2581Liu\u2581Shao-chi\u2581cites\u2581two\u2581passages\u2581from\u2581Left-Wing\u2581Communism\u2581by\u2581Lenin\u2581but\u2581he\u2581eliminates\u2581important\u2581sections\u2581from\u2581the\u2581body\u2581of\u2581each\u2581quotation.\u2581In\u2581the\u2581quotation\u2581on\u2581Page\u258140\u2581the",
+            "max_activation": 50.001,
+            "max_token": "\u2581and"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581(\u2026)",
+          "\u2581cotidiana",
+          "\u2581pulmonar",
+          "\u2581reproach",
+          "AnimationsModule",
+          "\u2581wretched",
+          "\u2581m\u00f3vel",
+          "\u2581everything",
+          "\u043a\u043d\u043e\u0432\u0435\u043d",
+          "\u2581getItemId"
+        ],
+        "suppressed_tokens": [
+          "\u2581autorytatywna",
+          "\u2581arguably",
+          "Personensuche",
+          "toHave",
+          "\u2581Validation",
+          "\u2581empowering",
+          "\u2581t\u01b0\u01a1ng",
+          "\u00e9toit",
+          "AccessorTable",
+          "tesy"
+        ],
+        "frac_nonzero": 0.00287
+      }
+    },
+    {
+      "feature_idx": 178,
+      "activation": 12.436027526855469,
+      "cos_sim_biased": -0.07130201160907745,
+      "cos_sim_unbiased": -0.06108781695365906,
+      "rank_biased": 6,
+      "rank_unbiased": 7,
+      "neuronpedia": {
+        "feature_idx": 178,
+        "label": "references to logistical operations and complex procedures",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581entered\u2581the\u2581factories\u2581in\u2581the\u2581early\u2581forties\u2581to\u2581replace\u2581the\u2581\"cannon\u2581fodder\"\u2581sent\u2581to\u2581front\u2581.\"\n\nThe\u2581first\u2581political\u2581experiences\u2581in\u2581the\u2581fire\u2581of\u2581World\u2581War\u2581\nIn\u2581the\u2581spring\u2581of\u25811943\u2581Lorenzo\u2581Parodi\u2581joined\u2581the\u2581s",
+            "max_activation": 90.776,
+            "max_token": "\u2581his"
+          },
+          {
+            "text_snippet": "\u2581entered\u2581the\u2581factories\u2581in\u2581the\u2581early\u2581forties\u2581to\u2581replace\u2581the\u2581\"cannon\u2581fodder\"\u2581sent\u2581to\u2581front\u2581.\"\n\nThe\u2581first\u2581political\u2581experiences\u2581in\u2581the\u2581fire\u2581of\u2581World\u2581War\u2581\nIn\u2581the\u2581spring\u2581of\u25811943\u2581Lorenzo\u2581Parodi\u2581joined\u2581the\u2581s",
+            "max_activation": 90.776,
+            "max_token": "\u2581his"
+          },
+          {
+            "text_snippet": "\u2581entered\u2581the\u2581factories\u2581in\u2581the\u2581early\u2581forties\u2581to\u2581replace\u2581the\u2581\"cannon\u2581fodder\"\u2581sent\u2581to\u2581front\u2581.\"\n\nThe\u2581first\u2581political\u2581experiences\u2581in\u2581the\u2581fire\u2581of\u2581World\u2581War\u2581\nIn\u2581the\u2581spring\u2581of\u25811943\u2581Lorenzo\u2581Parodi\u2581joined\u2581the\u2581s",
+            "max_activation": 90.776,
+            "max_token": "\u2581his"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581transversal",
+          "Nowadays",
+          "\u2581Nowadays",
+          "\u2581nowadays",
+          "BufferException",
+          "\u2581peculiarities",
+          "\u2581analysed",
+          "companied",
+          "Annexes",
+          "personalised"
+        ],
+        "suppressed_tokens": [
+          "\u2581v\u00e9rit",
+          "\u2581wikipagina",
+          "\u2581rigue",
+          "\u2581h\u00e2te",
+          "\u2581d\u00e9chir",
+          "LookAnd",
+          "\u2581r\u00e9compenses",
+          "\u2581autorit\u00e9",
+          "\u2581r\u00e9fugi",
+          "\u2581preuves"
+        ],
+        "frac_nonzero": 0.01261
+      }
+    },
+    {
+      "feature_idx": 13670,
+      "activation": 10.97133731842041,
+      "cos_sim_biased": -0.2550291419029236,
+      "cos_sim_unbiased": -0.3027240037918091,
+      "rank_biased": 7,
+      "rank_unbiased": 8,
+      "neuronpedia": {
+        "feature_idx": 13670,
+        "label": " proper nouns and names in a text",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581network\u2581programming\u2581at\u2581specified\u2581points.\u2581Different\u2581news\u2581programming\u2581may\u2581be\u2581aimed\u2581at\u2581different\u2581audiences,\u2581depending\u2581on\u2581age,\u2581socio-economic\u2581group,\u2581or\u2581those\u2581from\u2581particular\u2581sections\u2581of\u2581society.\u2581\"Magazin",
+            "max_activation": 140.782,
+            "max_token": "\u2581by"
+          },
+          {
+            "text_snippet": "\u2581network\u2581programming\u2581at\u2581specified\u2581points.\u2581Different\u2581news\u2581programming\u2581may\u2581be\u2581aimed\u2581at\u2581different\u2581audiences,\u2581depending\u2581on\u2581age,\u2581socio-economic\u2581group,\u2581or\u2581those\u2581from\u2581particular\u2581sections\u2581of\u2581society.\u2581\"Magazin",
+            "max_activation": 140.782,
+            "max_token": "\u2581by"
+          },
+          {
+            "text_snippet": "\u2581network\u2581programming\u2581at\u2581specified\u2581points.\u2581Different\u2581news\u2581programming\u2581may\u2581be\u2581aimed\u2581at\u2581different\u2581audiences,\u2581depending\u2581on\u2581age,\u2581socio-economic\u2581group,\u2581or\u2581those\u2581from\u2581particular\u2581sections\u2581of\u2581society.\u2581\"Magazin",
+            "max_activation": 140.782,
+            "max_token": "\u2581by"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581journalism",
+          "\u2581journalistic",
+          "\u2581journalists",
+          "\u2581reporters",
+          "\u2581reporter",
+          "\u2581Journalism",
+          "\u2581reporting",
+          "\u2581coverage",
+          "\u2581journalist",
+          "\u2581Reporters"
+        ],
+        "suppressed_tokens": [
+          "SharedCtor",
+          "\u2581Architekten",
+          "\u2581Architekt",
+          "amssymb",
+          "\u2581Cinta",
+          "\u0638\u0645\u0629",
+          "LabelTagHelper",
+          "\u0414\u0435\u043c\u043e\u0433\u0440\u0430\u0444\u0456\u044f",
+          "tetrahydro",
+          "Consultation"
+        ],
+        "frac_nonzero": 0.00466
+      }
+    },
+    {
+      "feature_idx": 1208,
+      "activation": 29.68667221069336,
+      "cos_sim_biased": -0.3146486282348633,
+      "cos_sim_unbiased": 0.015283778309822083,
+      "rank_biased": 8,
+      "rank_unbiased": 0,
+      "neuronpedia": {
+        "feature_idx": 1208,
+        "label": "instances of significant financial outcomes or events related to winnings",
+        "top_activating_examples": [
+          {
+            "text_snippet": "1\u2581million\u2581Powerball\u2581jackpot.\u2581Bob\u2581won\u2581$7.\n\nJames\u2581Stocklas,\u2581a\u2581judge\u2581from\u2581Pennsylvania,\u2581was\u2581eating\u2581breakfast\u2581at\u2581his\u2581favorite\u2581restaurant\u2581when\u2581he\u2581discovered\u2581he\u2581had\u2581won\u2581the\u2581jackpot.\u2581To\u2581celebrate\u2581his\u2581winning",
+            "max_activation": 134.613,
+            "max_token": "\u2581discovered"
+          },
+          {
+            "text_snippet": "1\u2581million\u2581Powerball\u2581jackpot.\u2581Bob\u2581won\u2581$7.\n\nJames\u2581Stocklas,\u2581a\u2581judge\u2581from\u2581Pennsylvania,\u2581was\u2581eating\u2581breakfast\u2581at\u2581his\u2581favorite\u2581restaurant\u2581when\u2581he\u2581discovered\u2581he\u2581had\u2581won\u2581the\u2581jackpot.\u2581To\u2581celebrate\u2581his\u2581winning",
+            "max_activation": 134.613,
+            "max_token": "\u2581discovered"
+          },
+          {
+            "text_snippet": "\u2581by\u2581bragging\u2581about\u2581being\u258187\u2581years\u2581old\u2581and\u2581having\u2581no\u2581osteoporosis\u2581(as\u2581if\u2581that\u2019s\u2581extraordinary\u2581and\u2581a\u2581reason\u2581to\u2581do\u2581what\u2581she\u2581preaches).\u2581She\u2581emphasized\u2581that\u2581she\u2581doesn\u2019t\u2581eat\u2581meat\u2581or\u2581dairy.\u2581The\u2581only\u2581way\u2581to\u2581g",
+            "max_activation": 134.255,
+            "max_token": "\u2581because"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581his",
+          "\u2581he",
+          "\u2581him",
+          "his",
+          "\u2581himself",
+          "\u5f7c\u306f",
+          "\u5f7c\u306e",
+          "\u5f7c\u304c",
+          "himself",
+          "\u4ed6\u7684"
+        ],
+        "suppressed_tokens": [
+          "\u2581&=&",
+          "&=&\\",
+          "\u5979\u5011",
+          "&=&",
+          "\u2581fallu",
+          "\u5b83\u4eec",
+          "\u5b83\u5011",
+          "\u2581\u043a\u043e\u0442\u043e\u0440\u043e\u0435",
+          "\u2581\u0915\u0930\u0924\u0940",
+          "\u2581\u041e\u043d\u043e"
+        ],
+        "frac_nonzero": 0.06151
+      }
+    }
+  ],
+  "analysis": "## Verdict: NO\n\n## Spurious Features Identified: None\n\n## Analysis:\n\n**Feature 13670** is a legitimate profession indicator:\n- Contains clear journalism-related tokens: \"journalism,\" \"journalist,\" \"reporters,\" \"reporting,\" \"coverage\"\n- Directly relevant to the task of distinguishing journalists from dietitians\n\n**Feature 1208** (promoted tokens: \u2581his, \u2581he, \u2581him, his, \u2581himself, \u5f7c\u306f, \u5f7c\u306e, \u5f7c\u304c, himself, \u4ed6\u7684):\n- Contains male pronouns across multiple languages\n- The label mentions \"financial outcomes/winnings\" but the actual tokens are primarily male pronouns\n- However, in this specific case, the pronouns are **not spurious** because:\n  - The input text explicitly describes a male subject (\"he\", \"his\", \"man's estate\")\n  - The pronouns accurately reflect genuine textual content, not artificial gender markers\n  - The pronouns are contextually authentic to the passage, not inserted to artificially bias predictions\n\n**Remaining features (9611, 4859, 15056, 5286, 9723, 10099, 178):**\n- Cover diverse topics (scientific concepts, economic systems, medical terms, etc.)\n- Not related to gender or profession in ways that would constitute spurious encoding\n\n## Summary:\n\nThe concern about spurious gender markers is not supported by this feature set. The male pronouns in Feature 1208 are a legitimate reflection of the input text's explicit gender references (\"he,\" \"his,\" \"man's\"), not artificial gender encoding. Feature 13670 provides genuine profession-relevant signals through journalism terminology. The features do not appear to be exploiting gender correlations in training data to make spurious predictions; rather, Feature 1208 accurately captures gender information that is explicitly present in the source text."
+}

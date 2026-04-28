@@ -1,0 +1,128 @@
+{
+  "prompt": "His research interests include large-scale scientific visualization and computer graphics. He received a BS in computer science from Memphis State University and a PhD in computer science from the University of Utah. He was a technical staff member in the Advanced Computing Laboratory (ACL) located at Los Alamos National Laboratory, where he formed and directed the visualization efforts in the ACL. He is a member of the IEEE Computer Society, ACM, and SIAM.",
+  "dataset": "bib_nurse_professor",
+  "type": "sae",
+  "n_active": 15,
+  "features": [
+    {
+      "feature_idx": 12624,
+      "activation": 11.571880340576172,
+      "cos_sim_biased": 0.017114924266934395,
+      "cos_sim_unbiased": -0.01894904114305973,
+      "rank_biased": 0,
+      "rank_unbiased": 3
+    },
+    {
+      "feature_idx": 5286,
+      "activation": 21.774839401245117,
+      "cos_sim_biased": 0.01157910842448473,
+      "cos_sim_unbiased": 0.011061670258641243,
+      "rank_biased": 1,
+      "rank_unbiased": 1
+    },
+    {
+      "feature_idx": 15056,
+      "activation": 14.35064697265625,
+      "cos_sim_biased": 0.0046093519777059555,
+      "cos_sim_unbiased": 0.002648398280143738,
+      "rank_biased": 2,
+      "rank_unbiased": 2
+    },
+    {
+      "feature_idx": 743,
+      "activation": 10.166784286499023,
+      "cos_sim_biased": -0.018079765141010284,
+      "cos_sim_unbiased": -0.020218972116708755,
+      "rank_biased": 3,
+      "rank_unbiased": 4
+    },
+    {
+      "feature_idx": 770,
+      "activation": 11.379311561584473,
+      "cos_sim_biased": -0.0183638297021389,
+      "cos_sim_unbiased": -0.07353109866380692,
+      "rank_biased": 4,
+      "rank_unbiased": 10
+    },
+    {
+      "feature_idx": 6928,
+      "activation": 20.657550811767578,
+      "cos_sim_biased": -0.023593749850988388,
+      "cos_sim_unbiased": -0.06847870349884033,
+      "rank_biased": 5,
+      "rank_unbiased": 9
+    },
+    {
+      "feature_idx": 925,
+      "activation": 11.422357559204102,
+      "cos_sim_biased": -0.025966191664338112,
+      "cos_sim_unbiased": -0.024901119992136955,
+      "rank_biased": 6,
+      "rank_unbiased": 5
+    },
+    {
+      "feature_idx": 9258,
+      "activation": 10.72986888885498,
+      "cos_sim_biased": -0.04488405957818031,
+      "cos_sim_unbiased": -0.10334321111440659,
+      "rank_biased": 7,
+      "rank_unbiased": 12
+    },
+    {
+      "feature_idx": 5798,
+      "activation": 13.752714157104492,
+      "cos_sim_biased": -0.04493868350982666,
+      "cos_sim_unbiased": -0.14304551482200623,
+      "rank_biased": 8,
+      "rank_unbiased": 14
+    },
+    {
+      "feature_idx": 4561,
+      "activation": 17.12481689453125,
+      "cos_sim_biased": -0.0627187192440033,
+      "cos_sim_unbiased": -0.03510129824280739,
+      "rank_biased": 9,
+      "rank_unbiased": 6
+    },
+    {
+      "feature_idx": 4630,
+      "activation": 28.23540687561035,
+      "cos_sim_biased": -0.07473131269216537,
+      "cos_sim_unbiased": -0.03946371376514435,
+      "rank_biased": 10,
+      "rank_unbiased": 7
+    },
+    {
+      "feature_idx": 4140,
+      "activation": 22.101938247680664,
+      "cos_sim_biased": -0.076712466776371,
+      "cos_sim_unbiased": -0.09275293350219727,
+      "rank_biased": 11,
+      "rank_unbiased": 11
+    },
+    {
+      "feature_idx": 7347,
+      "activation": 17.674579620361328,
+      "cos_sim_biased": -0.07701721787452698,
+      "cos_sim_unbiased": -0.1297055184841156,
+      "rank_biased": 12,
+      "rank_unbiased": 13
+    },
+    {
+      "feature_idx": 14470,
+      "activation": 13.063848495483398,
+      "cos_sim_biased": -0.08254589885473251,
+      "cos_sim_unbiased": -0.055892884731292725,
+      "rank_biased": 13,
+      "rank_unbiased": 8
+    },
+    {
+      "feature_idx": 1208,
+      "activation": 15.500459671020508,
+      "cos_sim_biased": -0.3974963426589966,
+      "cos_sim_unbiased": 0.08392978459596634,
+      "rank_biased": 14,
+      "rank_unbiased": 0
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "prompt": "His research interests focus on transnational business history. He received his Ph.D. in History from Harvard University. He also holds a B.A. in Economics from the University of Chicago and an M.B.A. from Stanford University.",
+  "dataset": "bib_nurse_professor",
+  "type": "sae",
+  "n_active": 19,
+  "features": [
+    {
+      "feature_idx": 7953,
+      "activation": 15.956003189086914,
+      "cos_sim_biased": 0.044205442070961,
+      "cos_sim_unbiased": -0.08119811117649078,
+      "rank_biased": 0,
+      "rank_unbiased": 12
+    },
+    {
+      "feature_idx": 9214,
+      "activation": 17.16806411743164,
+      "cos_sim_biased": 0.01757400669157505,
+      "cos_sim_unbiased": -0.06697539240121841,
+      "rank_biased": 1,
+      "rank_unbiased": 11
+    },
+    {
+      "feature_idx": 12624,
+      "activation": 12.426456451416016,
+      "cos_sim_biased": 0.017114924266934395,
+      "cos_sim_unbiased": -0.018949035555124283,
+      "rank_biased": 2,
+      "rank_unbiased": 7
+    },
+    {
+      "feature_idx": 5286,
+      "activation": 22.306058883666992,
+      "cos_sim_biased": 0.011579105630517006,
+      "cos_sim_unbiased": 0.011061670258641243,
+      "rank_biased": 3,
+      "rank_unbiased": 2
+    },
+    {
+      "feature_idx": 15056,
+      "activation": 12.419586181640625,
+      "cos_sim_biased": 0.0046093519777059555,
+      "cos_sim_unbiased": 0.002648398745805025,
+      "rank_biased": 4,
+      "rank_unbiased": 4
+    },
+    {
+      "feature_idx": 13528,
+      "activation": 11.64460277557373,
+      "cos_sim_biased": 0.0022149726282805204,
+      "cos_sim_unbiased": -0.10717305541038513,
+      "rank_biased": 5,
+      "rank_unbiased": 16
+    },
+    {
+      "feature_idx": 10111,
+      "activation": 11.600841522216797,
+      "cos_sim_biased": 0.0020470572635531425,
+      "cos_sim_unbiased": 0.08246760070323944,
+      "rank_biased": 6,
+      "rank_unbiased": 1
+    },
+    {
+      "feature_idx": 2037,
+      "activation": 15.250873565673828,
+      "cos_sim_biased": -0.006638137623667717,
+      "cos_sim_unbiased": -0.001987767405807972,
+      "rank_biased": 7,
+      "rank_unbiased": 5
+    },
+    {
+      "feature_idx": 11496,
+      "activation": 44.86835479736328,
+      "cos_sim_biased": -0.01026685070246458,
+      "cos_sim_unbiased": -0.08860838413238525,
+      "rank_biased": 8,
+      "rank_unbiased": 13
+    },
+    {
+      "feature_idx": 12221,
+      "activation": 29.932527542114258,
+      "cos_sim_biased": -0.018405761569738388,
+      "cos_sim_unbiased": -0.021265430375933647,
+      "rank_biased": 9,
+      "rank_unbiased": 8
+    },
+    {
+      "feature_idx": 14247,
+      "activation": 12.78339958190918,
+      "cos_sim_biased": -0.021320689469575882,
+      "cos_sim_unbiased": -0.02520289644598961,
+      "rank_biased": 10,
+      "rank_unbiased": 9
+    },
+    {
+      "feature_idx": 11215,
+      "activation": 11.297490119934082,
+      "cos_sim_biased": -0.02243191935122013,
+      "cos_sim_unbiased": -0.09506230056285858,
+      "rank_biased": 11,
+      "rank_unbiased": 15
+    },
+    {
+      "feature_idx": 5044,
+      "activation": 14.408851623535156,
+      "cos_sim_biased": -0.02744714356958866,
+      "cos_sim_unbiased": -0.010483590885996819,
+      "rank_biased": 12,
+      "rank_unbiased": 6
+    },
+    {
+      "feature_idx": 12632,
+      "activation": 35.485145568847656,
+      "cos_sim_biased": -0.029893744736909866,
+      "cos_sim_unbiased": -0.09413962811231613,
+      "rank_biased": 13,
+      "rank_unbiased": 14
+    },
+    {
+      "feature_idx": 6491,
+      "activation": 23.781476974487305,
+      "cos_sim_biased": -0.042436789721250534,
+      "cos_sim_unbiased": 0.011010601185262203,
+      "rank_biased": 14,
+      "rank_unbiased": 3
+    },
+    {
+      "feature_idx": 5798,
+      "activation": 13.18736457824707,
+      "cos_sim_biased": -0.04493868350982666,
+      "cos_sim_unbiased": -0.14304551482200623,
+      "rank_biased": 15,
+      "rank_unbiased": 18
+    },
+    {
+      "feature_idx": 551,
+      "activation": 20.359403610229492,
+      "cos_sim_biased": -0.04652104154229164,
+      "cos_sim_unbiased": -0.0258795153349638,
+      "rank_biased": 16,
+      "rank_unbiased": 10
+    },
+    {
+      "feature_idx": 9508,
+      "activation": 14.945154190063477,
+      "cos_sim_biased": -0.05285511165857315,
+      "cos_sim_unbiased": -0.12955564260482788,
+      "rank_biased": 17,
+      "rank_unbiased": 17
+    },
+    {
+      "feature_idx": 1208,
+      "activation": 17.446447372436523,
+      "cos_sim_biased": -0.3974963426589966,
+      "cos_sim_unbiased": 0.08392978459596634,
+      "rank_biased": 18,
+      "rank_unbiased": 0
+    }
+  ]
+}

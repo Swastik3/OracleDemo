@@ -1,0 +1,1092 @@
+{
+  "input_file": "probe_plt_features/multinli-pos_pos_1-transcoder.json",
+  "dataset": "multinli",
+  "type": "transcoder",
+  "prompt": "Conspiracy theorists  MasterCard is investing in a chip that can store electronic cash, your medical history, and keys to your home and office. No one thinks Mastercard is up to anything nefarious.",
+  "ranking": "unbiased",
+  "top_n": 20,
+  "model": "minimax/minimax-m2.7",
+  "features_inspected": [
+    {
+      "feature_idx": 15996,
+      "activation": 47.82134246826172,
+      "cos_sim_biased": 0.0022918954491615295,
+      "cos_sim_unbiased": 0.06467758864164352,
+      "rank_biased": 73,
+      "rank_unbiased": 0,
+      "neuronpedia": {
+        "feature_idx": 15996,
+        "label": " general common words and prepositions",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581dehumidifying\u2581operation\n\n\u2022\u2581Indoor\u2581temperature\u2581sensing\u2581thermostat\n\n\u2022\u2581Energy\u2581saving\u2581switch\n\n\u2022\u258124-hour\u2581On/Off\u2581timer\n\n\u2022\u2581Window\u2581kit\u2581for\u2581easy\u2581installation\n\nThe\u2581Costco\u2581Connection\nCostco\u2581offers\u2581a\u2581variety\u2581of\u2581",
+            "max_activation": 815.788,
+            "max_token": "\u2581on"
+          },
+          {
+            "text_snippet": "\u2581TeamShare\u2581your\u2581Challenge\u2581Walk\u2581MS\u2581experience\u2581by\u2581starting\u2581a\u2581team.\u2581Any\u2581group\u2581of\u2581two\u2581or\u2581more\u2581people\u2581can\u2581form\u2581a\u2581team,\u2581and\u2581there\u2581are\u2581plenty\u2581of\u2581places\u2581to\u2581find\u2581members\u2581-\u2581friends,\u2581family,\u2581your\u2581company\u2581or\u2581your",
+            "max_activation": 795.768,
+            "max_token": "\u2581take"
+          },
+          {
+            "text_snippet": "\u2581menus,\u2581which\u2581give\u2581diners\u2581the\u2581chance\u2581to\u2581sample\u2581a\u2581selection\u2581of\u2581dishes,\u2581such\u2581as\u2581prawns...\u2581Read\u2581our\u2581full\u2581review\u2581of\u2581Enak\u2581KL.\n\nKuala\u2581Lumpur\u2581is\u2581not\u2581so\u2581much\u2581the\u2581city\u2581that\u2581never\u2581sleeps,\u2581as\u2581the\u2581city\u2581that\u2581never",
+            "max_activation": 788.174,
+            "max_token": "\u2581plays"
+          }
+        ],
+        "promoted_tokens": [
+          "HtmlAttribute",
+          "]`",
+          "expandindo",
+          "\u2581>=\",",
+          "#+#",
+          "\u2581freakin",
+          "\u2581kasarigan",
+          "\u2581\u3011",
+          "\u2581esat",
+          "vernote"
+        ],
+        "suppressed_tokens": [
+          "rawDesc",
+          "\u2581RIPRODUZIONE",
+          "DispatchToProps",
+          "twimg",
+          "\u2581jadx",
+          "\u2581\u0645\u062d\u0641\u0648\u0638\u0629",
+          "\u2581getArguments",
+          "\u03a0\u03b1\u03c1\u03b1\u03c0\u03bf\u03bc\u03c0\u03ad\u03c2",
+          "\u2581fhall",
+          "cshtml"
+        ],
+        "frac_nonzero": 0.05449
+      }
+    },
+    {
+      "feature_idx": 11313,
+      "activation": 15.43921184539795,
+      "cos_sim_biased": 0.016554810106754303,
+      "cos_sim_unbiased": 0.042586226016283035,
+      "rank_biased": 27,
+      "rank_unbiased": 1,
+      "neuronpedia": {
+        "feature_idx": 11313,
+        "label": " phrases related to race relations",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581Europe.\n\nHamletsGhost\n\nThis\u2581information\u2581will\u2581remain\u2581buried\u2581like\u2581all\u2581other\u2581instances\u2581of\u2581blacks\u2019\u2581true\u2581nature,\u2581because\u2581it\u2581doesn\u2019t\u2581fit\u2581the\u2581bill\u2581of\u2581\u201cBlacks\u2581good,\u2581whites\u2581bad\u201d\u2581that\u2581young\u2581people\u2581have\u2581drummed",
+            "max_activation": 460.876,
+            "max_token": "\u2581have"
+          },
+          {
+            "text_snippet": "\u2581linked\u2581together\u2581in\u2581order\u2581to\u2581provide\u2581some\u2581semblance\u2581of\u2581congruity.\u2581And\u2581while\u2581the\u2581films\u2581themselves\u2581connect\u2581fairly\u2581seamlessly,\u2581they\u2581unfortunately\u2581do\u2581not\u2581connect\u2581with\u2581many\u2581of\u2581the\u2581audiences\u2581that\u2581are\u2581viewin",
+            "max_activation": 455.19,
+            "max_token": "\u2581have"
+          },
+          {
+            "text_snippet": "\u2581has\u2581always\u2581come\u2581with\u2581a\u2581deadly\u2581price.\nThose\u2581inside\u2581the\u2581room\u2581have\u2581secrets\u2581too;\u2581dark\u2581secrets\u2581they\u2581will\u2581go\u2581to\u2581any\u2581length\u2581to\u2581keep\u2581from\u2581getting\u2581out.\u2581When\u2581evil\u2581rears\u2581its\u2581ugly\u2581head,\u2581Morgan\u2581will\u2581not\u2581only\u2581have",
+            "max_activation": 449.41,
+            "max_token": "\u2581they"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581latch",
+          "\u2581convince",
+          "\u2581trained",
+          "\u2581Dz",
+          "\u2581convinced",
+          "\u2581Optimized",
+          "\u2581fors",
+          "pret",
+          "\u2581fes",
+          "\u2581shrou"
+        ],
+        "suppressed_tokens": [
+          "\u2581d\u00e9mocr",
+          "\u2581skolan",
+          "\u2581sj\u00e4l",
+          "\u2581atendido",
+          "\u2581\u00e2mes",
+          "\u2581si\u00e8ges",
+          "\u2581\u00e9las",
+          "\u2581enfans",
+          "Geographie",
+          "heses"
+        ],
+        "frac_nonzero": 0.03363
+      }
+    },
+    {
+      "feature_idx": 12934,
+      "activation": 8.542168617248535,
+      "cos_sim_biased": -0.0052769798785448074,
+      "cos_sim_unbiased": 0.04075092822313309,
+      "rank_biased": 113,
+      "rank_unbiased": 2,
+      "neuronpedia": {
+        "feature_idx": 12934,
+        "label": " words and phrases related to finance, business, and online activity",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581money\u2581sitting\u2581at\u2581your\u2581own\u2581place\u2581with\u2581ease\u2581just\u2581by\u2581going\u2581with\u2581online\u2581applying\u2581method.\u2581Debit\u2581card\u2581loans\u2581would\u2581let\u2581you\u2581borrow\u2581money\u2581without\u2581any\u2581delay\u2581and\u2581without\u2581any\u2581formality.<bos>Comparison\u2581of\u2581a\u2581foam\u2581",
+            "max_activation": 309.7,
+            "max_token": "\u2581loans"
+          },
+          {
+            "text_snippet": "\u2581try\u2581some\u2581of\u2581the\u2581CanVec\u2581data,\u2581available\u2581here.\u2581Some\u2581of\u2581those\u2581files\u2581range\u2581from\u25814\u2581MB\u2581to\u258150GB,\u2581depending\u2581on\u2581the\u2581one\u2581you\u2581choose.\n\n<bos>Unlimited\u2581proxy\u2581for\u2581pc:\n\nMost\u2581popular\u2581472\u2581posts\u2581about\u2581anonymous\u2581surfin",
+            "max_activation": 298.281,
+            "max_token": "\u2581pc"
+          },
+          {
+            "text_snippet": "\u2581try\u2581some\u2581of\u2581the\u2581CanVec\u2581data,\u2581available\u2581here.\u2581Some\u2581of\u2581those\u2581files\u2581range\u2581from\u25814\u2581MB\u2581to\u258150GB,\u2581depending\u2581on\u2581the\u2581one\u2581you\u2581choose.\n\n<bos>Unlimited\u2581proxy\u2581for\u2581pc:\n\nMost\u2581popular\u2581472\u2581posts\u2581about\u2581anonymous\u2581surfin",
+            "max_activation": 298.281,
+            "max_token": "\u2581pc"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581\u00ab",
+          "GLFW",
+          "\u00bb",
+          "\u2581for",
+          "ServiceProvider",
+          "deli",
+          "hant",
+          "ige",
+          "\u2581\u2014",
+          "\u064a\u062f\u064a"
+        ],
+        "suppressed_tokens": [
+          "StructEnd",
+          "\u2581\u0641\u0631\u064a\u0628\u064a\u0633",
+          "aarrggbb",
+          "Rhestr",
+          "\u2581HasFactory",
+          "\u2581TextInputType",
+          "rrggbb",
+          "WebServlet",
+          "awtextra",
+          "\u2581AssemblyCulture"
+        ],
+        "frac_nonzero": 0.04823
+      }
+    },
+    {
+      "feature_idx": 11473,
+      "activation": 36.30933380126953,
+      "cos_sim_biased": -0.006232377141714096,
+      "cos_sim_unbiased": 0.04073318839073181,
+      "rank_biased": 118,
+      "rank_unbiased": 3,
+      "neuronpedia": {
+        "feature_idx": 11473,
+        "label": " markup or code from programming languages",
+        "top_activating_examples": [
+          {
+            "text_snippet": "android:id=\"@+id/tv_crash_info\"\n\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581android:layout_width=\"match_parent\"\n\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581android:layout_height=\"wrap_content\"\n\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581android:singleLine=\"false\"\n\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581android:ellipsize=\"none\"\n\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581and",
+            "max_activation": 329.645,
+            "max_token": "_"
+          },
+          {
+            "text_snippet": "\n\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581android:layout_weight=\"1\"\n\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581android:visibility=\"invisible\"\u2581/>\n\n\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581<ImageButton\n\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581android:id=\"@+id/btn_character_snowman\"\n\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581android:layout_width=\"match_p",
+            "max_activation": 315.162,
+            "max_token": "_"
+          },
+          {
+            "text_snippet": "\n\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581android:layout_weight=\"1\"\n\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581android:visibility=\"invisible\"\u2581/>\n\n\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581<ImageButton\n\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581android:id=\"@+id/btn_character_snowman\"\n\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581android:layout_width=\"match_p",
+            "max_activation": 315.162,
+            "max_token": "_"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581ExecuteAsync",
+          "\u2581\u0f0b\u0f0b",
+          "\u017felf",
+          "SharedDtor",
+          "Cyfeiriadau",
+          "\u2581crdi",
+          "CppCodeGen",
+          "\u2581Forumite",
+          "\u2581GenerationType",
+          "\".\r"
+        ],
+        "suppressed_tokens": [
+          "\u2581chr\u00e9tien",
+          "\u2581k\u00f6z\u00fcl",
+          "\u2581sup\u00e9rieurs",
+          "\u2581confirmer",
+          "\u2581juges",
+          "\u2581k\u00f6vet",
+          "\u2581circonstances",
+          "\u2581brazo",
+          "\u2581anledning",
+          "\u2581pauvres"
+        ],
+        "frac_nonzero": 0.97153
+      }
+    },
+    {
+      "feature_idx": 14489,
+      "activation": 10.84798812866211,
+      "cos_sim_biased": 0.013521343469619751,
+      "cos_sim_unbiased": 0.03519173711538315,
+      "rank_biased": 31,
+      "rank_unbiased": 4,
+      "neuronpedia": {
+        "feature_idx": 14489,
+        "label": " words that describe actions or states of being, particularly those related to creation, selection, and modification.",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581the\u2581listing,\u2581there\u2581is\u2581a\u2581good\u2581chance\u2581we\u2581will\u2581be\u2581restocking.\u2581Click\u2581\"notify\u2581me\u2581when\u2581this\u2581product\u2581becomes\u2581available\"\u2581and\u2581we\u2581will\u2581send\u2581you\u2581an\u2581email\u2581when\u2581it\u2581comes\u2581back\u2581in\u2581stock!\n\nSo\u2581many\u2581of\u2581our\u2581products\u2581ar",
+            "max_activation": 592.643,
+            "max_token": "\u2581created"
+          },
+          {
+            "text_snippet": "\u2581the\u2581listing,\u2581there\u2581is\u2581a\u2581good\u2581chance\u2581we\u2581will\u2581be\u2581restocking.\u2581Click\u2581\"notify\u2581me\u2581when\u2581this\u2581product\u2581becomes\u2581available\"\u2581and\u2581we\u2581will\u2581send\u2581you\u2581an\u2581email\u2581when\u2581it\u2581comes\u2581back\u2581in\u2581stock!\n\nSo\u2581many\u2581of\u2581our\u2581products\u2581ar",
+            "max_activation": 592.643,
+            "max_token": "\u2581created"
+          },
+          {
+            "text_snippet": "\u2581VanDercar\u2581and\u2581property\u2581owner\u2581Aynn\u2581Christal.\u2581\u2581In\u25811981,\u2581the\u2581statue\u2581was\u2581expanded\u2581for\u2581new\u2581property\u2581owner\u2581Warren\u2581McFadden,\u2581with\u2581the\u2581addition\u2581of\u2581a\u2581tail,\u2581an\u2581extended\u2581neck,\u2581two\u2581cavepeople\u2581a\u2581caveman\u2581named\u2581Fre",
+            "max_activation": 491.359,
+            "max_token": "\u2581created"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581to",
+          "\u2581with",
+          "WireFormatLite",
+          "\u2581off",
+          "SequentialGroup",
+          "\u65e5\u95b2\u89a7",
+          "awaiter",
+          "\u2581by",
+          "\u2581for",
+          "\u2581in"
+        ],
+        "suppressed_tokens": [
+          "\u2581The\u017fe",
+          "\u2581IBRARY",
+          "\u51fa\u7248\u5e74",
+          "\u2581\u017fhall",
+          "continence",
+          "\u2581\u017fmall",
+          "\u2581NDEBUG",
+          "IBLIO",
+          "\u2581him\u017felf",
+          "\u2581BRARY"
+        ],
+        "frac_nonzero": 0.07756
+      }
+    },
+    {
+      "feature_idx": 7805,
+      "activation": 7.853084564208984,
+      "cos_sim_biased": 0.01695983111858368,
+      "cos_sim_unbiased": 0.03413725644350052,
+      "rank_biased": 25,
+      "rank_unbiased": 5,
+      "neuronpedia": {
+        "feature_idx": 7805,
+        "label": " mentions of time, or more specifically when something occurs",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\n\nDespite\u2581the\u2581initial\u2581outcome,\u2581Hassan\u2581Murphy,\u2581a\u2581managing\u2581partner\u2581of\u2581The\u2581Murphy\u2581Firm,\u2581was\u2581happy\u2581to\u2581see\u2581his\u2581client\u2581vindicated\u2581by\u2581the\u2581new\u2581ruling,\u2581which\u2581was\u2581handed\u2581down\u2581by\u2581Judge\u2581Thomas\u2581P.\u2581Smith.\n\n\u201cToday\u2581a",
+            "max_activation": 639.147,
+            "max_token": "Earlier"
+          },
+          {
+            "text_snippet": "\u2581Thursday\u2581and\u2581the\u2581rumors\u2581are\u2581swirling.\u2581Do\u2581the\u2581Kings\u2581players\u2581crumble\u2581under\u2581the\u2581pressure\u2581or\u2581do\u2581they\u2581come\u2581out\u2581swinging\u2581in\u2581what\u2581might\u2581be\u2581their\u2581last\u2581game\u2581in\u2581Sacramento?\n\nAccording\u2581to\u2581an\u2581NBA\u2581source,\u2581Sacrame",
+            "max_activation": 615.881,
+            "max_token": "\u2581earlier"
+          },
+          {
+            "text_snippet": "\u2581first\u2581time\u2581ever.\u2581Perhaps\u2581he\u2581wanted\u2581to\u2581cheer\u2581his\u2581wife\u2581up,\u2581who\u2581was\u2581diagnosed\u2581with\u2581breast\u2581cancer\u2581earlier\u2581this\u2581year.\u2581A\u2581simple\u2581gesture\u2581but\u2581brings\u2581deep\u2581joy.\n\nMonday,\u2581February\u258113,\u25812017\n\nOn\u2581the\u2581last\u2581day\u2581of\u2581t",
+            "max_activation": 605.618,
+            "max_token": "\u2581earlier"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581in",
+          "\u2581t\u00e9matu",
+          "\u2581pulumi",
+          "\u5728\u4e00",
+          "\u03c6\u03b1\u03bb",
+          "FTC",
+          "\u2581Lalu",
+          "\u2581sorts",
+          "\u03c1\u03c5",
+          "\u2581Roskov"
+        ],
+        "suppressed_tokens": [
+          "Datuak",
+          "HtmlAttribute",
+          "ValueStyle",
+          "\u2581\u0643\u0648\u0645\u0648\u0646\u0632",
+          "\u2581MessageBoxIcon",
+          "AutoScaleMode",
+          "AxisAlignment",
+          "ValueGeneration",
+          "\u2581\u064a\u062a\u064a\u0645\u0647",
+          "arraycopy"
+        ],
+        "frac_nonzero": 0.18811
+      }
+    },
+    {
+      "feature_idx": 13335,
+      "activation": 32.85468292236328,
+      "cos_sim_biased": -0.0021123215556144714,
+      "cos_sim_unbiased": 0.03368556126952171,
+      "rank_biased": 95,
+      "rank_unbiased": 6,
+      "neuronpedia": {
+        "feature_idx": 13335,
+        "label": " words associated with monetary and business deals",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581to\u2581halt\u2581losses\u2581within\u2581two\u2581years.\n\nPhilippe\u2581Varin,\u2581Peugeot\u2019s\u2581outgoing\u2581chief\u2581executive,\u2581has\u2581said\u2581the\u2581French\u2581carmaker\u2581is\u2581exploring\u2581a\u2581deeper\u2581relationship\u2581with\u2581Dongfeng,\u2581its\u2581existing\u2581partner\u2581in\u2581a\u2581Chinese\u2581",
+            "max_activation": 349.933,
+            "max_token": "euro"
+          },
+          {
+            "text_snippet": "\u2581to\u2581halt\u2581losses\u2581within\u2581two\u2581years.\n\nPhilippe\u2581Varin,\u2581Peugeot\u2019s\u2581outgoing\u2581chief\u2581executive,\u2581has\u2581said\u2581the\u2581French\u2581carmaker\u2581is\u2581exploring\u2581a\u2581deeper\u2581relationship\u2581with\u2581Dongfeng,\u2581its\u2581existing\u2581partner\u2581in\u2581a\u2581Chinese\u2581",
+            "max_activation": 349.933,
+            "max_token": "euro"
+          },
+          {
+            "text_snippet": "\u2581to\u2581halt\u2581losses\u2581within\u2581two\u2581years.\n\nPhilippe\u2581Varin,\u2581Peugeot\u2019s\u2581outgoing\u2581chief\u2581executive,\u2581has\u2581said\u2581the\u2581French\u2581carmaker\u2581is\u2581exploring\u2581a\u2581deeper\u2581relationship\u2581with\u2581Dongfeng,\u2581its\u2581existing\u2581partner\u2581in\u2581a\u2581Chinese\u2581",
+            "max_activation": 349.933,
+            "max_token": "euro"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581bosses",
+          "\u2581Hilfs",
+          "TagMode",
+          "\u2581Aids",
+          "\u51fa\u7248\u5e74",
+          "\u2581intptr",
+          "\u2581ironing",
+          "\u2581quake",
+          "ukunft",
+          "\u2581booze"
+        ],
+        "suppressed_tokens": [
+          "+#+#",
+          "AddTagHelper",
+          "AntiForgeryToken",
+          "\u2581\u0627\u06cc\u0634\u0627\u0646",
+          "\u2581beliau",
+          "webElement",
+          "\u2581presso",
+          "\u304c\u3054\u3056\u3044\u307e\u3059",
+          "\u2581\u00b7",
+          "\u2581whilst"
+        ],
+        "frac_nonzero": 0.05831
+      }
+    },
+    {
+      "feature_idx": 1816,
+      "activation": 8.686927795410156,
+      "cos_sim_biased": 0.007417951710522175,
+      "cos_sim_unbiased": 0.03240552917122841,
+      "rank_biased": 51,
+      "rank_unbiased": 7,
+      "neuronpedia": {
+        "feature_idx": 1816,
+        "label": " the brand name \"Honda\" or \"Sony\" in a review of a technological product",
+        "top_activating_examples": [
+          {
+            "text_snippet": "Our\u2581Score\n\n8/10\n\nUser\u2581Score\n\nReview\u2581Price\u2581\u00a3898.95\n\nSony\u2019s\u2581first\u25813D\u2581TV\u2581is\u2581finally\u2581here,\u2581in\u2581the\u258140in\u2581shape\u2581of\u2581the\u2581KDL-40HX803.\u2581And\u2581to\u2581be\u2581honest,\u2581we\u2019re\u2581not\u2581expecting\u2581very\u2581much.\u2581For\u2581whenever\u2581we\u2019ve\u2581seen\u2581So",
+            "max_activation": 436.908,
+            "max_token": "Sony"
+          },
+          {
+            "text_snippet": "Our\u2581Score\n\n8/10\n\nUser\u2581Score\n\nReview\u2581Price\u2581\u00a3898.95\n\nSony\u2019s\u2581first\u25813D\u2581TV\u2581is\u2581finally\u2581here,\u2581in\u2581the\u258140in\u2581shape\u2581of\u2581the\u2581KDL-40HX803.\u2581And\u2581to\u2581be\u2581honest,\u2581we\u2019re\u2581not\u2581expecting\u2581very\u2581much.\u2581For\u2581whenever\u2581we\u2019ve\u2581seen\u2581So",
+            "max_activation": 436.908,
+            "max_token": "Sony"
+          },
+          {
+            "text_snippet": "Our\u2581Score\n\n8/10\n\nUser\u2581Score\n\nReview\u2581Price\u2581\u00a3898.95\n\nSony\u2019s\u2581first\u25813D\u2581TV\u2581is\u2581finally\u2581here,\u2581in\u2581the\u258140in\u2581shape\u2581of\u2581the\u2581KDL-40HX803.\u2581And\u2581to\u2581be\u2581honest,\u2581we\u2019re\u2581not\u2581expecting\u2581very\u2581much.\u2581For\u2581whenever\u2581we\u2019ve\u2581seen\u2581So",
+            "max_activation": 436.908,
+            "max_token": "Sony"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581product",
+          "\u2581Place",
+          "Kunden",
+          "IKAN",
+          "\u2581Product",
+          "supp",
+          "tagem",
+          "pired",
+          "\u2581Tracy",
+          "ophor"
+        ],
+        "suppressed_tokens": [
+          "\u2581HasFactory",
+          "\u2581\u0644\u0644\u0627\u0633\u0645\u0627\u0621",
+          "expandindo",
+          "\u2581\u0570\u0572\u0578\u0582\u0574\u0576\u0565\u0580",
+          "\u2581defaultstate",
+          "\u2581onOptions",
+          "AnchorStyles",
+          "EndInit",
+          "protoimpl",
+          "\u2581\u0627\u0644\u062d\u0631\u0647"
+        ],
+        "frac_nonzero": 0.01613
+      }
+    },
+    {
+      "feature_idx": 2155,
+      "activation": 15.802720069885254,
+      "cos_sim_biased": 0.0312216617166996,
+      "cos_sim_unbiased": 0.031592775136232376,
+      "rank_biased": 11,
+      "rank_unbiased": 8,
+      "neuronpedia": {
+        "feature_idx": 2155,
+        "label": "sentences that include company or product information, especially those related to launches or releases",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581making\u2581better/faster/cheaper\u2581antibody\u2581drugs.\u2581Alder\u2581is\u2581now\u2581gathering\u2581the\u2581kind\u2581of\u2581data\u2581from\u2581clinical\u2581trials\u2581that\u2581it\u2581believes\u2581it\u2581will\u2581need\u2581to\u2581satisfy\u2581not\u2581just\u2581the\u2581FDA,\u2581but\u2581payers\u2581who\u2581will\u2581want\u2581to\u2581know\u2581t",
+            "max_activation": 397.65,
+            "max_token": "\u2581to"
+          },
+          {
+            "text_snippet": "\u2581making\u2581better/faster/cheaper\u2581antibody\u2581drugs.\u2581Alder\u2581is\u2581now\u2581gathering\u2581the\u2581kind\u2581of\u2581data\u2581from\u2581clinical\u2581trials\u2581that\u2581it\u2581believes\u2581it\u2581will\u2581need\u2581to\u2581satisfy\u2581not\u2581just\u2581the\u2581FDA,\u2581but\u2581payers\u2581who\u2581will\u2581want\u2581to\u2581know\u2581t",
+            "max_activation": 397.65,
+            "max_token": "\u2581to"
+          },
+          {
+            "text_snippet": "\u2581making\u2581better/faster/cheaper\u2581antibody\u2581drugs.\u2581Alder\u2581is\u2581now\u2581gathering\u2581the\u2581kind\u2581of\u2581data\u2581from\u2581clinical\u2581trials\u2581that\u2581it\u2581believes\u2581it\u2581will\u2581need\u2581to\u2581satisfy\u2581not\u2581just\u2581the\u2581FDA,\u2581but\u2581payers\u2581who\u2581will\u2581want\u2581to\u2581know\u2581t",
+            "max_activation": 397.65,
+            "max_token": "\u2581to"
+          }
+        ],
+        "promoted_tokens": [
+          "IonicModule",
+          "ByVersion",
+          "\u2581disambiguazione",
+          "DropTable",
+          "\u2581endregion",
+          "hyrchwyd",
+          "\u2581defaultstate",
+          "StoryboardSegue",
+          "endregion",
+          "\u2581\u0421\u0430\u0432\u0435\u0437\u043d\u0435"
+        ],
+        "suppressed_tokens": [
+          "\u2581poffible",
+          "\u2581neceffary",
+          "\u2581u\u017fed",
+          "ConstraintMaker",
+          "\u2581him\u017felf",
+          "\u2581\u017fta",
+          "\u2581\u017ftand",
+          "\u2581it\u017felf",
+          "\u2581chofe",
+          "\u017felf"
+        ],
+        "frac_nonzero": 0.01818
+      }
+    },
+    {
+      "feature_idx": 1089,
+      "activation": 21.830120086669922,
+      "cos_sim_biased": -0.0002810060977935791,
+      "cos_sim_unbiased": 0.031345076858997345,
+      "rank_biased": 88,
+      "rank_unbiased": 9,
+      "neuronpedia": {
+        "feature_idx": 1089,
+        "label": " the word \"smart\" and related words for technologically trendy objects",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581and\u2581it\u2581will\u2581show\u2581up\u2581in\u2581the\u2581address\u2581box.\u2581Compose\u2581the\u2581email\u2581and\u2581press\u2581Send!\n\nSmartly,\u2581if\u2581you\u2581email\u2581someone\u2581who\u2581is\u2581not\u2581on\u2581your\u2581Friends\u2581list,\u2581he\u2581or\u2581she\u2581will\u2581not\u2581automatically\u2581get\u2581added\u2581to\u2581it.\u2581This\u2581ensure",
+            "max_activation": 870.016,
+            "max_token": "Smart"
+          },
+          {
+            "text_snippet": "\u2581to\u2581staff\u2581on\u2581the\u2581internal\u2581launch\u2581day.\u2581'Smart\u2581phone'\u2581chocolate\u2581bars\u2581came\u2581floor\u2581stickers\u2581were\u2581distributed\u2581around\u2581offices\u2581to\u2581add\u2581excitement\u2581and\u2581it\u2581helped\u2581to\u2581aid\u2581positive\u2581change.\n\nClaims\u2581for\u2581desktop\u2581launc",
+            "max_activation": 816.212,
+            "max_token": "Smart"
+          },
+          {
+            "text_snippet": "\u2581of\u2581banking,\u2581global\u2581economy,\u2581mobile,\u2581smartphones,\u2581Internet\u2581of\u2581Things,\u2581Big\u2581Data\u2581and\u2581so\u2581on...?\n\nBanking\n\nBanking\u2581as\u2581it\u2581is\u2581in\u25811998\u2581will\u2581never\u2581survive\u2581and\u2581will\u2581fall\u2581in\u2581profitability.\u25811998\u2581-\u2581Futurewise\n\nIn",
+            "max_activation": 811.317,
+            "max_token": "\u2581Smart"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581AssemblyCulture",
+          "expandindo",
+          "\u2581\u0645\u0634\u064a\u0646",
+          "HtmlAttribute",
+          "Rhestr",
+          "UnusedPrivate",
+          "\u51fa\u7248\u5e74",
+          "\u2581disambiguazione",
+          "\u2581Eri\u015fim",
+          "AnchorStyles"
+        ],
+        "suppressed_tokens": [
+          "CodedInputStream",
+          "\u2581\u00e9paules",
+          "\u2581mengganggu",
+          "\u2581\u064a\u062a\u064a\u0645\u0647",
+          "\u2581d\u1eeba",
+          "\u2581UIAlert",
+          "\u6e09",
+          "\u2581cejas",
+          "\u4e3b",
+          "\u2581astute"
+        ],
+        "frac_nonzero": 0.01348
+      }
+    },
+    {
+      "feature_idx": 11071,
+      "activation": 19.786968231201172,
+      "cos_sim_biased": -0.001934720203280449,
+      "cos_sim_unbiased": 0.030269969254732132,
+      "rank_biased": 94,
+      "rank_unbiased": 10,
+      "neuronpedia": {
+        "feature_idx": 11071,
+        "label": " references to methods, meanings, or the concept of 'meaning'",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581object\u2581model\u2581that\u2581preserves\u2581the\u2581domain\u2581semantics,\u2581not\u2581a\u2581typical\u2581O-O\u2581one.\n\nlukas.eder:\n\nDoes\u2581CQL\u2581also\u2581specify\u2581means\u2581of\u2581querying\u2581the\u2581data\u2581described\u2581by\u2581the\u2581Object\u2581Role\u2581Model\n\nYes,\u2581though\u2581the\u2581published\u2581i",
+            "max_activation": 398.878,
+            "max_token": "\u2581means"
+          },
+          {
+            "text_snippet": "\u2581marry\u2581outside\u2581the\u2581temple.\n\ni\u2581know\u2581some\u2581would\u2581justify\u2581that\u2581last\u2581preference\u2581by\u2581arguing\u2581that\u2581the\u2581next\u2581life\u2581is\u2581a\u2581drastic\u2581improvement\u2581on\u2581this\u2581life.\u2581but\u2581i\u2581stand\u2581by\u2581my\u2581first\u2581paragraph\u2581of\u2581questions\u2581here.\u2581i\u2581c",
+            "max_activation": 389.983,
+            "max_token": "\u2581means"
+          },
+          {
+            "text_snippet": "/11/why-primary-care-will-soon-only-treat-chronic-conditions.html\n======\nmean_gene_1976\nI\u2581want\u2581everyone\u2581on\u2581the\u2581team.\u2581I\u2581want\u2581the\u2581best\u2581my\u2581budget\u2581can\u2581handle.\u2581I\u2581have\nrequirements\u2581for\u2581technical\u2581positions\u2581t",
+            "max_activation": 385.515,
+            "max_token": "mean"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581\u0644\u0644\u0645\u0639\u0627\u0631\u0641",
+          "mybatisplus",
+          "IntoConstraints",
+          "\u062a\u0642\u0627\u0648\u0649",
+          "\u2581unknownFields",
+          "\u2581\u0418\u0442\u0430\u043b\u0438\u0458\u0430\u043d\u0438",
+          "addCriterion",
+          "LabelTagHelper",
+          "RegistryLite",
+          "\u2581OFDb"
+        ],
+        "suppressed_tokens": [
+          "\u2581",
+          "7",
+          "B",
+          "1",
+          "2",
+          "\u2581(",
+          "-",
+          "<strong>",
+          "M",
+          "The"
+        ],
+        "frac_nonzero": 0.19676
+      }
+    },
+    {
+      "feature_idx": 13764,
+      "activation": 11.821967124938965,
+      "cos_sim_biased": -0.03611266240477562,
+      "cos_sim_unbiased": 0.03000020422041416,
+      "rank_biased": 217,
+      "rank_unbiased": 11,
+      "neuronpedia": {
+        "feature_idx": 13764,
+        "label": " words related to energy production and efficiency",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581sectors\u2581have\u2581poured\u2581valuable\u2581resources\u2581into\u2581clean\u2581technologies.\u2581An\u2581important\u2581aspect\u2581of\u2581clean\u2581technologies\u2581is\u2581energy\u2581storage,\u2581or\u2581simply\u2581battery\u2581systems.\u2581Over\u2581the\u2581past,\u2581many\u2581battery\u2581types\u2581have\u2581been\u2581dev",
+            "max_activation": 826.016,
+            "max_token": "\u2581energy"
+          },
+          {
+            "text_snippet": "\u2581sectors\u2581have\u2581poured\u2581valuable\u2581resources\u2581into\u2581clean\u2581technologies.\u2581An\u2581important\u2581aspect\u2581of\u2581clean\u2581technologies\u2581is\u2581energy\u2581storage,\u2581or\u2581simply\u2581battery\u2581systems.\u2581Over\u2581the\u2581past,\u2581many\u2581battery\u2581types\u2581have\u2581been\u2581dev",
+            "max_activation": 826.016,
+            "max_token": "\u2581energy"
+          },
+          {
+            "text_snippet": "\u2581some\u2581of\u2581their\u2581profits\u2581to\u2581improve\u2581the\u2581energy\u2581efficiency\u2581of\u2581their\u2581customers\u2019\u2581homes.\n\n\u201cIf\u2581these\u2581companies\u2581want\u2581to\u2581win\u2581back\u2581customers\u2019\u2581trust\u2581they\u2581should\u2581admit\u2581they\u2019ve\u2581been\u2581overcharging\u2581and\u2581back\u2581Labour\u2019s\u2581",
+            "max_activation": 789.563,
+            "max_token": "\u2581energy"
+          }
+        ],
+        "promoted_tokens": [
+          "IsMutable",
+          "parsedMessage",
+          "PhysRevD",
+          "\u2581useRouter",
+          "AutoField",
+          "XmlRootElement",
+          "tvguidetime",
+          "esModule",
+          "\ucc38\uace0",
+          "\u2581otomatig"
+        ],
+        "suppressed_tokens": [
+          "\u2581Energie",
+          "ophyta",
+          "Energy",
+          "\u2581energ\u00eda",
+          "energy",
+          "\u2581Energy",
+          "\u2581\u00e9nergie",
+          "\u2581Roskov",
+          "energia",
+          "\u2581\u0430\u0440\u0445\u0438\u0432\u043b\u0430\u043d"
+        ],
+        "frac_nonzero": 0.01509
+      }
+    },
+    {
+      "feature_idx": 817,
+      "activation": 26.320566177368164,
+      "cos_sim_biased": 0.012547539547085762,
+      "cos_sim_unbiased": 0.029996702447533607,
+      "rank_biased": 35,
+      "rank_unbiased": 12,
+      "neuronpedia": {
+        "feature_idx": 817,
+        "label": " words and phrases that express relationships and associations between concepts",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581data,\u2581and\u2581interviews\u2581were\u2581conducted\u2581to\u2581gather\u2581qualitative\u2581data.\u2581Quantitative\u2581and\u2581qualitative\u2581data\u2581validated\u2581each\u2581other\u2581in\u2581all\u2581aspects\u2581of\u2581mental\u2581health,\u2581indicating\u2581that\u2581veterinary\u2581support\u2581staff's\u2581ment",
+            "max_activation": 522.697,
+            "max_token": "\u2581related"
+          },
+          {
+            "text_snippet": "\u2581and\u2581SAH\u2581molecules\u2581are\u2581shown\u2581as\u2581brown\u2581spheres\u2581and\u2581sticks,\u2581respectively.\u2581Block\u2581arrows\u2581are\u2581used\u2581to\u2581indicate\u2581plausible\u2581conformational\u2581transitions\u2581between\u2581structural\u2581states\u2581together\u2581with\u2581the\u2581straight\u2581line",
+            "max_activation": 514.041,
+            "max_token": "\u2581related"
+          },
+          {
+            "text_snippet": "\u2581better\u2581we\u2581understand\u2581them,\u2581the\u2581better\u2581we\u2581can\u2581potentially\u2581impact\u2581cloud\u2581processes\u2581with\u2581cloud\u2581seeding.\u201d\n\nThe\u2581fundamental\u2581challenge\u2581of\u2581weather\u2581modification\u2581is\u2581identifying\u2581and\u2581locating\u2581the\u2581best\u2581clouds\u2581for",
+            "max_activation": 511.308,
+            "max_token": "\u2581related"
+          }
+        ],
+        "promoted_tokens": [
+          "Personendaten",
+          "\u2581to",
+          "StoryboardSegue",
+          "\u0425\u0430\u043b\u044b\u043a",
+          "\u2581Exacts",
+          "\u2581\u0633\u0643\u0627\u0646\u064a\u0629",
+          "Port\u00e1ly",
+          "\u2581odkazy",
+          "fjspx",
+          "\u2581SwitchCompat"
+        ],
+        "suppressed_tokens": [
+          "\u2581central",
+          "\u2581great",
+          "principalColumn",
+          "\u2581Gubernur",
+          "copa",
+          "<h6>",
+          "\u2581catch",
+          "glTex",
+          "Save",
+          "Como"
+        ],
+        "frac_nonzero": 0.07646
+      }
+    },
+    {
+      "feature_idx": 16316,
+      "activation": 18.799015045166016,
+      "cos_sim_biased": 0.01922544464468956,
+      "cos_sim_unbiased": 0.02993125654757023,
+      "rank_biased": 20,
+      "rank_unbiased": 13,
+      "neuronpedia": {
+        "feature_idx": 16316,
+        "label": "the word \"company.\"",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581jaywalk.\n\nSo\u2581you\u2581can\u2581now\u2581expect\u2581any\u2581company,\u2581especially\u2581those\u2581selling\u2581or\u2581doing\u2581anything\u2581on\u2581the\u2581East\u2581Coast,\u2581to\u2581blame\u2581the\u2581infamous\u2581hurricane.\u2581This\u2581will\u2581go\u2581on\u2581for\u2581months.\u2581Sandy\u2581is\u2581like\u2581spackle:\u2581it\u2581cover",
+            "max_activation": 453.646,
+            "max_token": "\u2581company"
+          },
+          {
+            "text_snippet": "\u2581acknowledging,\u2581hearing\u2581and\u2581working\u2581together\u2581with\u2581us,\u2581you\u2581have\u2581deleted\u2581\u201cselected\u201d\u2581comments\u2581from\u2581your\u2581facebook\u2581page,\u2581forcing\u2581us\u2581to\u2581form\u2581our\u2581own\u2581facebook\u2581Group:\u2581Fans\u2581Against\u2581Michael\u2581Forever\u2581Tribute.It\u2581s",
+            "max_activation": 448.415,
+            "max_token": "\u2581company"
+          },
+          {
+            "text_snippet": "\u2581competition\u2581is\u2581on\u2581your\u2581terms.\u2581In\u2581effect,\u2581being\u2581there\u2581at\u2581the\u2581start\u2581gives\u2581a\u2581company\u2581a\u2581role\u2581in\u2581the\u2581decision\u2581to\u2581go\u2581Beta\u2581vs\u2581VHS.\u2581Mike\u2581Biddle\u2581cautioned\u2581on\u2581the\u2581risk\u2581and\u2581cost\u2581to\u2581the\u2581first\u2581mover\u2019s\u2581investment\u2581",
+            "max_activation": 429.041,
+            "max_token": "\u2581company"
+          }
+        ],
+        "promoted_tokens": [
+          "JspWriter",
+          "GOTREF",
+          "<bos>",
+          "\u2581biet",
+          "\u2581jadx",
+          "tabler",
+          "\u2581Zeta",
+          "YTA",
+          "MessageInfo",
+          "ingu\u00e9m"
+        ],
+        "suppressed_tokens": [
+          "\u2581kasarigan",
+          "Portale",
+          "\u0627\u0644\u0645\u0646\u0627\u0635\u0628",
+          "\u2581juridiques",
+          "\u2581\u062a\u0636\u064a\u0641\u0644\u0647\u0627",
+          "\u2581financi\u00e8res",
+          "\u2581orina",
+          "expandindo",
+          "=\"{{",
+          "\u2581fondament"
+        ],
+        "frac_nonzero": 0.07852
+      }
+    },
+    {
+      "feature_idx": 8913,
+      "activation": 21.86851692199707,
+      "cos_sim_biased": 0.03432372584939003,
+      "cos_sim_unbiased": 0.028556110337376595,
+      "rank_biased": 6,
+      "rank_unbiased": 14,
+      "neuronpedia": {
+        "feature_idx": 8913,
+        "label": " the word \"True\"",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581Democrats\u2581would\u2581move\u2581them\u2581in\u2581a\u2581more\u2581progressive\u2581direction.\u2581That\u2581theory\u2581was\u2581disproved\u2581after\u2581November\u25812000.\u2581As\u2581a\u2581whole,\u2581congressional\u2581Democrats\u2581have\u2581not\u2581become\u2581more\u2581progressive\u2581since\u2581then.\n\nThe\u2581Progres",
+            "max_activation": 825.101,
+            "max_token": "\u2581True"
+          },
+          {
+            "text_snippet": "794640?\nTrue\nIs\u258142554281\u2581a\u2581multiple\u2581of\u25813553?\nTrue\nDoes\u258169\u2581divide\u25819246?\nTrue\nDoes\u258116\u2581divide\u258110451696?\nTrue\nIs\u25819993002\u2581a\u2581multiple\u2581of\u258116?\nFalse\nIs\u25816\u2581a\u2581factor\u2581of\u2581136290?\nTrue\nIs\u258160599\u2581a\u2581multiple\u2581of\u258177?\nTr",
+            "max_activation": 714.859,
+            "max_token": "True"
+          },
+          {
+            "text_snippet": "51?\nTrue\nIs\u258125865348\u2581a\u2581multiple\u2581of\u2581978?\nFalse\nIs\u258116\u2581a\u2581factor\u2581of\u25812254528?\nTrue\nDoes\u25817\u2581divide\u2581957559?\nFalse\nDoes\u258115\u2581divide\u2581483964?\nFalse\nIs\u25811045561\u2581a\u2581multiple\u2581of\u258111?\nTrue\nDoes\u258165\u2581divide\u258176440?\nTrue\nIs\u25811",
+            "max_activation": 714.093,
+            "max_token": "True"
+          }
+        ],
+        "promoted_tokens": [
+          "addContainerGap",
+          "\u2581to",
+          "Numerology",
+          "ungeon",
+          "\u2581str",
+          "\u2581se",
+          "\u2581EconPapers",
+          "(\"}\\",
+          "adone",
+          "farlane"
+        ],
+        "suppressed_tokens": [
+          "\u2581le\u017fs",
+          "\u2581habet",
+          "\u2581edelstahl",
+          "\u2581him\u017felf",
+          "\u2581rai\u017f",
+          "\u306f\u3058\u3081\u306b",
+          "\u2581hou\u017fe",
+          "\u2581per\u017fon",
+          "\u2581Di\u017f",
+          "\u2581poffible"
+        ],
+        "frac_nonzero": 0.04263
+      }
+    },
+    {
+      "feature_idx": 15395,
+      "activation": 7.936514854431152,
+      "cos_sim_biased": 0.011169946752488613,
+      "cos_sim_unbiased": 0.027617963030934334,
+      "rank_biased": 39,
+      "rank_unbiased": 15,
+      "neuronpedia": {
+        "feature_idx": 15395,
+        "label": "political legal issues related to laws, policies and ethics",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581force\u2581a\u2581special\u2581election,\u2581possibly\u2581setting\u2581the\u2581stage\u2581for\u2581an\u2581expensive,\u2581national\u2581battle\u2581over\u2581gun\u2581control.\n\nIf\u2581the\u2581signatures\u2581are\u2581determined\u2581to\u2581be\u2581valid\u2581and\u2581survive\u2581a\u2581court\u2581challenge,\u2581it\u2019s\u2581likely\u2581voter",
+            "max_activation": 441.856,
+            "max_token": "\u2581gun"
+          },
+          {
+            "text_snippet": "\u2581force\u2581a\u2581special\u2581election,\u2581possibly\u2581setting\u2581the\u2581stage\u2581for\u2581an\u2581expensive,\u2581national\u2581battle\u2581over\u2581gun\u2581control.\n\nIf\u2581the\u2581signatures\u2581are\u2581determined\u2581to\u2581be\u2581valid\u2581and\u2581survive\u2581a\u2581court\u2581challenge,\u2581it\u2019s\u2581likely\u2581voter",
+            "max_activation": 441.856,
+            "max_token": "\u2581gun"
+          },
+          {
+            "text_snippet": "\u2581force\u2581a\u2581special\u2581election,\u2581possibly\u2581setting\u2581the\u2581stage\u2581for\u2581an\u2581expensive,\u2581national\u2581battle\u2581over\u2581gun\u2581control.\n\nIf\u2581the\u2581signatures\u2581are\u2581determined\u2581to\u2581be\u2581valid\u2581and\u2581survive\u2581a\u2581court\u2581challenge,\u2581it\u2019s\u2581likely\u2581voter",
+            "max_activation": 441.856,
+            "max_token": "\u2581gun"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581hawks",
+          "simus",
+          "\u2581fights",
+          "\u2581disagreements",
+          "Rujuakan",
+          "\u2581pauses",
+          "otry",
+          "\u0581\u057e\u0561\u056e",
+          "perity",
+          "\u2581Leno"
+        ],
+        "suppressed_tokens": [
+          "\u2581EconPapers",
+          "\u2581\u0434\u043e\u043f\u0438\u0441\u0430\u0432\u0448\u0438",
+          "\u2581snippetHide",
+          "LookAnd",
+          "\u2581Gegenteil",
+          "getMenuInflater",
+          "\u2581\u8df3\u8f6c\u81f3",
+          "Hentet",
+          "\u2581contactez",
+          "initComponents"
+        ],
+        "frac_nonzero": 0.02832
+      }
+    },
+    {
+      "feature_idx": 14473,
+      "activation": 10.873176574707031,
+      "cos_sim_biased": 0.009953770786523819,
+      "cos_sim_unbiased": 0.026669463142752647,
+      "rank_biased": 45,
+      "rank_unbiased": 16,
+      "neuronpedia": {
+        "feature_idx": 14473,
+        "label": " words associated with software applications and their features",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581Plus\u2581provides\u2581enhanced\u2581portability,\u2581weighing\u2581just\u2581345g\u2581and\u2581measuring\u2581at\u2581just\u25819.96mm\u2581thin.\u2581Enhanced\u2581portability\u2581ensures\u2581that\u2581it\u2581fits\u2581easily\u2581into\u2581an\u2581inside-jacket\u2581pocket\u2581or\u2581a\u2581handbag,\u2581making\u2581it\u2581an\u2581idea",
+            "max_activation": 466.652,
+            "max_token": "\u2581features"
+          },
+          {
+            "text_snippet": "\u2581Plus\u2581provides\u2581enhanced\u2581portability,\u2581weighing\u2581just\u2581345g\u2581and\u2581measuring\u2581at\u2581just\u25819.96mm\u2581thin.\u2581Enhanced\u2581portability\u2581ensures\u2581that\u2581it\u2581fits\u2581easily\u2581into\u2581an\u2581inside-jacket\u2581pocket\u2581or\u2581a\u2581handbag,\u2581making\u2581it\u2581an\u2581idea",
+            "max_activation": 466.652,
+            "max_token": "\u2581features"
+          },
+          {
+            "text_snippet": "\u2581Plus\u2581provides\u2581enhanced\u2581portability,\u2581weighing\u2581just\u2581345g\u2581and\u2581measuring\u2581at\u2581just\u25819.96mm\u2581thin.\u2581Enhanced\u2581portability\u2581ensures\u2581that\u2581it\u2581fits\u2581easily\u2581into\u2581an\u2581inside-jacket\u2581pocket\u2581or\u2581a\u2581handbag,\u2581making\u2581it\u2581an\u2581idea",
+            "max_activation": 466.652,
+            "max_token": "\u2581features"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581in",
+          "\u2581with",
+          ";#",
+          "M",
+          "UniformLocation",
+          "\ucc38\uace0",
+          "be",
+          "\u2014",
+          "\u3092\u8ffd",
+          "CppMethod"
+        ],
+        "suppressed_tokens": [
+          "^(@)",
+          "\u2581\u017fmall",
+          "\u2581The\u017fe",
+          "\u2581purpo\u017fe",
+          "\u2581\u017ftate",
+          "ne\u017fs",
+          "\u2581fhort",
+          "wi\u017fe",
+          "\u2581per\u017fon",
+          "\u2581fevere"
+        ],
+        "frac_nonzero": 0.10946
+      }
+    },
+    {
+      "feature_idx": 15004,
+      "activation": 8.03162956237793,
+      "cos_sim_biased": -0.005851143971085548,
+      "cos_sim_unbiased": 0.02577938511967659,
+      "rank_biased": 116,
+      "rank_unbiased": 17,
+      "neuronpedia": {
+        "feature_idx": 15004,
+        "label": " occurrences of the word \"God\" or \"god\"",
+        "top_activating_examples": [
+          {
+            "text_snippet": "s\u2581insolence\u2581and\u2581Anna\u2581Karina\u2581hairdo\u2581(like\u2581Uma\u2581Thurman's\u2581in\u2581\"Pulp\u2581Fiction\")\u2581may\u2581offer\u2581a\u2581touch\u2581of\u2581Godard.\u2581But\u2581this\u2581film's\u2581satire\u2581of\u2581teen-age-wasteland\u2581cinema\u2581is\u2581so\u2581coarsely\u2581exaggerated\u2581that\u2581any\u2581homage\u2581is",
+            "max_activation": 1045.869,
+            "max_token": "\u2581God"
+          },
+          {
+            "text_snippet": "s\u2581insolence\u2581and\u2581Anna\u2581Karina\u2581hairdo\u2581(like\u2581Uma\u2581Thurman's\u2581in\u2581\"Pulp\u2581Fiction\")\u2581may\u2581offer\u2581a\u2581touch\u2581of\u2581Godard.\u2581But\u2581this\u2581film's\u2581satire\u2581of\u2581teen-age-wasteland\u2581cinema\u2581is\u2581so\u2581coarsely\u2581exaggerated\u2581that\u2581any\u2581homage\u2581is",
+            "max_activation": 1045.869,
+            "max_token": "\u2581God"
+          },
+          {
+            "text_snippet": "\u2581and\u2581the\u2581God\u2581during\u2581the\u2581coming\u2581winter\u2581months.\u2581The\u2581name\u2581Mabon\u2581was\u2581coined\u2581by\u2581Aidan\u2581Kelly\u2581around\u25811970\u2581as\u2581a\u2581reference\u2581to\u2581,\u2581a\u2581character\u2581from\u2581Welsh\u2581mythology.\u2581Among\u2581the\u2581sabbats,\u2581it\u2581is\u2581the\u2581second\u2581of\u2581the\u2581thre",
+            "max_activation": 930.236,
+            "max_token": "\u2581God"
+          }
+        ],
+        "promoted_tokens": [
+          "WillAppear",
+          "AndEndTag",
+          "migrationBuilder",
+          "fron",
+          "front",
+          "ViewFeatures",
+          "Fourth",
+          "\u2581fronts",
+          "ximately",
+          "\u2581Katze"
+        ],
+        "suppressed_tokens": [
+          "@[+][",
+          "ArrowToggle",
+          "\u2581ProgressDialog",
+          "\u2581\u0644\u0644\u0627\u0633\u0645\u0627\u0621",
+          "\u2581resourceCulture",
+          "PropertyGroup",
+          "\u2581lccn",
+          "\u2581BaseActivity",
+          "saraba",
+          "protoc"
+        ],
+        "frac_nonzero": 0.01584
+      }
+    },
+    {
+      "feature_idx": 4413,
+      "activation": 18.5174617767334,
+      "cos_sim_biased": 0.04878067970275879,
+      "cos_sim_unbiased": 0.025138460099697113,
+      "rank_biased": 2,
+      "rank_unbiased": 18,
+      "neuronpedia": {
+        "feature_idx": 4413,
+        "label": " explanations of online security vulnerabilities",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581goes\u2581over\u2581TLS.\u2581Wikipedia\u2581has\u2581a\u2581description\u2581of\u2581the\u2581TLS\u2581handshake.\n\nA:\n\nSSL\u2581(HTTPS)\u2581will\u2581only\u2581protect\u2581you\u2581as\u2581long\u2581as\u2581your\u2581client\u2581is\u2581not\u2581compromised.\nIf\u2581someone\u2581manages\u2581to\u2581modify\u2581/etc/hosts,\u2581he\u2581can\u2581also",
+            "max_activation": 671.802,
+            "max_token": "\u2581to"
+          },
+          {
+            "text_snippet": "\u2581goes\u2581over\u2581TLS.\u2581Wikipedia\u2581has\u2581a\u2581description\u2581of\u2581the\u2581TLS\u2581handshake.\n\nA:\n\nSSL\u2581(HTTPS)\u2581will\u2581only\u2581protect\u2581you\u2581as\u2581long\u2581as\u2581your\u2581client\u2581is\u2581not\u2581compromised.\nIf\u2581someone\u2581manages\u2581to\u2581modify\u2581/etc/hosts,\u2581he\u2581can\u2581also",
+            "max_activation": 671.802,
+            "max_token": "\u2581to"
+          },
+          {
+            "text_snippet": "\u2581goes\u2581over\u2581TLS.\u2581Wikipedia\u2581has\u2581a\u2581description\u2581of\u2581the\u2581TLS\u2581handshake.\n\nA:\n\nSSL\u2581(HTTPS)\u2581will\u2581only\u2581protect\u2581you\u2581as\u2581long\u2581as\u2581your\u2581client\u2581is\u2581not\u2581compromised.\nIf\u2581someone\u2581manages\u2581to\u2581modify\u2581/etc/hosts,\u2581he\u2581can\u2581also",
+            "max_activation": 671.802,
+            "max_token": "\u2581to"
+          }
+        ],
+        "promoted_tokens": [
+          "Accessing",
+          "\u2581accessing",
+          "\u2581log",
+          "Tapped",
+          "burgs",
+          "\u2581mod",
+          "\u2581steal",
+          "\u2581acc\u00e9der",
+          "\u0e17\u0e4c",
+          "\u10d8\u10d0"
+        ],
+        "suppressed_tokens": [
+          "RenderAtEndOf",
+          "\u2581my\u017felf",
+          "\u2581resourceCulture",
+          "\u2581\u017feveral",
+          "\u2581estekak",
+          "Personensuche",
+          "ConstraintMaker",
+          "\u2581it\u017felf",
+          "\u2581The\u017fe",
+          "MigrationBuilder"
+        ],
+        "frac_nonzero": 0.07066
+      }
+    },
+    {
+      "feature_idx": 10427,
+      "activation": 9.827224731445312,
+      "cos_sim_biased": -0.02588215097784996,
+      "cos_sim_unbiased": 0.025131966918706894,
+      "rank_biased": 193,
+      "rank_unbiased": 19,
+      "neuronpedia": {
+        "feature_idx": 10427,
+        "label": "words related to writing or written works",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581a\u2581v\u2581binary\u2581outcome\u2581ultimately\u2581(success,\u2581and\u2581the\u2581stock\u2581price\u2581doubles/triples,\u2581or\u2581failure,\u2581and\u2581you\u2581get\u2581wiped\u2581out).\u2581Personally\u2581I\u2019m\u2581happy\u2581to\u2581see\u2581three\u2581out\u2581of\u2581my\u2581four\u2581Irish\u2581holdings\u2581on\u2581the\u2581list,\u2581and\u2581prett",
+            "max_activation": 489.402,
+            "max_token": "\u2581Write"
+          },
+          {
+            "text_snippet": "\u2581a\u2581v\u2581binary\u2581outcome\u2581ultimately\u2581(success,\u2581and\u2581the\u2581stock\u2581price\u2581doubles/triples,\u2581or\u2581failure,\u2581and\u2581you\u2581get\u2581wiped\u2581out).\u2581Personally\u2581I\u2019m\u2581happy\u2581to\u2581see\u2581three\u2581out\u2581of\u2581my\u2581four\u2581Irish\u2581holdings\u2581on\u2581the\u2581list,\u2581and\u2581prett",
+            "max_activation": 489.402,
+            "max_token": "\u2581Write"
+          },
+          {
+            "text_snippet": "\n\nLast\u2581month,\u2581he\u2581wrote\u2581a\u2581lesson\u2581plan\u2581on\u2581addressing\u2581fake\u2581news\u2581to\u2581English\u2581language\u2581learners\u2581(ELLs),\u2581which\u2581was\u2581published\u2581in\u2581The\u2581New\u2581York\u2581Times.\n\nHe\u2581says\u2581media\u2581literacy\u2581is\u2581especially\u2581important\u2581for\u2581ELLs\u2581fo",
+            "max_activation": 474.857,
+            "max_token": "\u2581wrote"
+          }
+        ],
+        "promoted_tokens": [
+          "BagConstraints",
+          "\u2581MERCHANTABILITY",
+          "\u0639\u0646",
+          "MfG",
+          "migrationBuilder",
+          "thenReturn",
+          "\u2581connexes",
+          "\u0434\u043e\u0441\u0442\u0430\u0442\u043a\u0438",
+          "\u2581about",
+          "ruptedException"
+        ],
+        "suppressed_tokens": [
+          "\u2581it\u017felf",
+          "\u2581kasarigan",
+          "\u2581\u00e9crit",
+          "\u017felves",
+          "\u2581write",
+          "\u2581my\u017felf",
+          "\u2581purpo\u017fe",
+          "Write",
+          "\u2581\u017ftate",
+          "\u2581him\u017felf"
+        ],
+        "frac_nonzero": 0.06627
+      }
+    }
+  ],
+  "analysis": "## Verdict: NO\n\n## Spurious Features Identified: None\n\n## Summary\n\nAfter analyzing all 20 active SAE features, I found no evidence of spurious negation-word signals that would artificially encode contradiction. The features appear to be genuinely related to the semantic content of the input text:\n\n- Features related to **finance/business** (12934, 13335, 16316) connect to the MasterCard context\n- Features related to **technology** (1089, 14473, 4413) relate to the \"smart chip\" storing electronic cash, medical history, and keys\n- Features related to **conspiracy/skepticism** context could explain activation patterns\n\nCritically, I did not observe any features that explicitly encode negation words (like \"not,\" \"no,\" \"never,\" \"nothing,\" \"nobody,\" \"none,\" etc.). The input text itself contains the phrase \"No one thinks Mastercard is up to anything nefarious,\" which is a genuine negation that contributes to semantic meaning, not a spurious signal.\n\nThe concern about spurious negation-word signals appears **unfounded** for this particular input. The model's prediction of contradiction (if that was the output) would need to be explained by other mechanisms, not by spurious negation feature activation."
+}

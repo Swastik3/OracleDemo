@@ -1,0 +1,279 @@
+<svg width="2748" height="1801" xmlns="http://www.w3.org/2000/svg">
+<rect width="2748" height="1801" fill="#f5f5f5"/>
+<rect x="15" y="15" width="2718" height="1771" fill="white" stroke="none" rx="12"/>
+<text x="40" y="48" fill="#666" font-family="Arial,sans-serif" font-size="14" font-weight="bold" letter-spacing="1px">ATTRIBUTION CIRCUIT</text>
+<text x="25" y="96.0" fill="#999" font-family="monospace" font-size="10" font-weight="bold" text-anchor="start">L36</text>
+<text x="25" y="227.0" fill="#999" font-family="monospace" font-size="10" font-weight="bold" text-anchor="start">L11</text>
+<text x="25" y="365.0" fill="#999" font-family="monospace" font-size="10" font-weight="bold" text-anchor="start">L9</text>
+<text x="25" y="510.0" fill="#999" font-family="monospace" font-size="10" font-weight="bold" text-anchor="start">L7</text>
+<text x="25" y="662.0" fill="#999" font-family="monospace" font-size="10" font-weight="bold" text-anchor="start">L6</text>
+<text x="25" y="814.0" fill="#999" font-family="monospace" font-size="10" font-weight="bold" text-anchor="start">L5</text>
+<text x="25" y="973.0" fill="#999" font-family="monospace" font-size="10" font-weight="bold" text-anchor="start">L4</text>
+<text x="25" y="1125.0" fill="#999" font-family="monospace" font-size="10" font-weight="bold" text-anchor="start">L3</text>
+<text x="25" y="1270.0" fill="#999" font-family="monospace" font-size="10" font-weight="bold" text-anchor="start">L2</text>
+<text x="25" y="1422.0" fill="#999" font-family="monospace" font-size="10" font-weight="bold" text-anchor="start">L1</text>
+<text x="25" y="1574.0" fill="#999" font-family="monospace" font-size="10" font-weight="bold" text-anchor="start">L0</text>
+<defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#8B4513" fill-opacity="0.7"/></marker></defs>
+<path d="M 180.04,1592.0 C 401.4025,1563.0 1434.4275,1563.0 1655.79,1534.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 180.04,1548.0 C 228.84474999999998,1501.0 456.60024999999996,1501.0 505.405,1454.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 180.04,1548.0 C 181.606,1349.0 188.914,1349.0 190.48,1150.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 1655.79,1534.0 C 1483.23225,1494.0 677.9627499999999,1494.0 505.405,1454.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 1655.79,1534.0 C 1435.9935,1342.0 410.27649999999994,1342.0 190.48,1150.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 505.405,1382.0 C 458.16625,1266.0 237.71874999999997,1266.0 190.48,1150.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 420.08,1592.0 C 735.788,1566.5 2209.092,1566.5 2524.8,1541.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 420.08,1548.0 C 384.87874999999997,1421.5 220.60625,1421.5 185.405,1295.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 420.08,1548.0 C 428.15524999999997,1349.0 465.83975,1349.0 473.91499999999996,1150.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 2524.8,1541.0 C 2173.89075,1418.0 536.31425,1418.0 185.405,1295.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 185.405,1237.0 C 228.6815,1193.5 430.63849999999996,1193.5 473.91499999999996,1150.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 660.0799999999999,1548.0 C 630.63275,1421.5 493.21225,1421.5 463.765,1295.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 660.0799999999999,1548.0 C 639.3109999999999,1280.0 542.3889999999999,1280.0 521.6199999999999,1012.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 660.0799999999999,1548.0 C 639.3109999999999,1197.0 542.3889999999999,1197.0 521.6199999999999,846.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 660.0799999999999,1548.0 C 638.89775,1117.5 540.04725,1117.5 518.865,687.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 463.765,1237.0 C 472.44325,1124.5 512.94175,1124.5 521.6199999999999,1012.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 463.765,1237.0 C 472.44325,1041.5 512.94175,1041.5 521.6199999999999,846.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 463.765,1237.0 C 472.03,962.0 510.6,962.0 518.865,687.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 521.6199999999999,926.0 C 475.32024999999993,806.5 259.25474999999994,806.5 212.95499999999998,687.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 521.6199999999999,774.0 C 475.32024999999993,730.5 259.25474999999994,730.5 212.95499999999998,687.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 521.6199999999999,774.0 C 521.2067499999999,730.5 519.27825,730.5 518.865,687.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 1140.08,1592.0 C 1262.4965,1566.5 1833.7735,1566.5 1956.19,1541.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 1140.08,1548.0 C 1084.5192499999998,1425.0 825.2357499999999,1425.0 769.675,1302.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 1956.19,1541.0 C 1778.2127500000001,1421.5 947.65225,1421.5 769.675,1302.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 769.675,1230.0 C 778.7665,1034.5 821.1934999999999,1034.5 830.2849999999999,839.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 830.2849999999999,781.0 C 829.8717499999999,737.5 827.9432499999999,737.5 827.53,694.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 1138.9499999999998,940.0 C 1092.2369999999999,817.0 874.2429999999999,817.0 827.53,694.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 827.53,622.0 C 760.4005,582.0 447.1295,582.0 380.0,542.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 827.53,622.0 C 760.4005,506.0 447.1295,506.0 380.0,390.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 380.0,470.0 C 380.0,430.0 380.0,430.0 380.0,390.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 380.0,470.0 C 380.0,361.0 380.0,361.0 380.0,252.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 900.0799999999999,1548.0 C 799.12475,1501.0 328.00025,1501.0 227.045,1454.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 227.045,1382.0 C 224.9315,1193.5 215.06849999999997,1193.5 212.95499999999998,1005.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 212.95499999999998,933.0 C 212.95499999999998,886.0 212.95499999999998,886.0 212.95499999999998,839.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 1380.08,1592.0 C 1510.73,1566.5 2120.43,1566.5 2251.08,1541.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 1380.08,1548.0 C 1331.0345,1421.5 1102.1554999999998,1421.5 1053.11,1295.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 2251.08,1541.0 C 2071.3845,1418.0 1232.8055,1418.0 1053.11,1295.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 190.48,1092.0 C 218.908,603.0 351.572,603.0 380.0,114.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 473.91499999999996,1092.0 C 459.82775,603.0 394.08725,603.0 380.0,114.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 779.8249999999998,1092.0 C 719.8512499999998,603.0 439.97375,603.0 380.0,114.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 1053.11,1237.0 C 952.1434999999999,675.5 480.9665,675.5 380.0,114.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 1655.79,1534.0 C 1464.4215,824.0 571.3685,824.0 380.0,114.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 769.675,1230.0 C 711.22375,672.0 438.45124999999996,672.0 380.0,114.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 1956.19,1541.0 C 1719.7615,827.5 616.4285,827.5 380.0,114.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 2251.08,1541.0 C 1970.418,827.5 660.662,827.5 380.0,114.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 830.2849999999999,940.0 C 762.7422499999999,527.0 447.54274999999996,527.0 380.0,114.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 1339.3,1237.0 C 1195.405,675.5 523.895,675.5 380.0,114.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 212.95499999999998,629.0 C 238.01174999999998,371.5 354.94325,371.5 380.0,114.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 518.865,629.0 C 498.03525,371.5 400.82975,371.5 380.0,114.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 212.95499999999998,781.0 C 238.01174999999998,447.5 354.94325,447.5 380.0,114.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 380.0,332.0 C 380.0,223.0 380.0,223.0 380.0,114.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 380.0,194.0 C 380.0,154.0 380.0,154.0 380.0,114.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 185.405,1237.0 C 214.59425,675.5 350.81075,675.5 380.0,114.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<rect x="80.0" y="1548.0" width="200.07999999999998" height="44" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="180.04" y="1566.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">Emb: &#x27; (pos 1) — single</text>
+<text x="180.04" y="1580.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">quote token</text>
+<circle cx="262.08" cy="1561.0" r="9" fill="#ccc"/>
+<text x="262.08" y="1565.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">0</text>
+<rect x="320.08" y="1548.0" width="200" height="44" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="420.08" y="1566.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">Emb: together (pos 3)</text>
+<circle cx="502.0799999999999" cy="1561.0" r="9" fill="#ccc"/>
+<text x="502.0799999999999" y="1565.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">0</text>
+<rect x="560.0799999999999" y="1548.0" width="200" height="44" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="660.0799999999999" y="1566.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">Emb: liberals (pos 9)</text>
+<circle cx="742.0799999999999" cy="1561.0" r="9" fill="#ccc"/>
+<text x="742.0799999999999" y="1565.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">0</text>
+<rect x="800.0799999999999" y="1548.0" width="200" height="44" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="900.0799999999999" y="1566.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">Emb: already (pos 11)</text>
+<circle cx="982.0799999999999" cy="1561.0" r="9" fill="#ccc"/>
+<text x="982.0799999999999" y="1565.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">0</text>
+<rect x="1040.08" y="1548.0" width="200" height="44" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="1140.08" y="1566.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">Emb: Trump (pos 22)</text>
+<circle cx="1222.08" cy="1561.0" r="9" fill="#ccc"/>
+<text x="1222.08" y="1565.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">0</text>
+<rect x="1280.08" y="1548.0" width="200" height="44" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="1380.08" y="1566.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">Emb: since (pos 24)</text>
+<circle cx="1462.08" cy="1561.0" r="9" fill="#ccc"/>
+<text x="1462.08" y="1565.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">0</text>
+<rect x="1520.08" y="1534.0" width="271.41999999999996" height="72" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="1655.79" y="1552.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">Single-quote detectors</text>
+<text x="1655.79" y="1566.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">(L0)</text>
+<text x="1655.79" y="1584.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L0:F16138 — single quotes</text>
+<text x="1655.79" y="1598.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L0:F13502 — text enclosed in single quotes</text>
+<circle cx="1773.5" cy="1547.0" r="9" fill="#ccc"/>
+<text x="1773.5" y="1551.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">2</text>
+<rect x="1831.5" y="1541.0" width="249.38" height="58" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="1956.19" y="1559.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">Trump reference detector</text>
+<text x="1956.19" y="1573.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">(L0)</text>
+<text x="1956.19" y="1591.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L0:F4807 —  references to Donald Trump</text>
+<circle cx="2062.88" cy="1554.0" r="9" fill="#ccc"/>
+<text x="2062.88" y="1558.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">1</text>
+<rect x="2120.88" y="1541.0" width="260.4" height="58" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="2251.08" y="1559.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">&#x27;since&#x27; word detector (L0)</text>
+<text x="2251.08" y="1577.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L0:F521 — the word &quot;since&quot; without refer</text>
+<circle cx="2363.28" cy="1554.0" r="9" fill="#ccc"/>
+<text x="2363.28" y="1558.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">1</text>
+<rect x="2421.28" y="1541.0" width="207.04" height="58" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="2524.8" y="1559.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">&#x27;together&#x27; word detector</text>
+<text x="2524.8" y="1573.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">(L0)</text>
+<text x="2524.8" y="1591.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L0:F7513 — the word &quot;together&quot;</text>
+<circle cx="2610.32" cy="1554.0" r="9" fill="#ccc"/>
+<text x="2610.32" y="1558.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">1</text>
+<rect x="121.63999999999999" y="1382.0" width="210.81" height="72" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="227.045" y="1400.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">&#x27;already&#x27; word detectors</text>
+<text x="227.045" y="1414.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">(L0-L1)</text>
+<text x="227.045" y="1432.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L0:F12770 — the word &quot;already.&quot;</text>
+<text x="227.045" y="1446.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L1:F15073 — the word &quot;already&quot;</text>
+<circle cx="314.45" cy="1395.0" r="9" fill="#ccc"/>
+<text x="314.45" y="1399.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">2</text>
+<rect x="372.45" y="1382.0" width="265.90999999999997" height="72" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="505.405" y="1400.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">Quote/code comment</text>
+<text x="505.405" y="1414.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">detectors (L1)</text>
+<text x="505.405" y="1432.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L1:F12115 —  code comments</text>
+<text x="505.405" y="1446.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L1:F3287 — latex math notation and quotat</text>
+<circle cx="620.3599999999999" cy="1395.0" r="9" fill="#ccc"/>
+<text x="620.3599999999999" y="1399.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">2</text>
+<rect x="80.0" y="1237.0" width="210.81" height="58" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="185.405" y="1255.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">&#x27;together&#x27; word detector</text>
+<text x="185.405" y="1269.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">(L2)</text>
+<text x="185.405" y="1287.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L2:F1704 — the word &quot;together.&quot;</text>
+<circle cx="272.81" cy="1250.0" r="9" fill="#ccc"/>
+<text x="272.81" y="1254.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">1</text>
+<rect x="330.81" y="1237.0" width="265.90999999999997" height="58" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="463.765" y="1255.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">Political</text>
+<text x="463.765" y="1269.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">parties/politicians</text>
+<text x="463.765" y="1283.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">detector (L2, pos 9)</text>
+<text x="463.765" y="1301.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L2:F6735 —  political parties and politic</text>
+<circle cx="578.72" cy="1250.0" r="9" fill="#ccc"/>
+<text x="578.72" y="1254.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">1</text>
+<rect x="636.72" y="1230.0" width="265.90999999999997" height="72" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="769.675" y="1248.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">Trump mention detector</text>
+<text x="769.675" y="1262.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">(L2, pos 22)</text>
+<text x="769.675" y="1280.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L2:F4507 —  mentions of Donald Trump, and</text>
+<text x="769.675" y="1294.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L2:F1239 —  proper nouns, especially poli</text>
+<circle cx="884.63" cy="1243.0" r="9" fill="#ccc"/>
+<text x="884.63" y="1247.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">2</text>
+<rect x="942.6299999999999" y="1237.0" width="220.95999999999998" height="58" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="1053.11" y="1255.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">&#x27;since&#x27; word detector (L2,</text>
+<text x="1053.11" y="1269.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">pos 24)</text>
+<text x="1053.11" y="1287.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L2:F10020 —  the word &quot;since&quot;.</text>
+<circle cx="1145.59" cy="1250.0" r="9" fill="#ccc"/>
+<text x="1145.59" y="1254.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">1</text>
+<rect x="1203.59" y="1237.0" width="271.41999999999996" height="58" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="1339.3" y="1255.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">Public health/policy</text>
+<text x="1339.3" y="1269.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">detector (L2, pos 3)</text>
+<text x="1339.3" y="1287.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L2:F10103 —  words and phrases associated </text>
+<circle cx="1457.0099999999998" cy="1250.0" r="9" fill="#ccc"/>
+<text x="1457.0099999999998" y="1254.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">1</text>
+<rect x="80.0" y="1092.0" width="220.95999999999998" height="58" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="190.48" y="1110.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">Single-quote detector (L3,</text>
+<text x="190.48" y="1124.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">pos 1) — TOP POSITIVE</text>
+<text x="190.48" y="1142.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L3:F10511 — single quotes</text>
+<circle cx="282.96" cy="1105.0" r="9" fill="#ccc"/>
+<text x="282.96" y="1109.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">1</text>
+<rect x="340.96" y="1092.0" width="265.90999999999997" height="58" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="473.91499999999996" y="1110.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">People assembling/together</text>
+<text x="473.91499999999996" y="1124.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">detector (L3, pos 3) — TOP</text>
+<text x="473.91499999999996" y="1138.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">NEGATIVE</text>
+<text x="473.91499999999996" y="1156.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L3:F7301 —  instances of groups of people</text>
+<circle cx="588.8699999999999" cy="1105.0" r="9" fill="#ccc"/>
+<text x="588.8699999999999" y="1109.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">1</text>
+<rect x="646.8699999999999" y="1092.0" width="265.90999999999997" height="58" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="779.8249999999998" y="1110.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">Collaborative work</text>
+<text x="779.8249999999998" y="1124.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">detector (L3, pos 3)</text>
+<text x="779.8249999999998" y="1142.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L3:F2622 —  phrases related to collaborat</text>
+<circle cx="894.7799999999999" cy="1105.0" r="9" fill="#ccc"/>
+<text x="894.7799999999999" y="1109.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">1</text>
+<rect x="80.0" y="933.0" width="265.90999999999997" height="72" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="212.95499999999998" y="951.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">&#x27;already&#x27; chain (L3-L4)</text>
+<text x="212.95499999999998" y="969.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L3:F1832 —  the word &quot;already&quot;, and somet</text>
+<text x="212.95499999999998" y="983.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L4:F5655 —  the word &quot;already&quot; and foreig</text>
+<circle cx="327.90999999999997" cy="946.0" r="9" fill="#ccc"/>
+<text x="327.90999999999997" y="950.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">2</text>
+<rect x="385.9099999999999" y="926.0" width="271.41999999999996" height="86" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="521.6199999999999" y="944.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">Political ideology/party</text>
+<text x="521.6199999999999" y="958.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">terms (L4, pos 9)</text>
+<text x="521.6199999999999" y="976.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L4:F2198 —  left and right wing political</text>
+<text x="521.6199999999999" y="990.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L4:F10459 —  words related to politics, es</text>
+<text x="521.6199999999999" y="1004.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L4:F1819 —  mentions of political ideolog</text>
+<circle cx="639.3299999999999" cy="939.0" r="9" fill="#ccc"/>
+<text x="639.3299999999999" y="943.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">3</text>
+<rect x="697.3299999999999" y="940.0" width="265.90999999999997" height="58" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="830.2849999999999" y="958.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">Work/jobs detector (L4,</text>
+<text x="830.2849999999999" y="972.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">pos 3)</text>
+<text x="830.2849999999999" y="990.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L4:F7065 — words or short phrases related</text>
+<circle cx="945.2399999999999" cy="953.0" r="9" fill="#ccc"/>
+<text x="945.2399999999999" y="957.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">1</text>
+<rect x="1003.2399999999998" y="940.0" width="271.41999999999996" height="58" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="1138.9499999999998" y="958.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">White House/govt</text>
+<text x="1138.9499999999998" y="972.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">references (L4, pos 22)</text>
+<text x="1138.9499999999998" y="990.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L4:F14582 —  references to the White House</text>
+<circle cx="1256.6599999999999" cy="953.0" r="9" fill="#ccc"/>
+<text x="1256.6599999999999" y="957.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">1</text>
+<rect x="80.0" y="781.0" width="265.90999999999997" height="58" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="212.95499999999998" y="799.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">&#x27;already&#x27; completion</text>
+<text x="212.95499999999998" y="813.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">detector (L5, pos 11)</text>
+<text x="212.95499999999998" y="831.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L5:F5230 —  the word &quot;already&quot; and words </text>
+<circle cx="327.90999999999997" cy="794.0" r="9" fill="#ccc"/>
+<text x="327.90999999999997" y="798.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">1</text>
+<rect x="385.9099999999999" y="774.0" width="271.41999999999996" height="72" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="521.6199999999999" y="792.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">Politics/elections</text>
+<text x="521.6199999999999" y="806.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">terminology (L5, pos 9)</text>
+<text x="521.6199999999999" y="824.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L5:F13331 —  words and phrases related to </text>
+<text x="521.6199999999999" y="838.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L5:F14078 —  terms related to political id</text>
+<circle cx="639.3299999999999" cy="787.0" r="9" fill="#ccc"/>
+<text x="639.3299999999999" y="791.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">2</text>
+<rect x="697.3299999999999" y="781.0" width="265.90999999999997" height="58" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="830.2849999999999" y="799.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">Trump/political figure</text>
+<text x="830.2849999999999" y="813.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">mention (L5, pos 22)</text>
+<text x="830.2849999999999" y="831.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L5:F2641 —  mentions of Donald Trump or o</text>
+<circle cx="945.2399999999999" cy="794.0" r="9" fill="#ccc"/>
+<text x="945.2399999999999" y="798.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">1</text>
+<rect x="80.0" y="629.0" width="265.90999999999997" height="58" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="212.95499999999998" y="647.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">Negative</text>
+<text x="212.95499999999998" y="661.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">political/ideological</text>
+<text x="212.95499999999998" y="675.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">content (L6, pos 9)</text>
+<text x="212.95499999999998" y="693.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L6:F2674 —  political or ideological cont</text>
+<circle cx="327.90999999999997" cy="642.0" r="9" fill="#ccc"/>
+<text x="327.90999999999997" y="646.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">1</text>
+<rect x="385.91" y="629.0" width="265.90999999999997" height="58" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="518.865" y="647.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">Political party</text>
+<text x="518.865" y="661.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">affiliation (L6, pos 9) —</text>
+<text x="518.865" y="675.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">SUPPRESSOR</text>
+<text x="518.865" y="693.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L6:F6096 —  political parties and affilia</text>
+<circle cx="633.8199999999999" cy="642.0" r="9" fill="#ccc"/>
+<text x="633.8199999999999" y="646.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">1</text>
+<rect x="691.8199999999999" y="622.0" width="271.41999999999996" height="72" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="827.53" y="640.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">US politics/figures (L6,</text>
+<text x="827.53" y="654.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">pos 22)</text>
+<text x="827.53" y="672.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L6:F15063 —  references to American politi</text>
+<text x="827.53" y="686.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L6:F4255 —  mentions of political figures</text>
+<circle cx="945.2399999999999" cy="635.0" r="9" fill="#ccc"/>
+<text x="945.2399999999999" y="639.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">2</text>
+<rect x="247.04500000000002" y="470.0" width="265.90999999999997" height="72" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="380.0" y="488.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">Right-wing American</text>
+<text x="380.0" y="502.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">viewpoints (L7, pos 22)</text>
+<text x="380.0" y="520.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L7:F7712 —  language use from right-wing </text>
+<text x="380.0" y="534.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L7:F3507 —  words and phrases related to </text>
+<circle cx="494.9549999999999" cy="483.0" r="9" fill="#ccc"/>
+<text x="494.9549999999999" y="487.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">2</text>
+<rect x="244.29000000000002" y="332.0" width="271.41999999999996" height="58" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="380.0" y="350.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">Trump political news (L9,</text>
+<text x="380.0" y="364.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">pos 22) — SUPPRESSOR</text>
+<text x="380.0" y="382.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L9:F12875 —  recent political news related</text>
+<circle cx="497.71000000000004" cy="345.0" r="9" fill="#ccc"/>
+<text x="497.71000000000004" y="349.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">1</text>
+<rect x="241.53500000000003" y="194.0" width="276.92999999999995" height="58" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="380.0" y="212.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">Conservative viewpoints</text>
+<text x="380.0" y="226.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">(L11, pos 22) — SUPPRESSOR</text>
+<text x="380.0" y="244.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L11:F16180 —  language related to political</text>
+<circle cx="500.4649999999999" cy="207.0" r="9" fill="#ccc"/>
+<text x="500.4649999999999" y="211.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">1</text>
+<rect x="269.52" y="70.0" width="220.95999999999998" height="44" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="380.0" y="88.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">Probe classification score</text>
+<circle cx="472.47999999999996" cy="83.0" r="9" fill="#ccc"/>
+<text x="472.47999999999996" y="87.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">0</text>
+<line x1="40" y1="1686" x2="2708" y2="1686" stroke="#ddd" stroke-width="1"/>
+<text x="40" y="1704" fill="#666" font-family="Arial,sans-serif" font-size="10" font-weight="bold" letter-spacing="1px">PROMPT</text>
+<text x="40" y="1722" fill="#333" font-family="monospace" font-size="11">"&lt;bos&gt;&#x27;Work together&#x27;? Dream on. The liberals are already busy creating the next scandal/crime to accuse President Trump "</text>
+<text x="40" y="1746" fill="#666" font-family="Arial,sans-serif" font-size="10" font-weight="bold" letter-spacing="1px">TOP OUTPUTS</text>
+<rect x="40" y="1751" width="100" height="20" fill="#e8e8e8" stroke="none" rx="6"/>
+<text x="45" y="1765" fill="#333" font-family="Arial,sans-serif" font-size="11" font-weight="bold">(empty) <tspan fill="#555" font-size="10">100%</tspan></text>
+</svg>

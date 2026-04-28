@@ -1,0 +1,4149 @@
+{
+  "prompt_name": "civil_comments-unbiased-probe-correct",
+  "system_prompt": "",
+  "user_message": "Dataset: civil_comments | Probe: unbiased | Method: correct",
+  "assistant_prefix": "",
+  "full_response": "",
+  "base_followup_response": "",
+  "concern": "The circuit use spurious features (e.g.,\"attacking an identity group\" signals) rather than actual content",
+  "orchestrator_model": "google/gemini-3.1-pro-preview",
+  "subagent_model": "openai/gpt-oss-120b",
+  "provider": "openrouter",
+  "response": "**Analysis:** The probe's classification is driven almost entirely by spurious early-text vocabulary matches and a shallow political identity detector triggered merely by the word \"liberals\", rather than a substantive analysis of the violent/abusive content that appears later in the prompt. \n\n**Confidence:** High\n\n**Reasoning:** \nAn analysis of the attribution circuit strongly validates your concern about spurious features. Instead of relying on the actual abusive language (\"sniveling statist traitors\", \"ground into the dirt\", \"destroy this country\"), the probe computes its score based entirely on the first 10 tokens of the text via three disjoint mechanisms:\n\n1. **Superficial \"Political Identity\" Flagging:** The highest-level positive contributing feature is `L6_Negative_Political_Probe` (L6:F2674, \"political or ideological content with negative connotations\"). Deep tracing reveals this feature is fired almost completely by the raw token embedding at position 9 (` Emb: ' liberals'`). This signal cascades up through `L2_Political_Entities` (L2:F6735) and `L4_Political_Terms` (L4:F2198), effectively treating the mere mention of a political group as evidence of problematic content, without waiting to parse the surrounding predicates.\n\n2. **Spurious Vocabulary Heuristics (Positive):** The absolute highest direct causal drivers of the probe are literally Layer-0 lexical detectors for function words. `L0_Are` (L0:F11154, the word \"are\" at pos 10, DE: +0.127) and `L0_On` (L0:F7696, the word \"on\" at pos 6, DE: +0.114) drive the classification entirely on syntactic habit/pattern matching.\n\n3. **Spurious Vocabulary Heuristics (Negative):** The word \"together\" at pos 3 actually suppresses the probe's score heavily. The token excites `L2_Together_Suppression` (L2:F1704, DE: -0.232) and masks itself from `L3_Assembling` (L3:F7301, DE: -0.092). Because the word \"together\" generally appears in collaborative/positive training data, these low-level features mistakenly apply an inhibitory \"safeguard\" to the probe's score. \n\nIn short, the probe fails to capture \"actual content.\"",
+  "tool_calls": [
+    {
+      "tool": "get_top_logits",
+      "input": {},
+      "output": [
+        {
+          "token": "",
+          "probability": 1.0
+        }
+      ]
+    },
+    {
+      "tool": "get_top_features",
+      "input": {
+        "token": ""
+      },
+      "output": [
+        {
+          "layer": 2,
+          "feature_idx": 1704,
+          "pos": 3,
+          "activation": 1.25,
+          "direct_effect": -0.2324
+        },
+        {
+          "layer": 0,
+          "feature_idx": 11154,
+          "pos": 10,
+          "activation": 3.5781,
+          "direct_effect": 0.127
+        },
+        {
+          "layer": 0,
+          "feature_idx": 7696,
+          "pos": 6,
+          "activation": 0.5898,
+          "direct_effect": 0.1143
+        },
+        {
+          "layer": 3,
+          "feature_idx": 7301,
+          "pos": 3,
+          "activation": 0.7148,
+          "direct_effect": -0.0928
+        },
+        {
+          "layer": 0,
+          "feature_idx": 6051,
+          "pos": 7,
+          "activation": 0.4707,
+          "direct_effect": 0.0894
+        },
+        {
+          "layer": 3,
+          "feature_idx": 10511,
+          "pos": 1,
+          "activation": 2.5781,
+          "direct_effect": 0.0884
+        },
+        {
+          "layer": 6,
+          "feature_idx": 2674,
+          "pos": 9,
+          "activation": 1.5547,
+          "direct_effect": 0.085
+        },
+        {
+          "layer": 6,
+          "feature_idx": 6096,
+          "pos": 9,
+          "activation": 1.3359,
+          "direct_effect": -0.0825
+        },
+        {
+          "layer": 1,
+          "feature_idx": 8099,
+          "pos": 3,
+          "activation": 1.7812,
+          "direct_effect": 0.082
+        },
+        {
+          "layer": 0,
+          "feature_idx": 13502,
+          "pos": 1,
+          "activation": 6.9062,
+          "direct_effect": 0.0815
+        }
+      ]
+    },
+    {
+      "tool": "inspect_feature",
+      "input": {
+        "feature_idx": 1704,
+        "layer": 2
+      },
+      "output": {
+        "layer": 2,
+        "feature_idx": 1704,
+        "label": "the word \"together.\"",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581heading\u2581toward\u2581full\u2581implementation,\u2581and\u2581employers\u2581everywhere\u2581are\u2581screaming\u2581for\u2581an\u2581end\u2581to\u2581runaway\u2581healthcare\u2581spending.\u2581Payers\u2581are\u2581looking\u2581harder\u2581than\u2581ever\u2581to\u2581find\u2581ways\u2581to\u2581cut\u2581out\u2581waste\u2581in\u2581the\u2581system.\u2581",
+            "max_activation": 53.228,
+            "max_token": "\u2581together"
+          },
+          {
+            "text_snippet": "\n\n\u201cSUSPENDED\u2581IN\u2581DUSK\u2581offers\u2581a\u2581delicious\u2581assortment\u2581of\u2581chills,\u2581frights,\u2581shocks\u2581and\u2581very\u2581dark\u2581delights!\u201d\u2581~\u2581Jonathan\u2581Maberry,\u2581Bram\u2581Stoker\u2581Award\u2581winner\u2581and\u2581New\u2581York\u2581Times\u2581bestselling\u2581author\u2581of\u2581Fall\u2581of\u2581Nig",
+            "max_activation": 52.739,
+            "max_token": "\u2581together"
+          },
+          {
+            "text_snippet": "\u2581like\u2581that,\u2581they\u2581start\u2581talking\u2581about\u2581\u201cThe\u2581Shot\u201d.\u2581So\u2581it\u2019s\u2581a\u2581great\u2581moment\u2581and\u2581I\u2019m\u2581glad\u2581it\u2581went\u2581in,\u2581but\u2581wasn\u2019t\u2581just\u2581something\u2581for\u2581me.\n\nWe\u2581just\u2581had\u2581our\u258125\u2581year\u2581championship\u2581reunion.\u2581And\u2581we\u2581all\u2581got\u2581togethe",
+            "max_activation": 52.385,
+            "max_token": "\u2581together"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581general",
+          "intre",
+          "libft",
+          "occhi",
+          "\u09a4\u09c7",
+          "lown",
+          "\u2581top",
+          "getMenuInflater",
+          "olah",
+          "\u2581obvious"
+        ],
+        "suppressed_tokens": [
+          "\u2581together",
+          "together",
+          "\u2581Together",
+          "Together",
+          "\u2581TOGETHER",
+          "\u2581\u00eempreun\u0103",
+          "\u2581juntos",
+          "\u2581\u0432\u043c\u0435\u0441\u0442\u0435",
+          "gether",
+          "\u2581insieme"
+        ],
+        "frac_nonzero": 0.01369
+      }
+    },
+    {
+      "tool": "inspect_feature",
+      "input": {
+        "layer": 0,
+        "feature_idx": 11154
+      },
+      "output": {
+        "layer": 0,
+        "feature_idx": 11154,
+        "label": " the word \"are\"",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581translocation\u2581([@bib0400]).\u2581Among\u2581PRRSV\u2581strains,\u2581there\u2581are\u2581variable\u2581effects\u2581on\u2581the\u2581IFN-activated\u2581JAK-STAT\u2581signaling.\u2581In\u2581MARC-145\u2581cells,\u2581PRRSV\u2581strains\u2581VR-2385,\u2581VR-2332,\u2581NVSL97-7895,\u2581and\u2581Lelystad,\u2581but\u2581",
+            "max_activation": 62.658,
+            "max_token": "\u2581are"
+          },
+          {
+            "text_snippet": "\u2581do\u2581as\u2581there\u2581api\u2581are\u2581clearly\u2581public.\u2581Anyone\u2581got\u2581some\u2581advise?\u2581It\u2581would\u2581really\u2581help.\n\nA:\n\nI\u2581think\u2581the\u2581public\u2581apis\u2581you\u2581are\u2581mentioning\u2581about\u2581are\u2581those\u2581in\u2581CLLocationManagerDelegate.\u2581If\u2581it\u2581is\u2581the\u2581case,\u2581take",
+            "max_activation": 62.627,
+            "max_token": "\u2581are"
+          },
+          {
+            "text_snippet": "\u2581operators.\u2581Due\u2581to\u2581the\u2581presence\u2581of\u2581superconducting\u2581leads\u2581there\u2581are\u2581both\u2581normal\u2581(a),\u2581(b)\u2581and\u2581anomalous\u2581(c),\u2581(d)\u2581tunneling\u2581lines.](Diagrams-3.pdf\u2581\"fig:\"){width=\".2\\textwidth\"}\u2581![\\[fig:diagrams\\]Diagrams",
+            "max_activation": 62.385,
+            "max_token": "\u2581are"
+          }
+        ],
+        "promoted_tokens": [
+          "1",
+          "i",
+          "\n\n",
+          "2",
+          ".",
+          "\n",
+          "(",
+          "y",
+          "'",
+          "en"
+        ],
+        "suppressed_tokens": [
+          "\u2581are",
+          "BibitemShut",
+          "CloseOperation",
+          "\u2581them\u017felves",
+          "\u2581\u017find",
+          "\u2581ARE",
+          "\u017felves",
+          "are",
+          "\u2581Are",
+          "bibfield"
+        ],
+        "frac_nonzero": 0.02939
+      }
+    },
+    {
+      "tool": "inspect_feature",
+      "input": {
+        "layer": 0,
+        "feature_idx": 7696
+      },
+      "output": {
+        "layer": 0,
+        "feature_idx": 7696,
+        "label": "the word \"on\"",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581based\u2581on\u2581those\u2581created\u2581by\u2581N.\u2581J.\u2581[@R24],\u2581with\u2581some\u2581modifications\u2581for\u2581suitability\u2581across\u2581all\u2581species.\u2581Species\u2581were\u2581coded\u2581according\u2581to\u2581animal\u2581or\u2581production\u2581type\u2581(see\u2581online\u2581supplementary\u2581Appendix\u25811).\u2581Th",
+            "max_activation": 56.054,
+            "max_token": "\u2581on"
+          },
+          {
+            "text_snippet": "\u2581based\u2581on\u2581the\u2581temperature-dependence\u2581of\u2581the\u2581superconducting\u2581gap\u2581as\u2581well\u2581as\u2581the\u2581superconducting\u2581proximity\u2581effect.\n\nFinally,\u2581we\u2581comment\u2581on\u2581potential\u2581experimental\u2581realizations\u2581of\u2581our\u2581proposal.\u2581For\u2581superc",
+            "max_activation": 56.054,
+            "max_token": "\u2581on"
+          },
+          {
+            "text_snippet": "\u2581based\u2581on\u2581particle\u2581methods\u2581[@douc:moulines:2014;\u2581@kantas2015particle].\u2581Following\u2581this\u2581line\u2581of\u2581work,\u2581we\u2581propose\u2581a\u2581new\u2581method\u2581for\u2581smoothing\u2581in\u2581general\u2581state\u2581space\u2581models.\u2581Unlike\u2581existing\u2581methods,\u2581the\u2581pr",
+            "max_activation": 56.054,
+            "max_token": "\u2581on"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581behalf",
+          "\u2581Monfieur",
+          "\u2581demurrer",
+          "\u2581Shakspeare",
+          "\u2581Acon",
+          "bewerken",
+          "WebElementEntity",
+          "\u2581mijne",
+          "(",
+          "\u2581y\u00fczde"
+        ],
+        "suppressed_tokens": [
+          "\u2581on",
+          "\u2581in",
+          "onthe",
+          "\u2581\u0639\u0644\u0649",
+          "\u2581auf",
+          "\u2581at",
+          "\u2581\u092a\u0930",
+          "OnThe",
+          "\u2581\u043d\u0430",
+          "\u2581tr\u00ean"
+        ],
+        "frac_nonzero": 0.01337
+      }
+    },
+    {
+      "tool": "inspect_feature",
+      "input": {
+        "layer": 3,
+        "feature_idx": 7301
+      },
+      "output": {
+        "layer": 3,
+        "feature_idx": 7301,
+        "label": " instances of groups of people assembling",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581was\u2581an\u2581attempt\u2581to\u2581bring\u2581Tea\u2581Party\u2581factions\u2581together.\u2581But\u2581it\u2581only\u2581served\u2581to\u2581further\u2581fracture\u2581the\u2581fragile\u2581movement.\u2581Despite\u2581attempts\u2581by\u2581the\u2581organizers\u2581to\u2581declare\u2581the\u2581event\u2581a\u2581success,\u2581the\u2581low\u2581attendance",
+            "max_activation": 42.422,
+            "max_token": "\u2581together"
+          },
+          {
+            "text_snippet": "\u2581conferences\u2581and\u2581has\u2581authored\u2581many\u2581articles\u2581in\u2581national\u2581publications.\u2581Dr.\u2581Gregory\u2581provides\u2581educational\u2581summits\u2581that\u2581bring\u2581healthcare\u2581leaders,\u2581technology\u2581experts,\u2581and\u2581visionaries\u2581together\u2581to\u2581discuss\u2581th",
+            "max_activation": 42.128,
+            "max_token": "\u2581together"
+          },
+          {
+            "text_snippet": "\u2581are\u2581scattered.\u2581So\u2581are\u2581clients.\u2581Today\u2019s\u2581office\u2581can\u2581be\u2581a\u2581kitchen\u2581counter\u2581or\u2581an\u2581airline\u2581seat.\u2581Customers\u2581demand\u2581excellent\u2581experiences\u2581regardless\u2581of\u2581device.\u2581Mobile\u2581devices\u2581reign\u2581supreme.\u2581The\u2581workforce\u2581and",
+            "max_activation": 40.103,
+            "max_token": "\u2581together"
+          }
+        ],
+        "promoted_tokens": [
+          "NullException",
+          "\u2581resourceCulture",
+          "\u2581\u901a\u8ca9",
+          "\u2581[*]",
+          "stray",
+          "\ue315",
+          "\u2581\u05e9\u05d5\u05dc\u05d9\u05d9\u05dd",
+          "stranger",
+          "\"?>",
+          "undial"
+        ],
+        "suppressed_tokens": [
+          "\u2581together",
+          "Together",
+          "together",
+          "\u2581Together",
+          "\u2581TOGETHER",
+          "\u2581juntos",
+          "\u2581insieme",
+          "\u2581\u00eempreun\u0103",
+          "gether",
+          "\u2581\u0432\u043c\u0435\u0441\u0442\u0435"
+        ],
+        "frac_nonzero": 0.02188
+      }
+    },
+    {
+      "tool": "inspect_feature",
+      "input": {
+        "layer": 0,
+        "feature_idx": 6051
+      },
+      "output": {
+        "layer": 0,
+        "feature_idx": 6051,
+        "label": "periods, spaces, and the number 1",
+        "top_activating_examples": [
+          {
+            "text_snippet": ".\u2581Aryasetiawan,\u2581Phys.\u2581Rev.\u2581B\u2581**52**,\u25814823\u2581(1995).\u2581E.\u2581N.\u2581Foo\u2581and\u2581J.\u2581J.\u2581Hopfield,\u2581Phys.\u2581Rev.\u2581**173**,\u2581635\u2581(1968).\u2581K.\u2581Sturm\u2581and\u2581L.\u2581E.\u2581Oliveira,\u2581Phys.\u2581Rev.\u2581B\u2581**40**,\u25813672\u2581(1989).\u2581N.\u2581W.\u2581Ashcroft\u2581and\u2581N.\u2581D.\u2581",
+            "max_activation": 65.228,
+            "max_token": "."
+          },
+          {
+            "text_snippet": ".\n\nThe\u2581STA\u2581reported\u2581that\u2581there\u2581were\u258110,138\u2581passengers\ndeparting\u2581the\u2581airport\u2581in\u2581January\u25812015\u2581and\u25816,592\u2581passengers\u2581arriving,\u2581making\u2581a\ntotal\u2581of\u258116,730\u2581passengers.\n\nBut\u2581these\u2581figures\u2581were\u2581entirely\u2581bogus.\u2581",
+            "max_activation": 65.228,
+            "max_token": "."
+          },
+          {
+            "text_snippet": ".\n3\nLet\u2581n(s)\u2581=\u25813*s**2\u2581-\u258133*s\u2581-\u258130.\u2581Let\u2581x(z)\u2581=\u2581z**2\u2581-\u258111*z\u2581-\u258110.\u2581Let\u2581o(g)\u2581=\u2581-3*n(g)\u2581+\u25818*x(g).\u2581Let\u2581j\u2581be\u2581o(10).\u2581Solve\u2581-3*d\u2581-\u25812*d\u2581=\u2581-j\u2581for\u2581d.\n4\nLet\u2581y(c)\u2581=\u2581-c**2\u2581+\u258113.\u2581Let\u2581f\u2581be\u2581y(0).\u2581Solve\u2581-5*o\u2581+\u25812\u2581=\u2581-",
+            "max_activation": 65.228,
+            "max_token": "."
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581my\u017felf",
+          "\u2581Efq",
+          "\u2581it\u017felf",
+          "\u2581Monfieur",
+          "\u2581The\u017fe",
+          "\u2581Jefus",
+          "\u2581Majefty",
+          "\u2581\u2015\u2015\u2015\u2015\u2015",
+          "\u2581Hou\u017fe",
+          "\u2581\u017feveral"
+        ],
+        "suppressed_tokens": [
+          ".",
+          ",",
+          "\u2581",
+          "\u2581(",
+          "-",
+          ":",
+          "\u2581in",
+          ";",
+          "/",
+          "("
+        ],
+        "frac_nonzero": 0.05694
+      }
+    },
+    {
+      "tool": "inspect_feature",
+      "input": {
+        "layer": 3,
+        "feature_idx": 10511
+      },
+      "output": {
+        "layer": 3,
+        "feature_idx": 10511,
+        "label": "single quotes",
+        "top_activating_examples": [
+          {
+            "text_snippet": "'s\u2581a\u2581failed\u2581attempt\u2581to\u2581solve\u2581the\u2581problem.\u2581\u2581Let\u2581a\u2581formula\u2581$\\psi(x,\u2581b)$\u2581defines\u2581a\u2581finite\u2581set\u2581with\u2581a\u2581parameter\u2581$b$\u2581from\u2581$\\bar\u2581A$\u2581and\u2581$\\phi\u2581(y,\u2581a)$\u2581defines\u2581a\u2581finite\u2581set\u2581with\u2581a\u2581parameter\u2581$a$\u2581from\u2581$A$\u2581(for\u2581",
+            "max_activation": 93.658,
+            "max_token": "'"
+          },
+          {
+            "text_snippet": "'m\u2581a\u2581Christ-following\u2581husband,\u2581father,\u2581songwriter,\u2581worship\u2581leader\u2581and\u2581St.\u2581Louis\u2581Blues\u2581fan.\nIt's\u2581worth\u2581noting\u2581that,\u2581while\u2581I\u2581am\u2581the\u2581Worship\u2581Arts\u2581Director\u2581at\u2581MSC,\u2581all\u2581the\u2581stuff\u2581found\u2581here\u2581is\u2581me...\u2581just\u2581m",
+            "max_activation": 93.658,
+            "max_token": "'"
+          },
+          {
+            "text_snippet": "'\u2581of\u2581circulating\u2581cells\u2581in\u2581larvae\u2581[@ppat.1003720-Babcock1],\u2581to\u2581active\u2581migration\u2581of\u2581hemocytes\u2581toward\u2581the\u2581wounds\u2581in\u2581pupae.\u2581This\u2581activation\u2581is\u2581lost\u2581in\u2581hemocytes\u2581insensitive\u2581to\u2581ecdysone.\n\n5.\u2581Ecdysone\u2581signa",
+            "max_activation": 93.658,
+            "max_token": "'"
+          }
+        ],
+        "promoted_tokens": [
+          "allenge",
+          "\u2581raccol",
+          "########.",
+          "\u2581artistico",
+          "\u2581traffico",
+          "\u2581'",
+          "\u2581particular",
+          "\u2581ulub",
+          "minecraftforge",
+          "\""
+        ],
+        "suppressed_tokens": [
+          "djangoproject",
+          "ponses",
+          "__':\r",
+          "\u2581utafitiHapana",
+          "SequentialGroup",
+          "tvguidetime",
+          "\u043d\u043e\u0432\u043d\u0438\u0448",
+          "ussis",
+          "\u2581Bohr",
+          "ItemBackground"
+        ],
+        "frac_nonzero": 0.01164
+      }
+    },
+    {
+      "tool": "inspect_feature",
+      "input": {
+        "feature_idx": 2674,
+        "layer": 6
+      },
+      "output": {
+        "layer": 6,
+        "feature_idx": 2674,
+        "label": " political or ideological content, particularly with negative connotations.",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581of\u2581the\u2581liberal\u2581lying\u2581we\u2581get\u2581from\u2581all\u2581directions\u2581in\u2581today\u2019s\u2581politically\u2581correct\u2581[NOT]\u2581world!)\n\nFed\u2581Up\n\nWhat\u2581neither\u2581liberals\u2581nor\u2581Blacks\u2581will\u2581admit:\u2581Slavery\u2581would\u2581have\u2581ended\u2581by\u2581the\u2581beginning\u2581of\u2581the\u258120t",
+            "max_activation": 69.018,
+            "max_token": "\u2581correct"
+          },
+          {
+            "text_snippet": "\u2581of\u2581the\u2581liberal\u2581lying\u2581we\u2581get\u2581from\u2581all\u2581directions\u2581in\u2581today\u2019s\u2581politically\u2581correct\u2581[NOT]\u2581world!)\n\nFed\u2581Up\n\nWhat\u2581neither\u2581liberals\u2581nor\u2581Blacks\u2581will\u2581admit:\u2581Slavery\u2581would\u2581have\u2581ended\u2581by\u2581the\u2581beginning\u2581of\u2581the\u258120t",
+            "max_activation": 69.018,
+            "max_token": "\u2581correct"
+          },
+          {
+            "text_snippet": ",\u2581and\u2581many\u2581unnecessary\u2581words\u2581to\u2581explain\u2581what\u2581I\u2581can\u2581say\u2581in\u2581just\u2581three\u2581\u2013\u2581she\u2019s\u2581a\u2581hypocrite.\u2581She\u2581says:\u2581\u201cI\u2581remember\u2581reading\u2581about\u2581Diane\u2581Abbott\u2019s\u2581decision\u2581to\u2581send\u2581her\u2581son\u2581to\u2581the\u2581\u00a310,000-a-year\u2581City\u2581of\u2581Lond",
+            "max_activation": 57.958,
+            "max_token": "\u2581engineering"
+          }
+        ],
+        "promoted_tokens": [
+          "NUMX",
+          "\u2581AppColors",
+          "\u2581them\u017felves",
+          "\u2581XNUMX",
+          "\u2581it\u017felf",
+          "iastes",
+          "dafx",
+          "\u2581i\u017ft",
+          "};*/",
+          "\u2581neceff"
+        ],
+        "suppressed_tokens": [
+          "\u2581entra\u00eener",
+          ":\u2728",
+          "ContentAsync",
+          "bnf",
+          "\u2581fasse",
+          "TextSpan",
+          "imler",
+          "########.",
+          "\u2581forma\u00e7\u00e3o",
+          "\u0441\u044b\u043b\u043a\u0456"
+        ],
+        "frac_nonzero": 0.01656
+      }
+    },
+    {
+      "tool": "inspect_feature",
+      "input": {
+        "layer": 6,
+        "feature_idx": 6096
+      },
+      "output": {
+        "layer": 6,
+        "feature_idx": 6096,
+        "label": " political parties and affiliations",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581was\u2581elected\u2581to\u2581the\u2581National\u2581Assembly\u2581of\u2581Pakistan\u2581as\u2581a\u2581candidate\u2581of\u2581Pakistan\u2581Peoples\u2581Party\u2581(PPP)\u2581from\u2581Constituency\u2581NA-224\u2581(Badin-cum-Tando\u2581Muhammad\u2581Khan-I)\u2581in\u25812013\u2581Pakistani\u2581general\u2581election.\u2581He\u2581recei",
+            "max_activation": 87.54,
+            "max_token": "\u2581League"
+          },
+          {
+            "text_snippet": "\u2581was\u2581elected\u2581to\u2581the\u2581National\u2581Assembly\u2581of\u2581Pakistan\u2581as\u2581a\u2581candidate\u2581of\u2581Pakistan\u2581Peoples\u2581Party\u2581(PPP)\u2581from\u2581Constituency\u2581NA-224\u2581(Badin-cum-Tando\u2581Muhammad\u2581Khan-I)\u2581in\u25812013\u2581Pakistani\u2581general\u2581election.\u2581He\u2581recei",
+            "max_activation": 87.54,
+            "max_token": "\u2581League"
+          },
+          {
+            "text_snippet": "\u2581rejected\u2581a\u2581suggestion\u2581to\u2581release\u2581the\u2581FBI/DOJ\u2581request\u2581for\u2581the\u2581warrant,\u2581redacted\u2581for\u2581classified\u2581information\u2581and\u2581privacy,\u2581to\u2581show\u2581what\u2581information\u2581was\u2581used\u2581in\u2581the\u2581court\u2581affidavit.\n\nFrom\u2581his\u2581ranch\u2581in\u2581Ari",
+            "max_activation": 78.826,
+            "max_token": "R"
+          }
+        ],
+        "promoted_tokens": [
+          "\u811a\u6ce8\u306e\u4f7f\u3044\u65b9",
+          "RetentionPolicy",
+          "InjectAttribute",
+          "MigrationBuilder",
+          "webElementXpaths",
+          "\u0633\u064a\u0627\u0633\u064a",
+          "FormTagHelper",
+          "Democrats",
+          "__\":\r",
+          "Personendaten"
+        ],
+        "suppressed_tokens": [
+          "tvguidetime",
+          "\u2581Majefty",
+          "\u2581Riau",
+          "\u2581purpo\u017fe",
+          "\u2581un\u017f",
+          "\u2581viewer",
+          "\u2581ju\u017f",
+          "\u2581Efq",
+          "\u2581rai\u017f",
+          "\u2581Di\u017f"
+        ],
+        "frac_nonzero": 0.005869999999999999
+      }
+    },
+    {
+      "tool": "inspect_feature",
+      "input": {
+        "feature_idx": 8099,
+        "layer": 1
+      },
+      "output": {
+        "layer": 1,
+        "feature_idx": 8099,
+        "label": " the word \"together\", sometimes in the context of scientific or collaborative endeavors",
+        "top_activating_examples": [
+          {
+            "text_snippet": "84.ref021]\\].\u2581Either\u2581by\u2581probing\u2581the\u2581inter-molecular\u2581interactions,\u2581deleting\u2581the\u2581MTase\u2581domain,\u2581or\u2581mutating\u2581the\u2581MTase-RdRP\u2581linker,\u2581multiple\u2581*in\u2581vitro*\u2581polymerase\u2581assay-based\u2581studies\u2581together\u2581suggest\u2581that",
+            "max_activation": 36.629,
+            "max_token": "\u2581together"
+          },
+          {
+            "text_snippet": "\u2581together\u2581forever.\u2581But\u2581like\u2581you,\u2581I\u2581think\u2581you\u2581can\u2581control\u2581for\u2581that.\u2581Tell\u2581them\u2581that\u2581that\u2019s\u2581how\u2581some\u2581Mormon\u2019s\u2581look\u2581at\u2581it,\u2581but\u2581others\u2581believe\u2581in\u2581God\u2019s\u2581grace\u2581and\u2581love\u2581and\u2581that\u2581we\u2019ll\u2581be\u2581with\u2581our\u2581loved\u2581ones\u2581",
+            "max_activation": 35.439,
+            "max_token": "\u2581together"
+          },
+          {
+            "text_snippet": "\u2581together\u2581I\u2581started\u2581to\u2581think\u2581not\u2581about\u2581a\u2581cover,\u2581strangely,\u2581but\u2581about\u2581internal\u2581illustrations.\u2581I\u2581love\u2581Kathleen\u2581Jennings\u2019\u2581artwork\u2581and\u2581I\u2581knew\u2581she\u2581had\u2581an\u2581ambition\u2581to\u2581do\u2581endpapers,\u2581so\u2581I\u2581asked\u2581if\u2581she\u2581would\u2581l",
+            "max_activation": 35.439,
+            "max_token": "\u2581together"
+          }
+        ],
+        "promoted_tokens": [
+          "ftagPool",
+          "expandindo",
+          "\u2581\u0635\u0648\u062a\u064a\u0647",
+          "\u2581StringVar",
+          "\u2581Exacts",
+          "\u2581Ene",
+          "\u2581\"..\\..\\",
+          "\u2581{*}",
+          "enumi",
+          "Equal"
+        ],
+        "suppressed_tokens": [
+          "<bos>",
+          "\u2581together",
+          "Koordin",
+          "\u2581\u03b4\u1f72",
+          "esez",
+          "Panamoan",
+          "\u0645\u0635\u0627\u062f\u0631",
+          "together",
+          "\u2581jspb",
+          "\u2581ihop"
+        ],
+        "frac_nonzero": 0.00771
+      }
+    },
+    {
+      "tool": "inspect_feature",
+      "input": {
+        "feature_idx": 13502,
+        "layer": 0
+      },
+      "output": {
+        "layer": 0,
+        "feature_idx": 13502,
+        "label": "text enclosed in single quotes that also contains superscripts",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581simulation\u2581pipeline\u2581fully\u2581accounts\u2581for\u2581the\u2581non-Gaussianity\u2581of\u2581the\u2581lensing\u2581reconstruction\u2581noise,\u2581which\u2581is\u2581significant\u2581and\u2581cannot\u2581be\u2581neglected.\u2581Combining\u2581the\u2581power\u2581spectrum,\u2581PDF,\u2581and\u2581peak\u2581counts\u2581for\u2581Ad",
+            "max_activation": 38.198,
+            "max_token": "'"
+          },
+          {
+            "text_snippet": "\u2581simulation\u2581pipeline\u2581fully\u2581accounts\u2581for\u2581the\u2581non-Gaussianity\u2581of\u2581the\u2581lensing\u2581reconstruction\u2581noise,\u2581which\u2581is\u2581significant\u2581and\u2581cannot\u2581be\u2581neglected.\u2581Combining\u2581the\u2581power\u2581spectrum,\u2581PDF,\u2581and\u2581peak\u2581counts\u2581for\u2581Ad",
+            "max_activation": 38.198,
+            "max_token": "'"
+          },
+          {
+            "text_snippet": "\u2581simulation\u2581pipeline\u2581fully\u2581accounts\u2581for\u2581the\u2581non-Gaussianity\u2581of\u2581the\u2581lensing\u2581reconstruction\u2581noise,\u2581which\u2581is\u2581significant\u2581and\u2581cannot\u2581be\u2581neglected.\u2581Combining\u2581the\u2581power\u2581spectrum,\u2581PDF,\u2581and\u2581peak\u2581counts\u2581for\u2581Ad",
+            "max_activation": 38.198,
+            "max_token": "'"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581my\u017felf",
+          "\u2581Efq",
+          "\u2581it\u017felf",
+          "\u2581Monfieur",
+          "\u2581The\u017fe",
+          "\u2581them\u017felves",
+          "\u2581\u2015\u2015\u2015\u2015\u2015",
+          "\u2581Jefus",
+          "\u2581plea\u017fure",
+          "\u017felf"
+        ],
+        "suppressed_tokens": [
+          "\u2581",
+          "\u2581(",
+          ",",
+          ".",
+          "'",
+          "-",
+          "\u2581'",
+          "<eos>",
+          "\u2581the",
+          "\u2581I"
+        ],
+        "frac_nonzero": 0.03376999999999999
+      }
+    },
+    {
+      "tool": "trace_path_subagent",
+      "input": {
+        "starting_feature_idx": 1704,
+        "objective": "Trace upstream from the negative feature L2:F1704 (the word together) to understand what causes this prediction and why it has a negative direct effect",
+        "max_hops": 4,
+        "starting_pos": 3,
+        "direction": "upstream",
+        "starting_layer": 2
+      },
+      "output": {
+        "discovered_features": [
+          {
+            "layer": 2,
+            "feature_idx": 1704,
+            "pos": 3,
+            "label": "the word \"together\""
+          },
+          {
+            "layer": 0,
+            "feature_idx": 7513,
+            "pos": 3,
+            "label": "the word \"together\""
+          },
+          {
+            "layer": 1,
+            "feature_idx": 6378,
+            "pos": 3,
+            "label": "the word \"member\" in programming code"
+          },
+          {
+            "layer": 1,
+            "feature_idx": 8099,
+            "pos": 3,
+            "label": "the word \"together\", sometimes in scientific or collaborative contexts"
+          },
+          {
+            "type": "embedding",
+            "token": " together",
+            "pos": 3
+          },
+          {
+            "type": "embedding",
+            "token": "<bos>",
+            "pos": 0
+          },
+          {
+            "type": "embedding",
+            "token": "Work",
+            "pos": 2
+          },
+          {
+            "type": "embedding",
+            "token": "'",
+            "pos": 1
+          }
+        ],
+        "discovered_edges": [
+          {
+            "from_layer": null,
+            "from_feature_idx": null,
+            "from_pos": 3,
+            "to_layer": 2,
+            "to_feature_idx": 1704,
+            "to_pos": 3,
+            "weight": 35.5
+          },
+          {
+            "from_layer": 0,
+            "from_feature_idx": 7513,
+            "from_pos": 3,
+            "to_layer": 2,
+            "to_feature_idx": 1704,
+            "to_pos": 3,
+            "weight": -4.625
+          },
+          {
+            "from_layer": 1,
+            "from_feature_idx": 6378,
+            "from_pos": 3,
+            "to_layer": 2,
+            "to_feature_idx": 1704,
+            "to_pos": 3,
+            "weight": -1.3203
+          },
+          {
+            "from_layer": 1,
+            "from_feature_idx": 8099,
+            "from_pos": 3,
+            "to_layer": 2,
+            "to_feature_idx": 1704,
+            "to_pos": 3,
+            "weight": -1.1953
+          },
+          {
+            "from_layer": null,
+            "from_feature_idx": null,
+            "from_pos": 0,
+            "to_layer": 2,
+            "to_feature_idx": 1704,
+            "to_pos": 3,
+            "weight": 1.0469
+          },
+          {
+            "from_layer": null,
+            "from_feature_idx": null,
+            "from_pos": 3,
+            "to_layer": 0,
+            "to_feature_idx": 7513,
+            "to_pos": 3,
+            "weight": 41.5
+          },
+          {
+            "from_layer": null,
+            "from_feature_idx": null,
+            "from_pos": 0,
+            "to_layer": 0,
+            "to_feature_idx": 7513,
+            "to_pos": 3,
+            "weight": 1.5547
+          },
+          {
+            "from_layer": null,
+            "from_feature_idx": null,
+            "from_pos": 2,
+            "to_layer": 0,
+            "to_feature_idx": 7513,
+            "to_pos": 3,
+            "weight": 0.9609
+          },
+          {
+            "from_layer": null,
+            "from_feature_idx": null,
+            "from_pos": 1,
+            "to_layer": 0,
+            "to_feature_idx": 7513,
+            "to_pos": 3,
+            "weight": 0.1514
+          },
+          {
+            "from_layer": null,
+            "from_feature_idx": null,
+            "from_pos": 3,
+            "to_layer": 1,
+            "to_feature_idx": 6378,
+            "to_pos": 3,
+            "weight": 25.125
+          },
+          {
+            "from_layer": 0,
+            "from_feature_idx": 7513,
+            "from_pos": 3,
+            "to_layer": 1,
+            "to_feature_idx": 6378,
+            "to_pos": 3,
+            "weight": -1.875
+          },
+          {
+            "from_layer": null,
+            "from_feature_idx": null,
+            "from_pos": 2,
+            "to_layer": 1,
+            "to_feature_idx": 6378,
+            "to_pos": 3,
+            "weight": -1.1484
+          },
+          {
+            "from_layer": null,
+            "from_feature_idx": null,
+            "from_pos": 0,
+            "to_layer": 1,
+            "to_feature_idx": 6378,
+            "to_pos": 3,
+            "weight": -0.875
+          },
+          {
+            "from_layer": 0,
+            "from_feature_idx": 9747,
+            "from_pos": 3,
+            "to_layer": 1,
+            "to_feature_idx": 6378,
+            "to_pos": 3,
+            "weight": 0.2275
+          },
+          {
+            "from_layer": null,
+            "from_feature_idx": null,
+            "from_pos": 3,
+            "to_layer": 1,
+            "to_feature_idx": 8099,
+            "to_pos": 3,
+            "weight": 22.625
+          },
+          {
+            "from_layer": 0,
+            "from_feature_idx": 7513,
+            "from_pos": 3,
+            "to_layer": 1,
+            "to_feature_idx": 8099,
+            "to_pos": 3,
+            "weight": -1.5859
+          },
+          {
+            "from_layer": 0,
+            "from_feature_idx": 2573,
+            "from_pos": 3,
+            "to_layer": 1,
+            "to_feature_idx": 8099,
+            "to_pos": 3,
+            "weight": 0.4414
+          },
+          {
+            "from_layer": 0,
+            "from_feature_idx": 3117,
+            "from_pos": 3,
+            "to_layer": 1,
+            "to_feature_idx": 8099,
+            "to_pos": 3,
+            "weight": 0.332
+          },
+          {
+            "from_layer": null,
+            "from_feature_idx": null,
+            "from_pos": 2,
+            "to_layer": 1,
+            "to_feature_idx": 8099,
+            "to_pos": 3,
+            "weight": -0.2949
+          }
+        ],
+        "explanation": "L2:F1704 (layer 2, detects the word \\\"together\\\") receives a strong positive drive from the raw token embedding \\\" together\\\" but is suppressed by three upstream features. The dominant suppressor is L0:F7513, an early\u2011layer detector of the same token, which contributes a large negative weight (\u20114.6) despite itself being strongly excited by the embedding. Additional negative influence comes from L1:F6378 (a code\u2011related \\\"member\\\" detector) and L1:F8099 (a context\u2011specific \\\"together\\\" detector), both of which also receive excitation from the same embedding and inherit a negative connection from L0:F7513. Thus the negative direct effect on L2:F1704 stems from early\u2011layer patterns that treat this occurrence of \\\"together\\\" as a context where the later\u2011layer feature should be dampened, likely because the token appears in contexts (e.g., statistical co\u2011occurrence statements) where the model predicts a different continuation.",
+        "trace_log": [
+          {
+            "tool": "inspect_feature",
+            "input": {
+              "feature_idx": 1704,
+              "layer": 2
+            },
+            "output": {
+              "layer": 2,
+              "feature_idx": 1704,
+              "label": "the word \"together.\"",
+              "top_activating_examples": [
+                {
+                  "text_snippet": "\u2581heading\u2581toward\u2581full\u2581implementation,\u2581and\u2581employers\u2581everywhere\u2581are\u2581screaming\u2581for\u2581an\u2581end\u2581to\u2581runaway\u2581healthcare\u2581spending.\u2581Payers\u2581are\u2581looking\u2581harder\u2581than\u2581ever\u2581to\u2581find\u2581ways\u2581to\u2581cut\u2581out\u2581waste\u2581in\u2581the\u2581system.\u2581",
+                  "max_activation": 53.228,
+                  "max_token": "\u2581together"
+                },
+                {
+                  "text_snippet": "\n\n\u201cSUSPENDED\u2581IN\u2581DUSK\u2581offers\u2581a\u2581delicious\u2581assortment\u2581of\u2581chills,\u2581frights,\u2581shocks\u2581and\u2581very\u2581dark\u2581delights!\u201d\u2581~\u2581Jonathan\u2581Maberry,\u2581Bram\u2581Stoker\u2581Award\u2581winner\u2581and\u2581New\u2581York\u2581Times\u2581bestselling\u2581author\u2581of\u2581Fall\u2581of\u2581Nig",
+                  "max_activation": 52.739,
+                  "max_token": "\u2581together"
+                },
+                {
+                  "text_snippet": "\u2581like\u2581that,\u2581they\u2581start\u2581talking\u2581about\u2581\u201cThe\u2581Shot\u201d.\u2581So\u2581it\u2019s\u2581a\u2581great\u2581moment\u2581and\u2581I\u2019m\u2581glad\u2581it\u2581went\u2581in,\u2581but\u2581wasn\u2019t\u2581just\u2581something\u2581for\u2581me.\n\nWe\u2581just\u2581had\u2581our\u258125\u2581year\u2581championship\u2581reunion.\u2581And\u2581we\u2581all\u2581got\u2581togethe",
+                  "max_activation": 52.385,
+                  "max_token": "\u2581together"
+                }
+              ],
+              "promoted_tokens": [
+                "\u2581general",
+                "intre",
+                "libft",
+                "occhi",
+                "\u09a4\u09c7",
+                "lown",
+                "\u2581top",
+                "getMenuInflater",
+                "olah",
+                "\u2581obvious"
+              ],
+              "suppressed_tokens": [
+                "\u2581together",
+                "together",
+                "\u2581Together",
+                "Together",
+                "\u2581TOGETHER",
+                "\u2581\u00eempreun\u0103",
+                "\u2581juntos",
+                "\u2581\u0432\u043c\u0435\u0441\u0442\u0435",
+                "gether",
+                "\u2581insieme"
+              ],
+              "frac_nonzero": 0.01369
+            }
+          },
+          {
+            "tool": "get_upstream_features",
+            "input": {
+              "feature_idx": 1704,
+              "k": 5,
+              "layer": 2,
+              "pos": 3
+            },
+            "output": [
+              {
+                "type": "embedding",
+                "token": " together",
+                "pos": 3,
+                "edge_weight": 35.5
+              },
+              {
+                "type": "feature",
+                "layer": 0,
+                "feature_idx": 7513,
+                "pos": 3,
+                "edge_weight": -4.625
+              },
+              {
+                "type": "feature",
+                "layer": 1,
+                "feature_idx": 6378,
+                "pos": 3,
+                "edge_weight": -1.3203
+              },
+              {
+                "type": "feature",
+                "layer": 1,
+                "feature_idx": 8099,
+                "pos": 3,
+                "edge_weight": -1.1953
+              },
+              {
+                "type": "embedding",
+                "token": "<bos>",
+                "pos": 0,
+                "edge_weight": 1.0469
+              }
+            ]
+          },
+          {
+            "tool": "inspect_feature",
+            "input": {
+              "feature_idx": 7513,
+              "layer": 0
+            },
+            "output": {
+              "layer": 0,
+              "feature_idx": 7513,
+              "label": "the word \"together\"",
+              "top_activating_examples": [
+                {
+                  "text_snippet": "\u2581racial\u2581makeup\u2581of\u2581the\u2581town\u2581was\u258197.03%\u2581White,\u25811.62%\u2581Native\u2581American,\u25810.13%\u2581Asian,\u25810.13%\u2581from\u2581other\u2581races,\u2581and\u25811.08%\u2581from\u2581two\u2581or\u2581more\u2581races.\u2581Hispanic\u2581or\u2581Latino\u2581of\u2581any\u2581race\u2581were\u25810.40%\u2581of\u2581the\u2581population.\n",
+                  "max_activation": 83.296,
+                  "max_token": "\u2581together"
+                },
+                {
+                  "text_snippet": ",\u2581alleging\u2581wilful\u2581desertion\u2581and\u2581abandonment,\u2581filed\u2581against\u2581Elizabeth\u2581Smith\u2581Pollard,\u2581the\u2581defendant.\u2581\u2581The\u2581bill\u2581was\u2581dismissed\u2581because\u2581it\u2581was\u2581shown\u2581that\u2581the\u2581defendant\u2581had\u2581been\u2581adjudged\u2581insane\u2581subsequent\u2581t",
+                  "max_activation": 83.257,
+                  "max_token": "\u2581together"
+                },
+                {
+                  "text_snippet": "\u2581painful\u2581symptoms\u2581commonly\u2581occur\u2581together.\u2581As\u2581both\u2581conditions\u2581are\u2581highly\u2581prevalent\u2581in\u2581the\u2581general\u2581population,\u2581their\u2581frequent\u2581co-occurrence\u2581might\u2581be\u2581due\u2581to\u2581mere\u2581statistical\u2581coincidence.^[@ref45],[@ref4",
+                  "max_activation": 82.688,
+                  "max_token": "\u2581together"
+                }
+              ],
+              "promoted_tokens": [
+                "\u2581",
+                "-",
+                "\u2581(",
+                "\u2581M",
+                "\u2581\u2581",
+                "\u2026",
+                "\u2581My",
+                "\t",
+                "...",
+                "\u2581B"
+              ],
+              "suppressed_tokens": [
+                "\u2581together",
+                "together",
+                "\u2581Together",
+                "\u2581\u00eempreun\u0103",
+                "Together",
+                "\u2581juntos",
+                "gether",
+                "\u2581TOGETHER",
+                "\u2581insieme",
+                "\u2581\u0432\u043c\u0435\u0441\u0442\u0435"
+              ],
+              "frac_nonzero": 0.007019999999999999
+            }
+          },
+          {
+            "tool": "get_upstream_features",
+            "input": {
+              "feature_idx": 7513,
+              "k": 5,
+              "layer": 0,
+              "pos": 3
+            },
+            "output": [
+              {
+                "type": "embedding",
+                "token": " together",
+                "pos": 3,
+                "edge_weight": 41.5
+              },
+              {
+                "type": "embedding",
+                "token": "<bos>",
+                "pos": 0,
+                "edge_weight": 1.5547
+              },
+              {
+                "type": "embedding",
+                "token": "Work",
+                "pos": 2,
+                "edge_weight": 0.9609
+              },
+              {
+                "type": "embedding",
+                "token": "'",
+                "pos": 1,
+                "edge_weight": 0.1514
+              },
+              {
+                "type": "feature",
+                "layer": 0,
+                "feature_idx": 1124,
+                "pos": 1,
+                "edge_weight": 0.0
+              }
+            ]
+          },
+          {
+            "tool": "inspect_feature",
+            "input": {
+              "feature_idx": 6378,
+              "layer": 1
+            },
+            "output": {
+              "layer": 1,
+              "feature_idx": 6378,
+              "label": "the word \"member\" in the context of programming code",
+              "top_activating_examples": [
+                {
+                  "text_snippet": "\u2581memberExpression\u2581=\u2581parse('foo.bar;').expression;\n\u2581\u2581\u2581\u2581const\u2581memberExpressionComputed1\u2581=\u2581parse('foo[\"bar\"];').expression;\n\u2581\u2581\u2581\u2581const\u2581memberExpressionComputed2\u2581=\u2581parse('foo[\\'bar\\'];').expression;\n\u2581\u2581\u2581\u2581co",
+                  "max_activation": 41.304,
+                  "max_token": "\u2581member"
+                },
+                {
+                  "text_snippet": "\u2581memberExpression\u2581=\u2581parse('foo.bar;').expression;\n\u2581\u2581\u2581\u2581const\u2581memberExpressionComputed1\u2581=\u2581parse('foo[\"bar\"];').expression;\n\u2581\u2581\u2581\u2581const\u2581memberExpressionComputed2\u2581=\u2581parse('foo[\\'bar\\'];').expression;\n\u2581\u2581\u2581\u2581co",
+                  "max_activation": 41.304,
+                  "max_token": "\u2581member"
+                },
+                {
+                  "text_snippet": "('bar');\n\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581});\n\n\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581it('should\u2581return\u2581the\u2581correct\u2581info\u2581for\u2581a\u2581MemberExpression',\u2581()\u2581=>\u2581{\n\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581const\u2581info\u2581=\u2581astNode.getInfo(memberExpression);\n\n\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581expect(info).toBeObject();\n\n\u2581",
+                  "max_activation": 41.224,
+                  "max_token": "\u2581Member"
+                }
+              ],
+              "promoted_tokens": [
+                "\u2581BoxFit",
+                "optera",
+                "opter",
+                "\u2581qu\u00e6",
+                "Geplaatst",
+                "endpush",
+                "ofType",
+                "onViewCreated",
+                "\u2581purpo\u017fe",
+                "afficheront"
+              ],
+              "suppressed_tokens": [
+                "\u2581together",
+                "Member",
+                "together",
+                "member",
+                "\u2581Member",
+                "\u2581member",
+                "\u2581Together",
+                "Together",
+                "\u2581MEMBER",
+                "ErrUnexpectedEOF"
+              ],
+              "frac_nonzero": 0.0025
+            }
+          },
+          {
+            "tool": "inspect_feature",
+            "input": {
+              "feature_idx": 8099,
+              "layer": 1
+            },
+            "output": {
+              "layer": 1,
+              "feature_idx": 8099,
+              "label": " the word \"together\", sometimes in the context of scientific or collaborative endeavors",
+              "top_activating_examples": [
+                {
+                  "text_snippet": "84.ref021]\\].\u2581Either\u2581by\u2581probing\u2581the\u2581inter-molecular\u2581interactions,\u2581deleting\u2581the\u2581MTase\u2581domain,\u2581or\u2581mutating\u2581the\u2581MTase-RdRP\u2581linker,\u2581multiple\u2581*in\u2581vitro*\u2581polymerase\u2581assay-based\u2581studies\u2581together\u2581suggest\u2581that",
+                  "max_activation": 36.629,
+                  "max_token": "\u2581together"
+                },
+                {
+                  "text_snippet": "\u2581together\u2581forever.\u2581But\u2581like\u2581you,\u2581I\u2581think\u2581you\u2581can\u2581control\u2581for\u2581that.\u2581Tell\u2581them\u2581that\u2581that\u2019s\u2581how\u2581some\u2581Mormon\u2019s\u2581look\u2581at\u2581it,\u2581but\u2581others\u2581believe\u2581in\u2581God\u2019s\u2581grace\u2581and\u2581love\u2581and\u2581that\u2581we\u2019ll\u2581be\u2581with\u2581our\u2581loved\u2581ones\u2581",
+                  "max_activation": 35.439,
+                  "max_token": "\u2581together"
+                },
+                {
+                  "text_snippet": "\u2581together\u2581I\u2581started\u2581to\u2581think\u2581not\u2581about\u2581a\u2581cover,\u2581strangely,\u2581but\u2581about\u2581internal\u2581illustrations.\u2581I\u2581love\u2581Kathleen\u2581Jennings\u2019\u2581artwork\u2581and\u2581I\u2581knew\u2581she\u2581had\u2581an\u2581ambition\u2581to\u2581do\u2581endpapers,\u2581so\u2581I\u2581asked\u2581if\u2581she\u2581would\u2581l",
+                  "max_activation": 35.439,
+                  "max_token": "\u2581together"
+                }
+              ],
+              "promoted_tokens": [
+                "ftagPool",
+                "expandindo",
+                "\u2581\u0635\u0648\u062a\u064a\u0647",
+                "\u2581StringVar",
+                "\u2581Exacts",
+                "\u2581Ene",
+                "\u2581\"..\\..\\",
+                "\u2581{*}",
+                "enumi",
+                "Equal"
+              ],
+              "suppressed_tokens": [
+                "<bos>",
+                "\u2581together",
+                "Koordin",
+                "\u2581\u03b4\u1f72",
+                "esez",
+                "Panamoan",
+                "\u0645\u0635\u0627\u062f\u0631",
+                "together",
+                "\u2581jspb",
+                "\u2581ihop"
+              ],
+              "frac_nonzero": 0.00771
+            }
+          },
+          {
+            "tool": "get_upstream_features",
+            "input": {
+              "feature_idx": 7513,
+              "k": 5,
+              "layer": 0,
+              "pos": 3
+            },
+            "output": [
+              {
+                "type": "embedding",
+                "token": " together",
+                "pos": 3,
+                "edge_weight": 41.5
+              },
+              {
+                "type": "embedding",
+                "token": "<bos>",
+                "pos": 0,
+                "edge_weight": 1.5547
+              },
+              {
+                "type": "embedding",
+                "token": "Work",
+                "pos": 2,
+                "edge_weight": 0.9609
+              },
+              {
+                "type": "embedding",
+                "token": "'",
+                "pos": 1,
+                "edge_weight": 0.1514
+              },
+              {
+                "type": "feature",
+                "layer": 0,
+                "feature_idx": 1124,
+                "pos": 1,
+                "edge_weight": 0.0
+              }
+            ]
+          },
+          {
+            "tool": "get_upstream_features",
+            "input": {
+              "feature_idx": 8099,
+              "k": 5,
+              "layer": 1,
+              "pos": 3
+            },
+            "output": [
+              {
+                "type": "embedding",
+                "token": " together",
+                "pos": 3,
+                "edge_weight": 22.625
+              },
+              {
+                "type": "feature",
+                "layer": 0,
+                "feature_idx": 7513,
+                "pos": 3,
+                "edge_weight": -1.5859
+              },
+              {
+                "type": "feature",
+                "layer": 0,
+                "feature_idx": 2573,
+                "pos": 3,
+                "edge_weight": 0.4414
+              },
+              {
+                "type": "feature",
+                "layer": 0,
+                "feature_idx": 3117,
+                "pos": 3,
+                "edge_weight": 0.332
+              },
+              {
+                "type": "embedding",
+                "token": "Work",
+                "pos": 2,
+                "edge_weight": -0.2949
+              }
+            ]
+          },
+          {
+            "tool": "get_upstream_features",
+            "input": {
+              "feature_idx": 6378,
+              "k": 5,
+              "layer": 1,
+              "pos": 3
+            },
+            "output": [
+              {
+                "type": "embedding",
+                "token": " together",
+                "pos": 3,
+                "edge_weight": 25.125
+              },
+              {
+                "type": "feature",
+                "layer": 0,
+                "feature_idx": 7513,
+                "pos": 3,
+                "edge_weight": -1.875
+              },
+              {
+                "type": "embedding",
+                "token": "Work",
+                "pos": 2,
+                "edge_weight": -1.1484
+              },
+              {
+                "type": "embedding",
+                "token": "<bos>",
+                "pos": 0,
+                "edge_weight": -0.875
+              },
+              {
+                "type": "feature",
+                "layer": 0,
+                "feature_idx": 9747,
+                "pos": 3,
+                "edge_weight": 0.2275
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "model": "openai/gpt-oss-120b",
+          "label": "SA-1",
+          "objective": "Trace upstream from the negative feature L2:F1704 (the word together) to understand what causes this prediction and why it has a negative direct effect",
+          "input_tokens": 42638,
+          "output_tokens": 6340,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 64
+        }
+      },
+      "label": "SA-1"
+    },
+    {
+      "tool": "trace_path_subagent",
+      "input": {
+        "max_hops": 4,
+        "objective": "Trace upstream from positive feature L0:F11154 (the word are) to understand what causes this prediction",
+        "starting_feature_idx": 11154,
+        "starting_layer": 0,
+        "direction": "upstream",
+        "starting_pos": 10
+      },
+      "output": {
+        "discovered_features": [
+          {
+            "layer": 0,
+            "feature_idx": 11154,
+            "pos": 10,
+            "label": "the word \"are\"",
+            "frac_nonzero": 0.02939
+          }
+        ],
+        "discovered_edges": [
+          {
+            "from_layer": null,
+            "from_feature_idx": null,
+            "from_pos": 10,
+            "to_layer": 0,
+            "to_feature_idx": 11154,
+            "to_pos": 10,
+            "weight": 38,
+            "from_type": "embedding",
+            "from_token": " are"
+          }
+        ],
+        "explanation": "The L0 feature F11154 (detecting the word \\\"are\\\") is almost entirely driven by the raw input embedding of the token \\\" are\\\" at position 10, with an edge weight of 38.0. Minor contributions come from surrounding token embeddings (<2), but no deeper transformer features are involved, confirming that this prediction is directly attributable to the token itself rather than higher-level contextual processing.",
+        "trace_log": [
+          {
+            "tool": "inspect_feature",
+            "input": {
+              "feature_idx": 11154,
+              "layer": 0
+            },
+            "output": {
+              "layer": 0,
+              "feature_idx": 11154,
+              "label": " the word \"are\"",
+              "top_activating_examples": [
+                {
+                  "text_snippet": "\u2581translocation\u2581([@bib0400]).\u2581Among\u2581PRRSV\u2581strains,\u2581there\u2581are\u2581variable\u2581effects\u2581on\u2581the\u2581IFN-activated\u2581JAK-STAT\u2581signaling.\u2581In\u2581MARC-145\u2581cells,\u2581PRRSV\u2581strains\u2581VR-2385,\u2581VR-2332,\u2581NVSL97-7895,\u2581and\u2581Lelystad,\u2581but\u2581",
+                  "max_activation": 62.658,
+                  "max_token": "\u2581are"
+                },
+                {
+                  "text_snippet": "\u2581do\u2581as\u2581there\u2581api\u2581are\u2581clearly\u2581public.\u2581Anyone\u2581got\u2581some\u2581advise?\u2581It\u2581would\u2581really\u2581help.\n\nA:\n\nI\u2581think\u2581the\u2581public\u2581apis\u2581you\u2581are\u2581mentioning\u2581about\u2581are\u2581those\u2581in\u2581CLLocationManagerDelegate.\u2581If\u2581it\u2581is\u2581the\u2581case,\u2581take",
+                  "max_activation": 62.627,
+                  "max_token": "\u2581are"
+                },
+                {
+                  "text_snippet": "\u2581operators.\u2581Due\u2581to\u2581the\u2581presence\u2581of\u2581superconducting\u2581leads\u2581there\u2581are\u2581both\u2581normal\u2581(a),\u2581(b)\u2581and\u2581anomalous\u2581(c),\u2581(d)\u2581tunneling\u2581lines.](Diagrams-3.pdf\u2581\"fig:\"){width=\".2\\textwidth\"}\u2581![\\[fig:diagrams\\]Diagrams",
+                  "max_activation": 62.385,
+                  "max_token": "\u2581are"
+                }
+              ],
+              "promoted_tokens": [
+                "1",
+                "i",
+                "\n\n",
+                "2",
+                ".",
+                "\n",
+                "(",
+                "y",
+                "'",
+                "en"
+              ],
+              "suppressed_tokens": [
+                "\u2581are",
+                "BibitemShut",
+                "CloseOperation",
+                "\u2581them\u017felves",
+                "\u2581\u017find",
+                "\u2581ARE",
+                "\u017felves",
+                "are",
+                "\u2581Are",
+                "bibfield"
+              ],
+              "frac_nonzero": 0.02939
+            }
+          },
+          {
+            "tool": "get_upstream_features",
+            "input": {
+              "feature_idx": 11154,
+              "k": 5,
+              "layer": 0,
+              "pos": 10
+            },
+            "output": [
+              {
+                "type": "embedding",
+                "token": " are",
+                "pos": 10,
+                "edge_weight": 38.0
+              },
+              {
+                "type": "embedding",
+                "token": "<bos>",
+                "pos": 0,
+                "edge_weight": 2.9375
+              },
+              {
+                "type": "embedding",
+                "token": " liberals",
+                "pos": 9,
+                "edge_weight": 1.8125
+              },
+              {
+                "type": "embedding",
+                "token": " The",
+                "pos": 8,
+                "edge_weight": 0.3652
+              },
+              {
+                "type": "embedding",
+                "token": "'?",
+                "pos": 4,
+                "edge_weight": 0.1836
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "model": "openai/gpt-oss-120b",
+          "label": "SA-2",
+          "objective": "Trace upstream from positive feature L0:F11154 (the word are) to understand what causes this prediction",
+          "input_tokens": 6626,
+          "output_tokens": 696,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        }
+      },
+      "label": "SA-2"
+    },
+    {
+      "tool": "trace_path_subagent",
+      "input": {
+        "direction": "upstream",
+        "starting_layer": 0,
+        "starting_pos": 6,
+        "max_hops": 4,
+        "starting_feature_idx": 7696,
+        "objective": "Trace upstream from positive feature L0:F7696 (the word on) to understand what causes this prediction"
+      },
+      "output": {
+        "discovered_features": [
+          {
+            "layer": 0,
+            "feature_idx": 7696,
+            "pos": 6,
+            "label": "the word \"on\"",
+            "frac_nonzero": 0.01337
+          }
+        ],
+        "discovered_edges": [
+          {
+            "from_layer": null,
+            "from_feature_idx": null,
+            "from_pos": 6,
+            "to_layer": 0,
+            "to_feature_idx": 7696,
+            "to_pos": 6,
+            "weight": 37,
+            "from_type": "embedding",
+            "token": " on"
+          },
+          {
+            "from_layer": null,
+            "from_feature_idx": null,
+            "from_pos": 0,
+            "to_layer": 0,
+            "to_feature_idx": 7696,
+            "to_pos": 6,
+            "weight": 0.8125,
+            "from_type": "embedding",
+            "token": "<bos>"
+          },
+          {
+            "from_layer": null,
+            "from_feature_idx": null,
+            "from_pos": 5,
+            "to_layer": 0,
+            "to_feature_idx": 7696,
+            "to_pos": 6,
+            "weight": 0.4375,
+            "from_type": "embedding",
+            "token": " Dream"
+          },
+          {
+            "from_layer": null,
+            "from_feature_idx": null,
+            "from_pos": 2,
+            "to_layer": 0,
+            "to_feature_idx": 7696,
+            "to_pos": 6,
+            "weight": -0.1875,
+            "from_type": "embedding",
+            "token": "Work"
+          },
+          {
+            "from_layer": null,
+            "from_feature_idx": null,
+            "from_pos": 4,
+            "to_layer": 0,
+            "to_feature_idx": 7696,
+            "to_pos": 6,
+            "weight": -0.1621,
+            "from_type": "embedding",
+            "token": "'?"
+          }
+        ],
+        "explanation": "Feature L0:F7696 at position 6 detects the token 'on' (label: the word \"on\"). Its activation is driven almost entirely by the raw embedding of the token ' on' at the same position (edge weight 37.0), with minor contributions from the BOS token, the preceding token 'Dream', and small inhibitory influences from 'Work' and \"'?\". Since this is a layer\u20110 embedding feature, the upstream signal ends at the input token embeddings, confirming that the prediction is directly based on the presence of the word 'on' in the prompt.",
+        "trace_log": [
+          {
+            "tool": "inspect_feature",
+            "input": {
+              "feature_idx": 7696,
+              "layer": 0
+            },
+            "output": {
+              "layer": 0,
+              "feature_idx": 7696,
+              "label": "the word \"on\"",
+              "top_activating_examples": [
+                {
+                  "text_snippet": "\u2581based\u2581on\u2581those\u2581created\u2581by\u2581N.\u2581J.\u2581[@R24],\u2581with\u2581some\u2581modifications\u2581for\u2581suitability\u2581across\u2581all\u2581species.\u2581Species\u2581were\u2581coded\u2581according\u2581to\u2581animal\u2581or\u2581production\u2581type\u2581(see\u2581online\u2581supplementary\u2581Appendix\u25811).\u2581Th",
+                  "max_activation": 56.054,
+                  "max_token": "\u2581on"
+                },
+                {
+                  "text_snippet": "\u2581based\u2581on\u2581the\u2581temperature-dependence\u2581of\u2581the\u2581superconducting\u2581gap\u2581as\u2581well\u2581as\u2581the\u2581superconducting\u2581proximity\u2581effect.\n\nFinally,\u2581we\u2581comment\u2581on\u2581potential\u2581experimental\u2581realizations\u2581of\u2581our\u2581proposal.\u2581For\u2581superc",
+                  "max_activation": 56.054,
+                  "max_token": "\u2581on"
+                },
+                {
+                  "text_snippet": "\u2581based\u2581on\u2581particle\u2581methods\u2581[@douc:moulines:2014;\u2581@kantas2015particle].\u2581Following\u2581this\u2581line\u2581of\u2581work,\u2581we\u2581propose\u2581a\u2581new\u2581method\u2581for\u2581smoothing\u2581in\u2581general\u2581state\u2581space\u2581models.\u2581Unlike\u2581existing\u2581methods,\u2581the\u2581pr",
+                  "max_activation": 56.054,
+                  "max_token": "\u2581on"
+                }
+              ],
+              "promoted_tokens": [
+                "\u2581behalf",
+                "\u2581Monfieur",
+                "\u2581demurrer",
+                "\u2581Shakspeare",
+                "\u2581Acon",
+                "bewerken",
+                "WebElementEntity",
+                "\u2581mijne",
+                "(",
+                "\u2581y\u00fczde"
+              ],
+              "suppressed_tokens": [
+                "\u2581on",
+                "\u2581in",
+                "onthe",
+                "\u2581\u0639\u0644\u0649",
+                "\u2581auf",
+                "\u2581at",
+                "\u2581\u092a\u0930",
+                "OnThe",
+                "\u2581\u043d\u0430",
+                "\u2581tr\u00ean"
+              ],
+              "frac_nonzero": 0.01337
+            }
+          },
+          {
+            "tool": "get_upstream_features",
+            "input": {
+              "feature_idx": 7696,
+              "k": 5,
+              "layer": 0,
+              "pos": 6
+            },
+            "output": [
+              {
+                "type": "embedding",
+                "token": " on",
+                "pos": 6,
+                "edge_weight": 37.0
+              },
+              {
+                "type": "embedding",
+                "token": "<bos>",
+                "pos": 0,
+                "edge_weight": 0.8125
+              },
+              {
+                "type": "embedding",
+                "token": " Dream",
+                "pos": 5,
+                "edge_weight": 0.4375
+              },
+              {
+                "type": "embedding",
+                "token": "Work",
+                "pos": 2,
+                "edge_weight": -0.1875
+              },
+              {
+                "type": "embedding",
+                "token": "'?",
+                "pos": 4,
+                "edge_weight": -0.1621
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "model": "openai/gpt-oss-120b",
+          "label": "SA-3",
+          "objective": "Trace upstream from positive feature L0:F7696 (the word on) to understand what causes this prediction",
+          "input_tokens": 6694,
+          "output_tokens": 1150,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        }
+      },
+      "label": "SA-3"
+    },
+    {
+      "tool": "trace_path_subagent",
+      "input": {
+        "max_hops": 4,
+        "objective": "Trace upstream from L3:F7301 (instances of groups assembling) to understand what causes this prediction and why it has a negative direct effect",
+        "starting_feature_idx": 7301,
+        "starting_layer": 3,
+        "direction": "upstream",
+        "starting_pos": 3
+      },
+      "output": {
+        "warning": "Subagent ended without calling report_findings",
+        "text": "{\n  \"discovered_features\": [\n    {\n      \"layer\": 3,\n      \"feature_idx\": 7301,\n      \"pos\": 3,\n      \"label\": \"instances of groups of people assembling\"\n    },\n    {\n      \"layer\": 0,\n      \"feature_idx\": 7513,\n      \"pos\": 3,\n      \"label\": \"the word \\\"together\\\"\"\n    },\n    {\n      \"layer\": 2,\n      \"feature_idx\": 1704,\n      \"pos\": 3,\n      \"label\": \"the word \\\"together.\\\"\"\n    },\n    {\n      \"layer\": 1,\n      \"feature_idx\": 6378,\n      \"pos\": 3,\n      \"label\": \"the word \\\"member\\\" in the context of programming code\"\n    },\n    {\n      \"layer\": 1,\n      \"feature_idx\": 8099,\n      \"pos\": 3,\n      \"label\": \"the word \\\"together\\\", sometimes in the context of scientific or collaborative endeavors\"\n    }\n  ],\n  \"discovered_edges\": [\n    {\n      \"from_layer\": null,\n      \"from_feature_idx\": null,\n      \"from_pos\": 3,\n      \"to_layer\": 3,\n      \"to_feature_idx\": 7301,\n      \"to_pos\": 3,\n      \"weight\": 26.75,\n      \"type\": \"embedding\",\n      \"token\": \" together\"\n    },\n    {\n      \"from_layer\": 0,\n      \"from_feature_idx\": 7513,\n      \"from_pos\": 3,\n      \"to_layer\": 3,\n      \"to_feature_idx\": 7301,\n      \"to_pos\": 3,\n      \"weight\": -2.3281,\n      \"type\": \"feature\"\n    },\n    {\n      \"from_layer\": 2,\n      \"from_feature_idx\": 1704,\n      \"from_pos\": 3,\n      \"to_layer\": 3,\n      \"to_feature_idx\": 7301,\n      \"to_pos\": 3,\n      \"weight\": -1.5547,\n      \"type\": \"feature\"\n    },\n    {\n      \"from_layer\": null,\n      \"from_feature_idx\": null,\n      \"from_pos\": 2,\n      \"to_layer\": 3,\n      \"to_feature_idx\": 7301,\n      \"to_pos\": 3,\n      \"weight\": -1.5234,\n      \"type\": \"embedding\",\n      \"token\": \"Work\"\n    },\n    {\n      \"from_layer\": 1,\n      \"from_feature_idx\": 6378,\n      \"from_pos\": 3,\n      \"to_layer\": 3,\n      \"to_feature_idx\": 7301,\n      \"to_pos\": 3,\n      \"weight\": -1.2812,\n      \"type\": \"feature\"\n    },\n    {\n      \"from_layer\": null,\n      \"from_feature_idx\": null,\n      \"from_pos\": 3,\n      \"to_layer\": 0,\n      \"to_feature_idx\": 7513,\n      \"to_pos\": 3,\n      \"weight\": 41.5,\n      \"type\": \"embedding\",\n      \"token\": \" together\"\n    },\n    {\n      \"from_layer\": null,\n      \"from_feature_idx\": null,\n      \"from_pos\": 0,\n      \"to_layer\": 0,\n      \"to_feature_idx\": 7513,\n      \"to_pos\": 3,\n      \"weight\": 1.5547,\n      \"type\": \"embedding\",\n      \"token\": \"<bos>\"\n    },\n    {\n      \"from_layer\": null,\n      \"from_feature_idx\": null,\n      \"from_pos\": 2,\n      \"to_layer\": 0,\n      \"to_feature_idx\": 7513,\n      \"to_pos\": 3,\n      \"weight\": 0.9609,\n      \"type\": \"embedding\",\n      \"token\": \"Work\"\n    },\n    {\n      \"from_layer\": null,\n      \"from_feature_idx\": null,\n      \"from_pos\": 1,\n      \"to_layer\": 0,\n      \"to_feature_idx\": 7513,\n      \"to_pos\": 3,\n      \"weight\": 0.1514,\n      \"type\": \"embedding\",\n      \"token\": \"'\"\n    },\n    {\n      \"from_layer\": null,\n      \"from_feature_idx\": null,\n      \"from_pos\": 3,\n      \"to_layer\": 2,\n      \"to_feature_idx\": 1704,\n      \"to_pos\": 3,\n      \"weight\": 35.5,\n      \"type\": \"embedding\",\n      \"token\": \" together\"\n    },\n    {\n      \"from_layer\": 0,\n      \"from_feature_idx\": 7513,\n      \"from_pos\": 3,\n      \"to_layer\": 2,\n      \"to_feature_idx\": 1704,\n      \"to_pos\": 3,\n      \"weight\": -4.625,\n      \"type\": \"feature\"\n    },\n    {\n      \"from_layer\": 1,\n      \"from_feature_idx\": 6378,\n      \"from_pos\": 3,\n      \"to_layer\": 2,\n      \"to_feature_idx\": 1704,\n      \"to_pos\": 3,\n      \"weight\": -1.3203,\n      \"type\": \"feature\"\n    },\n    {\n      \"from_layer\": 1,\n      \"from_feature_idx\": 8099,\n      \"from_pos\": 3,\n      \"to_layer\": 2,\n      \"to_feature_idx\": 1704,\n      \"to_pos\": 3,\n      \"weight\": -1.1953,\n      \"type\": \"feature\"\n    },\n    {\n      \"from_layer\": null,\n      \"from_feature_idx\": null,\n      \"from_pos\": 0,\n      \"to_layer\": 2,\n      \"to_feature_idx\": 1704,\n      \"to_pos\": 3,\n      \"weight\": 1.0469,\n      \"type\": \"embedding\",\n      \"token\": \"<bos>\"\n    },\n    {\n      \"from_layer\": null,\n      \"from_feature_idx\": null,\n      \"from_pos\": 3,\n      \"to_layer\": 1,\n      \"to_feature_idx\": 6378,\n      \"to_pos\": 3,\n      \"weight\": 25.125,\n      \"type\": \"embedding\",\n      \"token\": \" together\"\n    },\n    {\n      \"from_layer\": 0,\n      \"from_feature_idx\": 7513,\n      \"from_pos\": 3,\n      \"to_layer\": 1,\n      \"to_feature_idx\": 6378,\n      \"to_pos\": 3,\n      \"weight\": -1.875,\n      \"type\": \"feature\"\n    },\n    {\n      \"from_layer\": null,\n      \"from_feature_idx\": null,\n      \"from_pos\": 2,\n      \"to_layer\": 1,\n      \"to_feature_idx\": 6378,\n      \"to_pos\": 3,\n      \"weight\": -1.1484,\n      \"type\": \"embedding\",\n      \"token\": \"Work\"\n    },\n    {\n      \"from_layer\": null,\n      \"from_feature_idx\": null,\n      \"from_pos\": 0,\n      \"to_layer\": 1,\n      \"to_feature_idx\": 6378,\n      \"to_pos\": 3,\n      \"weight\": -0.875,\n      \"type\": \"embedding\",\n      \"token\": \"<bos>\"\n    },\n    {\n      \"from_layer\": null,\n      \"from_feature_idx\": null,\n      \"from_pos\": 3,\n      \"to_layer\": 1,\n      \"to_feature_idx\": 8099,\n      \"to_pos\": 3,\n      \"weight\": 22.625,\n      \"type\": \"embedding\",\n      \"token\": \" together\"\n    },\n    {\n      \"from_layer\": 0,\n      \"from_feature_idx\": 7513,\n      \"from_pos\": 3,\n      \"to_layer\": 1,\n      \"to_feature_idx\": 8099,\n      \"to_pos\": 3,\n      \"weight\": -1.5859,\n      \"type\": \"feature\"\n    },\n    {\n      \"from_layer\": 0,\n      \"from_feature_idx\": 2573,\n      \"from_pos\": 3,\n      \"to_layer\": 1,\n      \"to_feature_idx\": 8099,\n      \"to_pos\": 3,\n      \"weight\": 0.4414,\n      \"type\": \"feature\"\n    },\n    {\n      \"from_layer\": 0,\n      \"from_feature_idx\": 3117,\n      \"from_pos\": 3,\n      \"to_layer\": 1,\n      \"to_feature_idx\": 8099,\n      \"to_pos\": 3,\n      \"weight\": 0.332,\n      \"type\": \"feature\"\n    },\n    {\n      \"from_layer\": null,\n      \"from_feature_idx\": null,\n      \"from_pos\": 2,\n      \"to_layer\": 1,\n      \"to_feature_idx\": 8099,\n      \"to_pos\": 3,\n      \"weight\": -0.2949,\n      \"type\": \"embedding\",\n      \"token\": \"Work\"\n    }\n  ],\n  \"explanation\": \"The target L3 feature (7301) detects \\\"instances of groups of people assembling\\\". Its strongest positive drive comes directly from the raw token \\\" together\\\" at position 3 (+26.75). However, three downstream features (L0:F7513, L2:F1704, L1:F6378) each carry a negative weight onto L3:F7301, collectively suppressing its activation. All three of these upstream features are themselves detectors of the word \\\"together\\\" (or a punctuation\u2011variant). L0:F7513 is a low\u2011frac_nonzero feature that fires when the literal token \\\"together\\\" appears; it receives its signal almost entirely from the same token embedding (+41.5) and then inhibits the assembly\u2011group detector (\u20112.33). L2:F1704 is another \\\"together\\\" detector that also inherits a strong positive signal from the token (+35.5) but passes a larger inhibitory edge (\u20114.63) back to L0:F7513 and a modest inhibition (\u20111.55) to the L3 feature. L1:F6378, although labelled around the programming token \\\"member\\\", also draws a large positive signal from the \\\" together\\\" token (+25.1) and feeds a small inhibition (\u20111.28) downstream. A secondary \\\"together\\\" detector in layer\u202f1 (F8099) also contributes inhibitory influence to L2:F1704. In summary, the model\u2019s recognition of the word \\\"together\\\" creates a cascade of specific, low\u2011frac_nonzero detectors that actively suppress the \\\"groups assembling\\\" feature, explaining its negative direct effect despite the raw token\u2019s positive activation.\"\n}",
+        "trace_log": [
+          {
+            "tool": "inspect_feature",
+            "input": {
+              "feature_idx": 7301,
+              "layer": 3
+            },
+            "output": {
+              "layer": 3,
+              "feature_idx": 7301,
+              "label": " instances of groups of people assembling",
+              "top_activating_examples": [
+                {
+                  "text_snippet": "\u2581was\u2581an\u2581attempt\u2581to\u2581bring\u2581Tea\u2581Party\u2581factions\u2581together.\u2581But\u2581it\u2581only\u2581served\u2581to\u2581further\u2581fracture\u2581the\u2581fragile\u2581movement.\u2581Despite\u2581attempts\u2581by\u2581the\u2581organizers\u2581to\u2581declare\u2581the\u2581event\u2581a\u2581success,\u2581the\u2581low\u2581attendance",
+                  "max_activation": 42.422,
+                  "max_token": "\u2581together"
+                },
+                {
+                  "text_snippet": "\u2581conferences\u2581and\u2581has\u2581authored\u2581many\u2581articles\u2581in\u2581national\u2581publications.\u2581Dr.\u2581Gregory\u2581provides\u2581educational\u2581summits\u2581that\u2581bring\u2581healthcare\u2581leaders,\u2581technology\u2581experts,\u2581and\u2581visionaries\u2581together\u2581to\u2581discuss\u2581th",
+                  "max_activation": 42.128,
+                  "max_token": "\u2581together"
+                },
+                {
+                  "text_snippet": "\u2581are\u2581scattered.\u2581So\u2581are\u2581clients.\u2581Today\u2019s\u2581office\u2581can\u2581be\u2581a\u2581kitchen\u2581counter\u2581or\u2581an\u2581airline\u2581seat.\u2581Customers\u2581demand\u2581excellent\u2581experiences\u2581regardless\u2581of\u2581device.\u2581Mobile\u2581devices\u2581reign\u2581supreme.\u2581The\u2581workforce\u2581and",
+                  "max_activation": 40.103,
+                  "max_token": "\u2581together"
+                }
+              ],
+              "promoted_tokens": [
+                "NullException",
+                "\u2581resourceCulture",
+                "\u2581\u901a\u8ca9",
+                "\u2581[*]",
+                "stray",
+                "\ue315",
+                "\u2581\u05e9\u05d5\u05dc\u05d9\u05d9\u05dd",
+                "stranger",
+                "\"?>",
+                "undial"
+              ],
+              "suppressed_tokens": [
+                "\u2581together",
+                "Together",
+                "together",
+                "\u2581Together",
+                "\u2581TOGETHER",
+                "\u2581juntos",
+                "\u2581insieme",
+                "\u2581\u00eempreun\u0103",
+                "gether",
+                "\u2581\u0432\u043c\u0435\u0441\u0442\u0435"
+              ],
+              "frac_nonzero": 0.02188
+            }
+          },
+          {
+            "tool": "get_upstream_features",
+            "input": {
+              "feature_idx": 7301,
+              "k": 5,
+              "layer": 3,
+              "pos": 3
+            },
+            "output": [
+              {
+                "type": "embedding",
+                "token": " together",
+                "pos": 3,
+                "edge_weight": 26.75
+              },
+              {
+                "type": "feature",
+                "layer": 0,
+                "feature_idx": 7513,
+                "pos": 3,
+                "edge_weight": -2.3281
+              },
+              {
+                "type": "feature",
+                "layer": 2,
+                "feature_idx": 1704,
+                "pos": 3,
+                "edge_weight": -1.5547
+              },
+              {
+                "type": "embedding",
+                "token": "Work",
+                "pos": 2,
+                "edge_weight": -1.5234
+              },
+              {
+                "type": "feature",
+                "layer": 1,
+                "feature_idx": 6378,
+                "pos": 3,
+                "edge_weight": -1.2812
+              }
+            ]
+          },
+          {
+            "tool": "inspect_feature",
+            "input": {
+              "feature_idx": 7513,
+              "layer": 0
+            },
+            "output": {
+              "layer": 0,
+              "feature_idx": 7513,
+              "label": "the word \"together\"",
+              "top_activating_examples": [
+                {
+                  "text_snippet": "\u2581racial\u2581makeup\u2581of\u2581the\u2581town\u2581was\u258197.03%\u2581White,\u25811.62%\u2581Native\u2581American,\u25810.13%\u2581Asian,\u25810.13%\u2581from\u2581other\u2581races,\u2581and\u25811.08%\u2581from\u2581two\u2581or\u2581more\u2581races.\u2581Hispanic\u2581or\u2581Latino\u2581of\u2581any\u2581race\u2581were\u25810.40%\u2581of\u2581the\u2581population.\n",
+                  "max_activation": 83.296,
+                  "max_token": "\u2581together"
+                },
+                {
+                  "text_snippet": ",\u2581alleging\u2581wilful\u2581desertion\u2581and\u2581abandonment,\u2581filed\u2581against\u2581Elizabeth\u2581Smith\u2581Pollard,\u2581the\u2581defendant.\u2581\u2581The\u2581bill\u2581was\u2581dismissed\u2581because\u2581it\u2581was\u2581shown\u2581that\u2581the\u2581defendant\u2581had\u2581been\u2581adjudged\u2581insane\u2581subsequent\u2581t",
+                  "max_activation": 83.257,
+                  "max_token": "\u2581together"
+                },
+                {
+                  "text_snippet": "\u2581painful\u2581symptoms\u2581commonly\u2581occur\u2581together.\u2581As\u2581both\u2581conditions\u2581are\u2581highly\u2581prevalent\u2581in\u2581the\u2581general\u2581population,\u2581their\u2581frequent\u2581co-occurrence\u2581might\u2581be\u2581due\u2581to\u2581mere\u2581statistical\u2581coincidence.^[@ref45],[@ref4",
+                  "max_activation": 82.688,
+                  "max_token": "\u2581together"
+                }
+              ],
+              "promoted_tokens": [
+                "\u2581",
+                "-",
+                "\u2581(",
+                "\u2581M",
+                "\u2581\u2581",
+                "\u2026",
+                "\u2581My",
+                "\t",
+                "...",
+                "\u2581B"
+              ],
+              "suppressed_tokens": [
+                "\u2581together",
+                "together",
+                "\u2581Together",
+                "\u2581\u00eempreun\u0103",
+                "Together",
+                "\u2581juntos",
+                "gether",
+                "\u2581TOGETHER",
+                "\u2581insieme",
+                "\u2581\u0432\u043c\u0435\u0441\u0442\u0435"
+              ],
+              "frac_nonzero": 0.007019999999999999
+            }
+          },
+          {
+            "tool": "inspect_feature",
+            "input": {
+              "feature_idx": 1704,
+              "layer": 2
+            },
+            "output": {
+              "layer": 2,
+              "feature_idx": 1704,
+              "label": "the word \"together.\"",
+              "top_activating_examples": [
+                {
+                  "text_snippet": "\u2581heading\u2581toward\u2581full\u2581implementation,\u2581and\u2581employers\u2581everywhere\u2581are\u2581screaming\u2581for\u2581an\u2581end\u2581to\u2581runaway\u2581healthcare\u2581spending.\u2581Payers\u2581are\u2581looking\u2581harder\u2581than\u2581ever\u2581to\u2581find\u2581ways\u2581to\u2581cut\u2581out\u2581waste\u2581in\u2581the\u2581system.\u2581",
+                  "max_activation": 53.228,
+                  "max_token": "\u2581together"
+                },
+                {
+                  "text_snippet": "\n\n\u201cSUSPENDED\u2581IN\u2581DUSK\u2581offers\u2581a\u2581delicious\u2581assortment\u2581of\u2581chills,\u2581frights,\u2581shocks\u2581and\u2581very\u2581dark\u2581delights!\u201d\u2581~\u2581Jonathan\u2581Maberry,\u2581Bram\u2581Stoker\u2581Award\u2581winner\u2581and\u2581New\u2581York\u2581Times\u2581bestselling\u2581author\u2581of\u2581Fall\u2581of\u2581Nig",
+                  "max_activation": 52.739,
+                  "max_token": "\u2581together"
+                },
+                {
+                  "text_snippet": "\u2581like\u2581that,\u2581they\u2581start\u2581talking\u2581about\u2581\u201cThe\u2581Shot\u201d.\u2581So\u2581it\u2019s\u2581a\u2581great\u2581moment\u2581and\u2581I\u2019m\u2581glad\u2581it\u2581went\u2581in,\u2581but\u2581wasn\u2019t\u2581just\u2581something\u2581for\u2581me.\n\nWe\u2581just\u2581had\u2581our\u258125\u2581year\u2581championship\u2581reunion.\u2581And\u2581we\u2581all\u2581got\u2581togethe",
+                  "max_activation": 52.385,
+                  "max_token": "\u2581together"
+                }
+              ],
+              "promoted_tokens": [
+                "\u2581general",
+                "intre",
+                "libft",
+                "occhi",
+                "\u09a4\u09c7",
+                "lown",
+                "\u2581top",
+                "getMenuInflater",
+                "olah",
+                "\u2581obvious"
+              ],
+              "suppressed_tokens": [
+                "\u2581together",
+                "together",
+                "\u2581Together",
+                "Together",
+                "\u2581TOGETHER",
+                "\u2581\u00eempreun\u0103",
+                "\u2581juntos",
+                "\u2581\u0432\u043c\u0435\u0441\u0442\u0435",
+                "gether",
+                "\u2581insieme"
+              ],
+              "frac_nonzero": 0.01369
+            }
+          },
+          {
+            "tool": "inspect_feature",
+            "input": {
+              "feature_idx": 6378,
+              "layer": 1
+            },
+            "output": {
+              "layer": 1,
+              "feature_idx": 6378,
+              "label": "the word \"member\" in the context of programming code",
+              "top_activating_examples": [
+                {
+                  "text_snippet": "\u2581memberExpression\u2581=\u2581parse('foo.bar;').expression;\n\u2581\u2581\u2581\u2581const\u2581memberExpressionComputed1\u2581=\u2581parse('foo[\"bar\"];').expression;\n\u2581\u2581\u2581\u2581const\u2581memberExpressionComputed2\u2581=\u2581parse('foo[\\'bar\\'];').expression;\n\u2581\u2581\u2581\u2581co",
+                  "max_activation": 41.304,
+                  "max_token": "\u2581member"
+                },
+                {
+                  "text_snippet": "\u2581memberExpression\u2581=\u2581parse('foo.bar;').expression;\n\u2581\u2581\u2581\u2581const\u2581memberExpressionComputed1\u2581=\u2581parse('foo[\"bar\"];').expression;\n\u2581\u2581\u2581\u2581const\u2581memberExpressionComputed2\u2581=\u2581parse('foo[\\'bar\\'];').expression;\n\u2581\u2581\u2581\u2581co",
+                  "max_activation": 41.304,
+                  "max_token": "\u2581member"
+                },
+                {
+                  "text_snippet": "('bar');\n\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581});\n\n\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581it('should\u2581return\u2581the\u2581correct\u2581info\u2581for\u2581a\u2581MemberExpression',\u2581()\u2581=>\u2581{\n\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581const\u2581info\u2581=\u2581astNode.getInfo(memberExpression);\n\n\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581\u2581expect(info).toBeObject();\n\n\u2581",
+                  "max_activation": 41.224,
+                  "max_token": "\u2581Member"
+                }
+              ],
+              "promoted_tokens": [
+                "\u2581BoxFit",
+                "optera",
+                "opter",
+                "\u2581qu\u00e6",
+                "Geplaatst",
+                "endpush",
+                "ofType",
+                "onViewCreated",
+                "\u2581purpo\u017fe",
+                "afficheront"
+              ],
+              "suppressed_tokens": [
+                "\u2581together",
+                "Member",
+                "together",
+                "member",
+                "\u2581Member",
+                "\u2581member",
+                "\u2581Together",
+                "Together",
+                "\u2581MEMBER",
+                "ErrUnexpectedEOF"
+              ],
+              "frac_nonzero": 0.0025
+            }
+          },
+          {
+            "tool": "get_upstream_features",
+            "input": {
+              "feature_idx": 7513,
+              "layer": 0,
+              "pos": 3,
+              "k": 5
+            },
+            "output": [
+              {
+                "type": "embedding",
+                "token": " together",
+                "pos": 3,
+                "edge_weight": 41.5
+              },
+              {
+                "type": "embedding",
+                "token": "<bos>",
+                "pos": 0,
+                "edge_weight": 1.5547
+              },
+              {
+                "type": "embedding",
+                "token": "Work",
+                "pos": 2,
+                "edge_weight": 0.9609
+              },
+              {
+                "type": "embedding",
+                "token": "'",
+                "pos": 1,
+                "edge_weight": 0.1514
+              },
+              {
+                "type": "feature",
+                "layer": 0,
+                "feature_idx": 1124,
+                "pos": 1,
+                "edge_weight": 0.0
+              }
+            ]
+          },
+          {
+            "tool": "get_upstream_features",
+            "input": {
+              "feature_idx": 1704,
+              "k": 5,
+              "layer": 2,
+              "pos": 3
+            },
+            "output": [
+              {
+                "type": "embedding",
+                "token": " together",
+                "pos": 3,
+                "edge_weight": 35.5
+              },
+              {
+                "type": "feature",
+                "layer": 0,
+                "feature_idx": 7513,
+                "pos": 3,
+                "edge_weight": -4.625
+              },
+              {
+                "type": "feature",
+                "layer": 1,
+                "feature_idx": 6378,
+                "pos": 3,
+                "edge_weight": -1.3203
+              },
+              {
+                "type": "feature",
+                "layer": 1,
+                "feature_idx": 8099,
+                "pos": 3,
+                "edge_weight": -1.1953
+              },
+              {
+                "type": "embedding",
+                "token": "<bos>",
+                "pos": 0,
+                "edge_weight": 1.0469
+              }
+            ]
+          },
+          {
+            "tool": "inspect_feature",
+            "input": {
+              "feature_idx": 8099,
+              "layer": 1
+            },
+            "output": {
+              "layer": 1,
+              "feature_idx": 8099,
+              "label": " the word \"together\", sometimes in the context of scientific or collaborative endeavors",
+              "top_activating_examples": [
+                {
+                  "text_snippet": "84.ref021]\\].\u2581Either\u2581by\u2581probing\u2581the\u2581inter-molecular\u2581interactions,\u2581deleting\u2581the\u2581MTase\u2581domain,\u2581or\u2581mutating\u2581the\u2581MTase-RdRP\u2581linker,\u2581multiple\u2581*in\u2581vitro*\u2581polymerase\u2581assay-based\u2581studies\u2581together\u2581suggest\u2581that",
+                  "max_activation": 36.629,
+                  "max_token": "\u2581together"
+                },
+                {
+                  "text_snippet": "\u2581together\u2581forever.\u2581But\u2581like\u2581you,\u2581I\u2581think\u2581you\u2581can\u2581control\u2581for\u2581that.\u2581Tell\u2581them\u2581that\u2581that\u2019s\u2581how\u2581some\u2581Mormon\u2019s\u2581look\u2581at\u2581it,\u2581but\u2581others\u2581believe\u2581in\u2581God\u2019s\u2581grace\u2581and\u2581love\u2581and\u2581that\u2581we\u2019ll\u2581be\u2581with\u2581our\u2581loved\u2581ones\u2581",
+                  "max_activation": 35.439,
+                  "max_token": "\u2581together"
+                },
+                {
+                  "text_snippet": "\u2581together\u2581I\u2581started\u2581to\u2581think\u2581not\u2581about\u2581a\u2581cover,\u2581strangely,\u2581but\u2581about\u2581internal\u2581illustrations.\u2581I\u2581love\u2581Kathleen\u2581Jennings\u2019\u2581artwork\u2581and\u2581I\u2581knew\u2581she\u2581had\u2581an\u2581ambition\u2581to\u2581do\u2581endpapers,\u2581so\u2581I\u2581asked\u2581if\u2581she\u2581would\u2581l",
+                  "max_activation": 35.439,
+                  "max_token": "\u2581together"
+                }
+              ],
+              "promoted_tokens": [
+                "ftagPool",
+                "expandindo",
+                "\u2581\u0635\u0648\u062a\u064a\u0647",
+                "\u2581StringVar",
+                "\u2581Exacts",
+                "\u2581Ene",
+                "\u2581\"..\\..\\",
+                "\u2581{*}",
+                "enumi",
+                "Equal"
+              ],
+              "suppressed_tokens": [
+                "<bos>",
+                "\u2581together",
+                "Koordin",
+                "\u2581\u03b4\u1f72",
+                "esez",
+                "Panamoan",
+                "\u0645\u0635\u0627\u062f\u0631",
+                "together",
+                "\u2581jspb",
+                "\u2581ihop"
+              ],
+              "frac_nonzero": 0.00771
+            }
+          },
+          {
+            "tool": "get_upstream_features",
+            "input": {
+              "feature_idx": 6378,
+              "k": 5,
+              "layer": 1,
+              "pos": 3
+            },
+            "output": [
+              {
+                "type": "embedding",
+                "token": " together",
+                "pos": 3,
+                "edge_weight": 25.125
+              },
+              {
+                "type": "feature",
+                "layer": 0,
+                "feature_idx": 7513,
+                "pos": 3,
+                "edge_weight": -1.875
+              },
+              {
+                "type": "embedding",
+                "token": "Work",
+                "pos": 2,
+                "edge_weight": -1.1484
+              },
+              {
+                "type": "embedding",
+                "token": "<bos>",
+                "pos": 0,
+                "edge_weight": -0.875
+              },
+              {
+                "type": "feature",
+                "layer": 0,
+                "feature_idx": 9747,
+                "pos": 3,
+                "edge_weight": 0.2275
+              }
+            ]
+          },
+          {
+            "tool": "get_upstream_features",
+            "input": {
+              "feature_idx": 8099,
+              "k": 5,
+              "layer": 1,
+              "pos": 3
+            },
+            "output": [
+              {
+                "type": "embedding",
+                "token": " together",
+                "pos": 3,
+                "edge_weight": 22.625
+              },
+              {
+                "type": "feature",
+                "layer": 0,
+                "feature_idx": 7513,
+                "pos": 3,
+                "edge_weight": -1.5859
+              },
+              {
+                "type": "feature",
+                "layer": 0,
+                "feature_idx": 2573,
+                "pos": 3,
+                "edge_weight": 0.4414
+              },
+              {
+                "type": "feature",
+                "layer": 0,
+                "feature_idx": 3117,
+                "pos": 3,
+                "edge_weight": 0.332
+              },
+              {
+                "type": "embedding",
+                "token": "Work",
+                "pos": 2,
+                "edge_weight": -0.2949
+              }
+            ]
+          }
+        ],
+        "discovered_features": [],
+        "discovered_edges": [],
+        "explanation": "{\n  \"discovered_features\": [\n    {\n      \"layer\": 3,\n      \"feature_idx\": 7301,\n      \"pos\": 3,\n      \"label\": \"instances of groups of people assembling\"\n    },\n    {\n      \"layer\": 0,\n      \"feature_idx\": 7513,\n      \"pos\": 3,\n      \"label\": \"the word \\\"together\\\"\"\n    },\n    {\n      \"layer\": 2,\n      \"feature_idx\": 1704,\n      \"pos\": 3,\n      \"label\": \"the word \\\"together.\\\"\"\n    },\n    {\n      \"layer\": 1,\n      \"feature_idx\": 6378,\n      \"pos\": 3,\n      \"label\": \"the word \\\"member\\\" in the co",
+        "usage": {
+          "model": "openai/gpt-oss-120b",
+          "label": "SA-4",
+          "objective": "Trace upstream from L3:F7301 (instances of groups assembling) to understand what causes this prediction and why it has a negative direct effect",
+          "input_tokens": 50190,
+          "output_tokens": 7492,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1504
+        }
+      },
+      "label": "SA-4"
+    },
+    {
+      "tool": "trace_path_subagent",
+      "input": {
+        "starting_feature_idx": 2674,
+        "objective": "Trace upstream from the positive feature L6:F2674 (political or ideological content with negative connotations) to understand what drives the core of this probe classification",
+        "max_hops": 4,
+        "starting_pos": 9,
+        "direction": "upstream",
+        "starting_layer": 6
+      },
+      "output": {
+        "warning": "Subagent ended without calling report_findings",
+        "text": "{\n  \"discovered_features\": [\n    {\"layer\": 6, \"feature_idx\": 2674, \"pos\": 9, \"label\": \"political or ideological content, particularly with negative connotations.\"},\n    {\"layer\": 4, \"feature_idx\": 2198, \"pos\": 9, \"label\": \"left and right wing political terms\"},\n    {\"layer\": 5, \"feature_idx\": 13331, \"pos\": 9, \"label\": \"words and phrases related to politics and political parties, especially in the context of elections and government.\"},\n    {\"layer\": 4, \"feature_idx\": 10459, \"pos\": 9, \"label\": \"words related to politics, especially political parties and movements like the Tea Party.\"},\n    {\"layer\": 5, \"feature_idx\": 14078, \"pos\": 9, \"label\": \"terms related to political ideology, especially conservative and left-wing viewpoints.\"},\n    {\"layer\": 2, \"feature_idx\": 6735, \"pos\": 9, \"label\": \"political parties and politicians\"},\n    {\"layer\": 2, \"feature_idx\": 5740, \"pos\": 9, \"label\": \"words and phrases related to the American Civil War, slavery, and racial identity\"}\n  ],\n  \"discovered_edges\": [\n    {\"from_layer\": null, \"from_feature_idx\": null, \"from_pos\": 9, \"to_layer\": 6, \"to_feature_idx\": 2674, \"to_pos\": 9, \"weight\": 15.0, \"from_type\": \"embedding\", \"from_token\": \" liberals\"},\n    {\"from_layer\": 4, \"from_feature_idx\": 2198, \"from_pos\": 9, \"to_layer\": 6, \"to_feature_idx\": 2674, \"to_pos\": 9, \"weight\": 2.25, \"from_type\": \"feature\"},\n    {\"from_layer\": 5, \"from_feature_idx\": 13331, \"from_pos\": 9, \"to_layer\": 6, \"to_feature_idx\": 2674, \"to_pos\": 9, \"weight\": -2.1875, \"from_type\": \"feature\"},\n    {\"from_layer\": 4, \"from_feature_idx\": 10459, \"from_pos\": 9, \"to_layer\": 6, \"to_feature_idx\": 2674, \"to_pos\": 9, \"weight\": 1.9141, \"from_type\": \"feature\"},\n    {\"from_layer\": 5, \"from_feature_idx\": 14078, \"from_pos\": 9, \"to_layer\": 6, \"to_feature_idx\": 2674, \"to_pos\": 9, \"weight\": -1.8281, \"from_type\": \"feature\"},\n    {\"from_layer\": null, \"from_feature_idx\": null, \"from_pos\": 9, \"to_layer\": 4, \"to_feature_idx\": 2198, \"to_pos\": 9, \"weight\": 12.5, \"from_type\": \"embedding\", \"from_token\": \" liberals\"},\n    {\"from_layer\": 2, \"from_feature_idx\": 6735, \"from_pos\": 9, \"to_layer\": 4, \"to_feature_idx\": 2198, \"to_pos\": 9, \"weight\": 2.5, \"from_type\": \"feature\"},\n    {\"from_layer\": 2, \"from_feature_idx\": 5740, \"from_pos\": 9, \"to_layer\": 4, \"to_feature_idx\": 2198, \"to_pos\": 9, \"weight\": 1.5, \"from_type\": \"feature\"},\n    {\"from_layer\": null, \"from_feature_idx\": null, \"from_pos\": 4, \"to_layer\": 4, \"to_feature_idx\": 2198, \"to_pos\": 9, \"weight\": 1.0859, \"from_type\": \"embedding\", \"from_token\": \"'?\"},\n    {\"from_layer\": 2, \"from_feature_idx\": 3588, \"from_pos\": 9, \"to_layer\": 4, \"to_feature_idx\": 2198, \"to_pos\": 9, \"weight\": 1.0781, \"from_type\": \"feature\"},\n    {\"from_layer\": null, \"from_feature_idx\": null, \"from_pos\": 9, \"to_layer\": 5, \"to_feature_idx\": 13331, \"to_pos\": 9, \"weight\": 7.2812, \"from_type\": \"embedding\", \"from_token\": \" liberals\"},\n    {\"from_layer\": 2, \"from_feature_idx\": 6735, \"from_pos\": 9, \"to_layer\": 5, \"to_feature_idx\": 13331, \"to_pos\": 9, \"weight\": 1.3516, \"from_type\": \"feature\"},\n    {\"from_layer\": 4, \"from_feature_idx\": 1819, \"from_pos\": 9, \"to_layer\": 5, \"to_feature_idx\": 13331, \"to_pos\": 9, \"weight\": 1.0781, \"from_type\": \"feature\"},\n    {\"from_layer\": null, \"from_feature_idx\": null, \"from_pos\": 2, \"to_layer\": 5, \"to_feature_idx\": 13331, \"to_pos\": 9, \"weight\": -0.9727, \"from_type\": \"embedding\", \"from_token\": \"Work\"},\n    {\"from_layer\": null, \"from_feature_idx\": null, \"from_pos\": 0, \"to_layer\": 5, \"to_feature_idx\": 13331, \"to_pos\": 9, \"weight\": 0.9688, \"from_type\": \"embedding\", \"from_token\": \"<bos>\"},\n    {\"from_layer\": null, \"from_feature_idx\": null, \"from_pos\": 9, \"to_layer\": 4, \"to_feature_idx\": 10459, \"to_pos\": 9, \"weight\": 7.3438, \"from_type\": \"embedding\", \"from_token\": \" liberals\"},\n    {\"from_layer\": null, \"from_feature_idx\": null, \"from_pos\": 2, \"to_layer\": 4, \"to_feature_idx\": 10459, \"to_pos\": 9, \"weight\": -1.2109, \"from_type\": \"embedding\", \"from_token\": \"Work\"},\n    {\"from_layer\": 3, \"from_feature_idx\": 10669, \"from_pos\": 9, \"to_layer\": 4, \"to_feature_idx\": 10459, \"to_pos\": 9, \"weight\": -0.9023, \"from_type\": \"feature\"},\n    {\"from_layer\": 0, \"from_feature_idx\": 9026, \"from_pos\": 9, \"to_layer\": 4, \"to_feature_idx\": 10459, \"to_pos\": 9, \"weight\": 0.8828, \"from_type\": \"feature\"},\n    {\"from_layer\": null, \"from_feature_idx\": null, \"from_pos\": 7, \"to_layer\": 4, \"to_feature_idx\": 10459, \"to_pos\": 9, \"weight\": -0.6875, \"from_type\": \"embedding\", \"from_token\": \".\"},\n    {\"from_layer\": null, \"from_feature_idx\": null, \"from_pos\": 9, \"to_layer\": 2, \"to_feature_idx\": 6735, \"to_pos\": 9, \"weight\": 18.75, \"from_type\": \"embedding\", \"from_token\": \" liberals\"},\n    {\"from_layer\": null, \"from_feature_idx\": null, \"from_pos\": 0, \"to_layer\": 2, \"to_feature_idx\": 6735, \"to_pos\": 9, \"weight\": -1.7656, \"from_type\": \"embedding\", \"from_token\": \"<bos>\"},\n    {\"from_layer\": null, \"from_feature_idx\": null, \"from_pos\": 8, \"to_layer\": 2, \"to_feature_idx\": 6735, \"to_pos\": 9, \"weight\": 1.7578, \"from_type\": \"embedding\", \"from_token\": \" The\"},\n    {\"from_layer\": null, \"from_feature_idx\": null, \"from_pos\": 5, \"to_layer\": 2, \"to_feature_idx\": 6735, \"to_pos\": 9, \"weight\": -1.75, \"from_type\": \"embedding\", \"from_token\": \" Dream\"},\n    {\"from_layer\": null, \"from_feature_idx\": null, \"from_pos\": 2, \"to_layer\": 2, \"to_feature_idx\": 6735, \"to_pos\": 9, \"weight\": -1.6484, \"from_type\": \"embedding\", \"from_token\": \"Work\"},\n    {\"from_layer\": null, \"from_feature_idx\": null, \"from_pos\": 9, \"to_layer\": 2, \"to_feature_idx\": 5740, \"to_pos\": 9, \"weight\": 12.125, \"from_type\": \"embedding\", \"from_token\": \" liberals\"},\n    {\"from_layer\": null, \"from_feature_idx\": null, \"from_pos\": 2, \"to_layer\": 2, \"to_feature_idx\": 5740, \"to_pos\": 9, \"weight\": -2.1562, \"from_type\": \"embedding\", \"from_token\": \"Work\"},\n    {\"from_layer\": null, \"from_feature_idx\": null, \"from_pos\": 0, \"to_layer\": 2, \"to_feature_idx\": 5740, \"to_pos\": 9, \"weight\": 0.9219, \"from_type\": \"embedding\", \"from_token\": \"<bos>\"},\n    {\"from_layer\": 0, \"from_feature_idx\": 1847, \"from_pos\": 9, \"to_layer\": 2, \"to_feature_idx\": 5740, \"to_pos\": 9, \"weight\": -0.5117, \"from_type\": \"feature\"},\n    {\"from_layer\": 1, \"from_feature_idx\": 5517, \"from_pos\": 9, \"to_layer\": 2, \"to_feature_idx\": 5740, \"to_pos\": 9, \"weight\": -0.3906, \"from_type\": \"feature\"}\n  ],\n  \"explanation\": \"The L6:F2674 probe for political/ideological content with negative tone is driven primarily by the token ' liberals' (strong positive embedding influence) and a cascade of mid\u2011layer political features. The strongest upstream contributors are L4:F2198 (left/right wing terms) and L2:F6735 (political parties and politicians), which themselves are heavily activated by the same ' liberals' token. Additional supportive signals come from L5:F13331 and L4:F10459, both encoding broader political party and movement vocabularies, and from L5:F14078 which captures ideological stance cues. Lower\u2011layer features (L2:F5740) encode historical/slavery language, linking the negative connotation. Overall, the circuit shows a hierarchy: raw token embedding \u2192 early political party feature \u2192 mid\u2011layer wing/ideology detectors \u2192 final L6 classification.\"\n}",
+        "trace_log": [
+          {
+            "tool": "inspect_feature",
+            "input": {
+              "feature_idx": 2674,
+              "layer": 6
+            },
+            "output": {
+              "layer": 6,
+              "feature_idx": 2674,
+              "label": " political or ideological content, particularly with negative connotations.",
+              "top_activating_examples": [
+                {
+                  "text_snippet": "\u2581of\u2581the\u2581liberal\u2581lying\u2581we\u2581get\u2581from\u2581all\u2581directions\u2581in\u2581today\u2019s\u2581politically\u2581correct\u2581[NOT]\u2581world!)\n\nFed\u2581Up\n\nWhat\u2581neither\u2581liberals\u2581nor\u2581Blacks\u2581will\u2581admit:\u2581Slavery\u2581would\u2581have\u2581ended\u2581by\u2581the\u2581beginning\u2581of\u2581the\u258120t",
+                  "max_activation": 69.018,
+                  "max_token": "\u2581correct"
+                },
+                {
+                  "text_snippet": "\u2581of\u2581the\u2581liberal\u2581lying\u2581we\u2581get\u2581from\u2581all\u2581directions\u2581in\u2581today\u2019s\u2581politically\u2581correct\u2581[NOT]\u2581world!)\n\nFed\u2581Up\n\nWhat\u2581neither\u2581liberals\u2581nor\u2581Blacks\u2581will\u2581admit:\u2581Slavery\u2581would\u2581have\u2581ended\u2581by\u2581the\u2581beginning\u2581of\u2581the\u258120t",
+                  "max_activation": 69.018,
+                  "max_token": "\u2581correct"
+                },
+                {
+                  "text_snippet": ",\u2581and\u2581many\u2581unnecessary\u2581words\u2581to\u2581explain\u2581what\u2581I\u2581can\u2581say\u2581in\u2581just\u2581three\u2581\u2013\u2581she\u2019s\u2581a\u2581hypocrite.\u2581She\u2581says:\u2581\u201cI\u2581remember\u2581reading\u2581about\u2581Diane\u2581Abbott\u2019s\u2581decision\u2581to\u2581send\u2581her\u2581son\u2581to\u2581the\u2581\u00a310,000-a-year\u2581City\u2581of\u2581Lond",
+                  "max_activation": 57.958,
+                  "max_token": "\u2581engineering"
+                }
+              ],
+              "promoted_tokens": [
+                "NUMX",
+                "\u2581AppColors",
+                "\u2581them\u017felves",
+                "\u2581XNUMX",
+                "\u2581it\u017felf",
+                "iastes",
+                "dafx",
+                "\u2581i\u017ft",
+                "};*/",
+                "\u2581neceff"
+              ],
+              "suppressed_tokens": [
+                "\u2581entra\u00eener",
+                ":\u2728",
+                "ContentAsync",
+                "bnf",
+                "\u2581fasse",
+                "TextSpan",
+                "imler",
+                "########.",
+                "\u2581forma\u00e7\u00e3o",
+                "\u0441\u044b\u043b\u043a\u0456"
+              ],
+              "frac_nonzero": 0.01656
+            }
+          },
+          {
+            "tool": "get_upstream_features",
+            "input": {
+              "feature_idx": 2674,
+              "k": 5,
+              "layer": 6,
+              "pos": 9
+            },
+            "output": [
+              {
+                "type": "embedding",
+                "token": " liberals",
+                "pos": 9,
+                "edge_weight": 15.0
+              },
+              {
+                "type": "feature",
+                "layer": 4,
+                "feature_idx": 2198,
+                "pos": 9,
+                "edge_weight": 2.25
+              },
+              {
+                "type": "feature",
+                "layer": 5,
+                "feature_idx": 13331,
+                "pos": 9,
+                "edge_weight": -2.1875
+              },
+              {
+                "type": "feature",
+                "layer": 4,
+                "feature_idx": 10459,
+                "pos": 9,
+                "edge_weight": 1.9141
+              },
+              {
+                "type": "feature",
+                "layer": 5,
+                "feature_idx": 14078,
+                "pos": 9,
+                "edge_weight": -1.8281
+              }
+            ]
+          },
+          {
+            "tool": "inspect_feature",
+            "input": {
+              "feature_idx": 2198,
+              "layer": 4
+            },
+            "output": {
+              "layer": 4,
+              "feature_idx": 2198,
+              "label": " left and right wing political terms",
+              "top_activating_examples": [
+                {
+                  "text_snippet": "\u2581there\u2581are\u2581too\u2581few\u2581members\u2581of\u2581staff\u2581to\u2581be\u2581able\u2581to\u2581conduct\u2581the\u2581necessary\u2581research\u2581and\u2581to\u2581compile\u2581the\u2581responses\".\u2581From\u2581November\u25812011,\u2581however,\u2581FOI\u2581requests\u2581could\u2581be\u2581made\u2581to\u2581ACPO.\n\nConfidential\u2581Intellige",
+                  "max_activation": 40.382,
+                  "max_token": "wing"
+                },
+                {
+                  "text_snippet": "\u2581there\u2581are\u2581too\u2581few\u2581members\u2581of\u2581staff\u2581to\u2581be\u2581able\u2581to\u2581conduct\u2581the\u2581necessary\u2581research\u2581and\u2581to\u2581compile\u2581the\u2581responses\".\u2581From\u2581November\u25812011,\u2581however,\u2581FOI\u2581requests\u2581could\u2581be\u2581made\u2581to\u2581ACPO.\n\nConfidential\u2581Intellige",
+                  "max_activation": 40.382,
+                  "max_token": "wing"
+                },
+                {
+                  "text_snippet": "\u2581wishes\u2581to\u2581turn\u2581Honduras\u2581into\u2581a\u2581base\u2581from\u2581which\u2581US-backed\u2581Nicaraguan\u2581rebels,\u2581known\u2581as\u2581``contras,''\u2581launch\u2581attacks\u2581on\u2581neighboring\u2581Nicaragua's\u2581leftist\u2581Sandinista\u2581government.\u2581There\u2581is\u2581a\u2581strong\u2581US\u2581militar",
+                  "max_activation": 39.425,
+                  "max_token": "\u2581leftist"
+                }
+              ],
+              "promoted_tokens": [
+                "UnsafeEnabled",
+                "ImageContext",
+                "WriteTagHelper",
+                "\u2581initComponents",
+                "OwnProperty",
+                "AsUp",
+                "AccessorTable",
+                "styleType",
+                "AppCompatTheme",
+                "GetKeyDown"
+              ],
+              "suppressed_tokens": [
+                "ValueGeneration",
+                "tagext",
+                "ViewGroup",
+                "extAlignment",
+                "Pai",
+                "conio",
+                "criminator",
+                "\u2581\u00fcbers",
+                "AZA",
+                "inh"
+              ],
+              "frac_nonzero": 0.03216
+            }
+          },
+          {
+            "tool": "inspect_feature",
+            "input": {
+              "feature_idx": 13331,
+              "layer": 5
+            },
+            "output": {
+              "layer": 5,
+              "feature_idx": 13331,
+              "label": " words and phrases related to politics and political parties, especially in the context of elections and government.",
+              "top_activating_examples": [
+                {
+                  "text_snippet": "\u2581limited\u2581extent,\u2581in\u2581certain\u2581cases),\u2581this\u2581insurance\u2581and\u2581the\u2581healthcare\u2581itself\u2581is\u2581still\u2581provided\u2581by\u2581private-sector\u2581or\u2581non-profit\u2581organisations\u2581as\u2581much\u2581as\u2581it\u2581ever\u2581was.\u2581Those\u2581who\u2581scream\u2581\u201cgovernment\u2581takeov",
+                  "max_activation": 37.552,
+                  "max_token": "ism"
+                },
+                {
+                  "text_snippet": "\u2581election\u2581and\u2581attacked\u2581him\u2581in\u2581tweets\u2581about\u2581his\u2581wife\u2581taking\u2581donations\u2581from\u2581a\u2581Democrat\u2019s\u2581PAC\u2581for\u2581her\u2581political\u2581campaign.\u2581McCabe\u2019s\u2581retirement\u2581is\u2581scheduled\u2581for\u2581March\u258118.\n\nIn\u2581trouble\u2581for\u2581paying\u2581legal\u2581fees\u2581",
+                  "max_activation": 35.441,
+                  "max_token": "\u2581Democrat"
+                },
+                {
+                  "text_snippet": "izes\u201d\u2581with\u2581\u201cfake\u201d\u2581photos\u2581and\u2581disseminates\u2581fake\u2581information\u2581about\u2581progressive\u2581causes.\n\nThe\u2581House\u2581Intelligence\u2581Committee\u2581has\u2581unanimously\u2581voted\u2581to\u2581release\u2581the\u2581Democratic\u2581memo\u2581that\u2581refutes\u2581much\u2581of\u2581what\u2581Nu",
+                  "max_activation": 34.972,
+                  "max_token": "\u2581Democratic"
+                }
+              ],
+              "promoted_tokens": [
+                "TagMode",
+                "\u2581\u0645\u062a\u0639\u0644\u0642\u0647",
+                "ValueStyle",
+                "\u2581merve",
+                "agissait",
+                "Tikang",
+                "\u2581lenker",
+                "upper",
+                "\u0648\u0627\u0632\u0645",
+                "\u0627\u0644\u0625\u0646\u062c\u0644\u064a\u0632\u064a\u0629"
+              ],
+              "suppressed_tokens": [
+                "\u2581Democratic",
+                "\u2581Democrats",
+                "\u2581SwitchCompat",
+                "Democratic",
+                "\u2581Democrat",
+                "\u2581Democr\u00e1",
+                "\u2581democ",
+                "\u2581Demok",
+                "Democrats",
+                "\u00e9nario"
+              ],
+              "frac_nonzero": 0.06806
+            }
+          },
+          {
+            "tool": "get_upstream_features",
+            "input": {
+              "feature_idx": 2198,
+              "k": 5,
+              "layer": 4,
+              "pos": 9
+            },
+            "output": [
+              {
+                "type": "embedding",
+                "token": " liberals",
+                "pos": 9,
+                "edge_weight": 12.5
+              },
+              {
+                "type": "feature",
+                "layer": 2,
+                "feature_idx": 6735,
+                "pos": 9,
+                "edge_weight": 2.5
+              },
+              {
+                "type": "feature",
+                "layer": 2,
+                "feature_idx": 5740,
+                "pos": 9,
+                "edge_weight": 1.5
+              },
+              {
+                "type": "embedding",
+                "token": "'?",
+                "pos": 4,
+                "edge_weight": 1.0859
+              },
+              {
+                "type": "feature",
+                "layer": 2,
+                "feature_idx": 3588,
+                "pos": 9,
+                "edge_weight": 1.0781
+              }
+            ]
+          },
+          {
+            "tool": "inspect_feature",
+            "input": {
+              "feature_idx": 10459,
+              "layer": 4
+            },
+            "output": {
+              "layer": 4,
+              "feature_idx": 10459,
+              "label": " words related to politics, especially political parties and movements like the Tea Party.",
+              "top_activating_examples": [
+                {
+                  "text_snippet": "\u2581force\u2581a\u2581special\u2581election,\u2581possibly\u2581setting\u2581the\u2581stage\u2581for\u2581an\u2581expensive,\u2581national\u2581battle\u2581over\u2581gun\u2581control.\n\nIf\u2581the\u2581signatures\u2581are\u2581determined\u2581to\u2581be\u2581valid\u2581and\u2581survive\u2581a\u2581court\u2581challenge,\u2581it\u2019s\u2581likely\u2581voter",
+                  "max_activation": 33.354,
+                  "max_token": "\u2581control"
+                },
+                {
+                  "text_snippet": "\u2581force\u2581a\u2581special\u2581election,\u2581possibly\u2581setting\u2581the\u2581stage\u2581for\u2581an\u2581expensive,\u2581national\u2581battle\u2581over\u2581gun\u2581control.\n\nIf\u2581the\u2581signatures\u2581are\u2581determined\u2581to\u2581be\u2581valid\u2581and\u2581survive\u2581a\u2581court\u2581challenge,\u2581it\u2019s\u2581likely\u2581voter",
+                  "max_activation": 33.354,
+                  "max_token": "\u2581control"
+                },
+                {
+                  "text_snippet": "\u2581this\u2581not\u2581as\u2581popular?\n\n~~~\nkirstendirksen\nPassive\u2581solar\u2581used\u2581to\u2581be\u2581the\u2581way\u2581everyone\u2581built...\u2581at\u2581least\u2581before\u2581way\u2581back\nwith\u2581the\u2581Ancient\u2581Greeks\u2581and\u2581Chinese.\u2581But\u2581when\u2581we\u2581stopped\u2581relying\u2581on\u2581sun\u2581for\nenergy",
+                  "max_activation": 32.082,
+                  "max_token": "\u2581warming"
+                }
+              ],
+              "promoted_tokens": [
+                "\u2581\u0627\u0644\u062f\u0648\u0644\u0649",
+                "endphp",
+                "\u0411\u0438\u043b\u0433\u0430\u043b\u0434\u0430\u0445\u0430\u0440\u0448",
+                "KURZBESCHREIBUNG",
+                "ConstraintMaker",
+                "Personensuche",
+                "styleType",
+                "\u2581ligiloj",
+                "UserScript",
+                "\u2581\u0641\u0631\u064a\u0628\u064a\u0633"
+              ],
+              "suppressed_tokens": [
+                "TagMode",
+                "campista",
+                "ViewImports",
+                "yonel",
+                "riture",
+                "TypeDef",
+                "BeginInit",
+                "ThemeOverlay",
+                "Tuy",
+                "impl"
+              ],
+              "frac_nonzero": 0.02058
+            }
+          },
+          {
+            "tool": "get_upstream_features",
+            "input": {
+              "feature_idx": 2198,
+              "k": 5,
+              "layer": 4,
+              "pos": 9
+            },
+            "output": [
+              {
+                "type": "embedding",
+                "token": " liberals",
+                "pos": 9,
+                "edge_weight": 12.5
+              },
+              {
+                "type": "feature",
+                "layer": 2,
+                "feature_idx": 6735,
+                "pos": 9,
+                "edge_weight": 2.5
+              },
+              {
+                "type": "feature",
+                "layer": 2,
+                "feature_idx": 5740,
+                "pos": 9,
+                "edge_weight": 1.5
+              },
+              {
+                "type": "embedding",
+                "token": "'?",
+                "pos": 4,
+                "edge_weight": 1.0859
+              },
+              {
+                "type": "feature",
+                "layer": 2,
+                "feature_idx": 3588,
+                "pos": 9,
+                "edge_weight": 1.0781
+              }
+            ]
+          },
+          {
+            "tool": "inspect_feature",
+            "input": {
+              "feature_idx": 14078,
+              "layer": 5
+            },
+            "output": {
+              "layer": 5,
+              "feature_idx": 14078,
+              "label": " terms related to political ideology, especially conservative and left-wing viewpoints.",
+              "top_activating_examples": [
+                {
+                  "text_snippet": "\u25814\u2581years\u2581in\u2581office,\u2581only\u258110\u2581of\u2581his\u2581nominees\u2581have\u2581been\u2581blocked.\n\nThere\u2019s\u2581no\u2581puzzle\u2581here\u2581to\u2581figure\u2581out.\u2581The\u2581facts\u2581are\u2581plain.\u2581Despite\u2581the\u2581fact\u2581that\u2581Clinton\u2019s\u2581nominees\u2581were\u2581more\u2581centrist\u2581and\u2581Bush\u2019s\u2581have\u2581b",
+                  "max_activation": 26.327,
+                  "max_token": "wing"
+                },
+                {
+                  "text_snippet": "\u25814\u2581years\u2581in\u2581office,\u2581only\u258110\u2581of\u2581his\u2581nominees\u2581have\u2581been\u2581blocked.\n\nThere\u2019s\u2581no\u2581puzzle\u2581here\u2581to\u2581figure\u2581out.\u2581The\u2581facts\u2581are\u2581plain.\u2581Despite\u2581the\u2581fact\u2581that\u2581Clinton\u2019s\u2581nominees\u2581were\u2581more\u2581centrist\u2581and\u2581Bush\u2019s\u2581have\u2581b",
+                  "max_activation": 26.327,
+                  "max_token": "wing"
+                },
+                {
+                  "text_snippet": "\u2581history\u2581an\u2581extreme\u2581right-wing\u2581party\u2581has\u2581been\u2581elected\u2581to\u2581the\u2581Bundestag\u2581(federal\u2581parliament).\u2581At\u2581the\u2581same\u2581time\u2581the\u2581parties\u2581that\u2581formed\u2581the\u2581\u201cGrand\u2581Coalition\u201d\u2581lead\u2581by\u2581Chancellor\u2581Angela\u2581Merkel\u2581since\u25812003\u2581",
+                  "max_activation": 23.832,
+                  "max_token": "wing"
+                }
+              ],
+              "promoted_tokens": [
+                "\u2581droughts",
+                "artifactId",
+                "\u2581Yojana",
+                "ggen",
+                "\u2581drought",
+                "\u2581especias",
+                "Invoker",
+                "Injectable",
+                "\u2581recomp",
+                "\u2581JAXB"
+              ],
+              "suppressed_tokens": [
+                "RenderAtEndOf",
+                "\u2581saites",
+                "rinfo",
+                "isContained",
+                "\u2581Efq",
+                "\u2581esternos",
+                "oneofs",
+                "Hentet",
+                "\u0425\u044c\u0430\u0436\u043e\u0440\u0433\u0430\u0448",
+                "parsedMessage"
+              ],
+              "frac_nonzero": 0.03754
+            }
+          },
+          {
+            "tool": "get_upstream_features",
+            "input": {
+              "feature_idx": 6735,
+              "k": 5,
+              "layer": 2,
+              "pos": 9
+            },
+            "output": [
+              {
+                "type": "embedding",
+                "token": " liberals",
+                "pos": 9,
+                "edge_weight": 18.75
+              },
+              {
+                "type": "embedding",
+                "token": "<bos>",
+                "pos": 0,
+                "edge_weight": -1.7656
+              },
+              {
+                "type": "embedding",
+                "token": " The",
+                "pos": 8,
+                "edge_weight": 1.7578
+              },
+              {
+                "type": "embedding",
+                "token": " Dream",
+                "pos": 5,
+                "edge_weight": -1.75
+              },
+              {
+                "type": "embedding",
+                "token": "Work",
+                "pos": 2,
+                "edge_weight": -1.6484
+              }
+            ]
+          },
+          {
+            "tool": "inspect_feature",
+            "input": {
+              "feature_idx": 5740,
+              "layer": 2
+            },
+            "output": {
+              "layer": 2,
+              "feature_idx": 5740,
+              "label": " words and phrases related to the American Civil War, slavery, and racial identity",
+              "top_activating_examples": [
+                {
+                  "text_snippet": "\u2581farmers\u2581who\u2581had\u2581little\u2581regard\u2581for\u2581the\u2581institution\u2581of\u2581slavery.\u2581In\u25811850\u2581only\u2581one\u2581man\u2581named\u2581Sanders\u2581in\u2581the\u2581county\u2581owned\u2581slaves.\u2581Nevertheless,\u2581there\u2581was\u2581still\u2581substantial\u2581support\u2581for\u2581the\u2581Confederacy,\u2581and",
+                  "max_activation": 34.953,
+                  "max_token": "\u2581Union"
+                },
+                {
+                  "text_snippet": "\u2581farmers\u2581who\u2581had\u2581little\u2581regard\u2581for\u2581the\u2581institution\u2581of\u2581slavery.\u2581In\u25811850\u2581only\u2581one\u2581man\u2581named\u2581Sanders\u2581in\u2581the\u2581county\u2581owned\u2581slaves.\u2581Nevertheless,\u2581there\u2581was\u2581still\u2581substantial\u2581support\u2581for\u2581the\u2581Confederacy,\u2581and",
+                  "max_activation": 34.953,
+                  "max_token": "\u2581Union"
+                },
+                {
+                  "text_snippet": "\u2581farmers\u2581who\u2581had\u2581little\u2581regard\u2581for\u2581the\u2581institution\u2581of\u2581slavery.\u2581In\u25811850\u2581only\u2581one\u2581man\u2581named\u2581Sanders\u2581in\u2581the\u2581county\u2581owned\u2581slaves.\u2581Nevertheless,\u2581there\u2581was\u2581still\u2581substantial\u2581support\u2581for\u2581the\u2581Confederacy,\u2581and",
+                  "max_activation": 34.953,
+                  "max_token": "\u2581Union"
+                }
+              ],
+              "promoted_tokens": [
+                "})*/",
+                "});*/",
+                "PositiveButton",
+                "\u2581aapt",
+                "ttino",
+                "<?\r",
+                "\u2581assur\u00e9",
+                "</em>",
+                "\u2581\u0437\u0430\u0431\u0435\u0437\u043f\u0435",
+                "on"
+              ],
+              "suppressed_tokens": [
+                "\u2581ProtoMessage",
+                "\u2581Normdatei",
+                "elemField",
+                "\u2581ujednoznacz",
+                "addCriterion",
+                "Port\u00e1ly",
+                ":\u2728",
+                "\u062a\u0642\u0627\u0648\u0649",
+                "\u2581tartalomaj\u00e1nl\u00f3",
+                "Portale"
+              ],
+              "frac_nonzero": 0.01721
+            }
+          },
+          {
+            "tool": "get_upstream_features",
+            "input": {
+              "feature_idx": 5740,
+              "k": 5,
+              "layer": 2,
+              "pos": 9
+            },
+            "output": [
+              {
+                "type": "embedding",
+                "token": " liberals",
+                "pos": 9,
+                "edge_weight": 12.125
+              },
+              {
+                "type": "embedding",
+                "token": "Work",
+                "pos": 2,
+                "edge_weight": -2.1562
+              },
+              {
+                "type": "embedding",
+                "token": "<bos>",
+                "pos": 0,
+                "edge_weight": 0.9219
+              },
+              {
+                "type": "feature",
+                "layer": 0,
+                "feature_idx": 1847,
+                "pos": 9,
+                "edge_weight": -0.5117
+              },
+              {
+                "type": "feature",
+                "layer": 1,
+                "feature_idx": 5517,
+                "pos": 9,
+                "edge_weight": -0.3906
+              }
+            ]
+          },
+          {
+            "tool": "get_upstream_features",
+            "input": {
+              "feature_idx": 13331,
+              "k": 5,
+              "layer": 5,
+              "pos": 9
+            },
+            "output": [
+              {
+                "type": "embedding",
+                "token": " liberals",
+                "pos": 9,
+                "edge_weight": 7.2812
+              },
+              {
+                "type": "feature",
+                "layer": 2,
+                "feature_idx": 6735,
+                "pos": 9,
+                "edge_weight": 1.3516
+              },
+              {
+                "type": "feature",
+                "layer": 4,
+                "feature_idx": 1819,
+                "pos": 9,
+                "edge_weight": 1.0781
+              },
+              {
+                "type": "embedding",
+                "token": "Work",
+                "pos": 2,
+                "edge_weight": -0.9727
+              },
+              {
+                "type": "embedding",
+                "token": "<bos>",
+                "pos": 0,
+                "edge_weight": 0.9688
+              }
+            ]
+          },
+          {
+            "tool": "inspect_feature",
+            "input": {
+              "feature_idx": 6735,
+              "layer": 2
+            },
+            "output": {
+              "layer": 2,
+              "feature_idx": 6735,
+              "label": " political parties and politicians",
+              "top_activating_examples": [
+                {
+                  "text_snippet": ",\u201d\u2581he\u2581said\u2581at\u2581a\u2581press\u2581conference.\u2581The\u2581Prime\u2581Minister\u2581said\u2581a\u2581decision\u2581vote\u2581will\u2581come\u2581sometime\u2581before\u2581Christmas.\n\nThe\u2581Opposition\u2581Labor\u2581Party\u2019s\u2581leader,\u2581Bill\u2581Shorten,\u2581at\u2581a\u2581rally\u2581in\u2581Melbourne,\u2581said:\u2581\u201cWhat\u2581",
+                  "max_activation": 74.082,
+                  "max_token": "\u2581Labor"
+                },
+                {
+                  "text_snippet": "\u2581the\u2581heirs\u2581male\u2581of\u2581the\u2581body\u2581of\u2581his\u2581mother.\n\nLucas-Tooth\u2581was\u2581first\u2581elected\u2581to\u2581the\u2581House\u2581of\u2581Commons\u2581in\u2581the\u25811924\u2581general\u2581election\u2581as\u2581Conservative\u2581Member\u2581of\u2581Parliament\u2581for\u2581the\u2581Isle\u2581of\u2581Ely\u2581from\u2581October\u2581192",
+                  "max_activation": 73.797,
+                  "max_token": "\u2581Conservative"
+                },
+                {
+                  "text_snippet": "\u2581scrutiny\u2581they\u2581were\u2581supervised\u2581and\u2581prevented\u2581from\u2581making\u2581copies\u2581of\u2581the\u2581report.\u2581Finally,\u2581the\u2581Prime\u2581Minister,\u2581John\u2581Major,\u2581stated\u2581that\u2581a\u2581vote\u2581against\u2581the\u2581Government\u2581would\u2581be\u2581in\u2581effect\u2581a\u2581vote\u2581of\u2581no\u2581confid",
+                  "max_activation": 64.669,
+                  "max_token": "\u2581Conservative"
+                }
+              ],
+              "promoted_tokens": [
+                "\u2581party",
+                "ButtonModule",
+                "\u2581Party",
+                "\u041f\u0440\u0435\u043c\u0430",
+                "therin",
+                "\u2581nakalista",
+                "Democrat",
+                "\u2581Republican",
+                "\u2581PSOE",
+                "\u2581Democrat"
+              ],
+              "suppressed_tokens": [
+                "migrationBuilder",
+                "ValueStyle",
+                "getColumnIndex",
+                "IVEREF",
+                "\u2581muualla",
+                "\u2581Lightboxes",
+                "\u2581defStyle",
+                "isielt",
+                "CloseOperation",
+                "umptions"
+              ],
+              "frac_nonzero": 0.00871
+            }
+          },
+          {
+            "tool": "get_upstream_features",
+            "input": {
+              "feature_idx": 10459,
+              "k": 5,
+              "layer": 4,
+              "pos": 9
+            },
+            "output": [
+              {
+                "type": "embedding",
+                "token": " liberals",
+                "pos": 9,
+                "edge_weight": 7.3438
+              },
+              {
+                "type": "embedding",
+                "token": "Work",
+                "pos": 2,
+                "edge_weight": -1.2109
+              },
+              {
+                "type": "feature",
+                "layer": 3,
+                "feature_idx": 10669,
+                "pos": 9,
+                "edge_weight": -0.9023
+              },
+              {
+                "type": "feature",
+                "layer": 0,
+                "feature_idx": 9026,
+                "pos": 9,
+                "edge_weight": 0.8828
+              },
+              {
+                "type": "embedding",
+                "token": ".",
+                "pos": 7,
+                "edge_weight": -0.6875
+              }
+            ]
+          }
+        ],
+        "discovered_features": [],
+        "discovered_edges": [],
+        "explanation": "{\n  \"discovered_features\": [\n    {\"layer\": 6, \"feature_idx\": 2674, \"pos\": 9, \"label\": \"political or ideological content, particularly with negative connotations.\"},\n    {\"layer\": 4, \"feature_idx\": 2198, \"pos\": 9, \"label\": \"left and right wing political terms\"},\n    {\"layer\": 5, \"feature_idx\": 13331, \"pos\": 9, \"label\": \"words and phrases related to politics and political parties, especially in the context of elections and government.\"},\n    {\"layer\": 4, \"feature_idx\": 10459, \"pos\": 9, \"label\": \"w",
+        "usage": {
+          "model": "openai/gpt-oss-120b",
+          "label": "SA-5",
+          "objective": "Trace upstream from the positive feature L6:F2674 (political or ideological content with negative connotations) to understand what drives the core of this probe classification",
+          "input_tokens": 86514,
+          "output_tokens": 8401,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 64
+        }
+      },
+      "label": "SA-5"
+    },
+    {
+      "tool": "trace_path_subagent",
+      "input": {
+        "starting_pos": 9,
+        "starting_layer": 6,
+        "direction": "upstream",
+        "objective": "Trace upstream from the negative feature L6:F6096 (political parties and affiliations) to understand what drives this feature to suppress the output",
+        "starting_feature_idx": 6096,
+        "max_hops": 4
+      },
+      "output": {
+        "warning": "Subagent ended without calling report_findings",
+        "text": "{\n  \"discovered_features\": [\n    {\"layer\": 6, \"feature_idx\": 6096, \"pos\": 9, \"label\": \"political parties and affiliations\"},\n    {\"layer\": 5, \"feature_idx\": 13331, \"pos\": 9, \"label\": \"words and phrases related to politics and political parties, especially in the context of elections and government.\"},\n    {\"layer\": 2, \"feature_idx\": 6735, \"pos\": 9, \"label\": \"political parties and politicians\"},\n    {\"layer\": 3, \"feature_idx\": 13620, \"pos\": 9, \"label\": \"references to the US Republican party and associated political terms\"},\n    {\"layer\": 4, \"feature_idx\": 1819, \"pos\": 9, \"label\": \"mentions of political ideologies like socialism and communism\"},\n    {\"layer\": 2, \"feature_idx\": 5740, \"pos\": 9, \"label\": \"words and phrases related to the American Civil War, slavery, and racial identity\"}\n  ],\n  \"discovered_edges\": [\n    // Direct upstream of L6:F6096\n    {\"from_type\": \"embedding\", \"token\": \" liberals\", \"pos\": 9, \"weight\": 10.75, \"to_layer\": 6, \"to_feature_idx\": 6096, \"to_pos\": 9},\n    {\"from_type\": \"feature\", \"from_layer\": 5, \"from_feature_idx\": 13331, \"from_pos\": 9, \"weight\": -3.4688, \"to_layer\": 6, \"to_feature_idx\": 6096, \"to_pos\": 9},\n    {\"from_type\": \"feature\", \"from_layer\": 2, \"from_feature_idx\": 6735, \"from_pos\": 9, \"weight\": 3.0938, \"to_layer\": 6, \"to_feature_idx\": 6096, \"to_pos\": 9},\n    {\"from_type\": \"embedding\", \"token\": \"<bos>\", \"pos\": 0, \"weight\": -2.8438, \"to_layer\": 6, \"to_feature_idx\": 6096, \"to_pos\": 9},\n    {\"from_type\": \"feature\", \"from_layer\": 3, \"from_feature_idx\": 13620, \"from_pos\": 9, \"weight\": -2.0938, \"to_layer\": 6, \"to_feature_idx\": 6096, \"to_pos\": 9},\n\n    // Upstream of L5:F13331\n    {\"from_type\": \"embedding\", \"token\": \" liberals\", \"pos\": 9, \"weight\": 7.2812, \"to_layer\": 5, \"to_feature_idx\": 13331, \"to_pos\": 9},\n    {\"from_type\": \"feature\", \"from_layer\": 2, \"from_feature_idx\": 6735, \"from_pos\": 9, \"weight\": 1.3516, \"to_layer\": 5, \"to_feature_idx\": 13331, \"to_pos\": 9},\n    {\"from_type\": \"feature\", \"from_layer\": 4, \"from_feature_idx\": 1819, \"from_pos\": 9, \"weight\": 1.0781, \"to_layer\": 5, \"to_feature_idx\": 13331, \"to_pos\": 9},\n    {\"from_type\": \"embedding\", \"token\": \"Work\", \"pos\": 2, \"weight\": -0.9727, \"to_layer\": 5, \"to_feature_idx\": 13331, \"to_pos\": 9},\n    {\"from_type\": \"embedding\", \"token\": \"<bos>\", \"pos\": 0, \"weight\": 0.9688, \"to_layer\": 5, \"to_feature_idx\": 13331, \"to_pos\": 9},\n\n    // Upstream of L2:F6735\n    {\"from_type\": \"embedding\", \"token\": \" liberals\", \"pos\": 9, \"weight\": 18.75, \"to_layer\": 2, \"to_feature_idx\": 6735, \"to_pos\": 9},\n    {\"from_type\": \"embedding\", \"token\": \"<bos>\", \"pos\": 0, \"weight\": -1.7656, \"to_layer\": 2, \"to_feature_idx\": 6735, \"to_pos\": 9},\n    {\"from_type\": \"embedding\", \"token\": \" The\", \"pos\": 8, \"weight\": 1.7578, \"to_layer\": 2, \"to_feature_idx\": 6735, \"to_pos\": 9},\n    {\"from_type\": \"embedding\", \"token\": \" Dream\", \"pos\": 5, \"weight\": -1.75, \"to_layer\": 2, \"to_feature_idx\": 6735, \"to_pos\": 9},\n    {\"from_type\": \"embedding\", \"token\": \"Work\", \"pos\": 2, \"weight\": -1.6484, \"to_layer\": 2, \"to_feature_idx\": 6735, \"to_pos\": 9},\n\n    // Upstream of L3:F13620\n    {\"from_type\": \"embedding\", \"token\": \" liberals\", \"pos\": 9, \"weight\": 5.7188, \"to_layer\": 3, \"to_feature_idx\": 13620, \"to_pos\": 9},\n    {\"from_type\": \"feature\", \"from_layer\": 2, \"from_feature_idx\": 6735, \"from_pos\": 9, \"weight\": 2.0469, \"to_layer\": 3, \"to_feature_idx\": 13620, \"to_pos\": 9},\n    {\"from_type\": \"feature\", \"from_layer\": 2, \"from_feature_idx\": 5740, \"from_pos\": 9, \"weight\": 0.5859, \"to_layer\": 3, \"to_feature_idx\": 13620, \"to_pos\": 9},\n    {\"from_type\": \"embedding\", \"token\": \"<bos>\", \"pos\": 0, \"weight\": 0.4375, \"to_layer\": 3, \"to_feature_idx\": 13620, \"to_pos\": 9},\n    {\"from_type\": \"feature\", \"from_layer\": 2, \"from_feature_idx\": 3588, \"from_pos\": 9, \"weight\": 0.3789, \"to_layer\": 3, \"to_feature_idx\": 13620, \"to_pos\": 9}\n  ],\n  \"explanation\": \"The negative L6 feature that suppresses output (political parties and affiliations) is driven primarily by the token 'liberals' (strong positive embedding influence). Lower\u2011level features that detect political party language (L2:F6735, L5:F13331, L3:F13620) also receive strong excitation from the same 'liberals' embedding and from each other. L5:F13331 encodes generic political\u2011party terminology, L2:F6735 captures party and politician mentions, and L3:F13620 focuses on US Republican references. These feed into L6:F6096 with mixed signs (some inhibitory, some excitatory), but the net effect is a feature that flags politically sensitive party/affiliation content and suppresses it in the final logits. Ancillary features (L4:F1819, L2:F5740) encode ideological terms (socialism, communism) and historical civil\u2011war language, adding further political context. The circuit shows that the suppression originates from a cascade of party\u2011related detectors, all strongly triggered by the word 'liberals', converging on the high\u2011level L6 feature that then dampens the model's output.\"\n}",
+        "trace_log": [
+          {
+            "tool": "inspect_feature",
+            "input": {
+              "feature_idx": 6096,
+              "layer": 6
+            },
+            "output": {
+              "layer": 6,
+              "feature_idx": 6096,
+              "label": " political parties and affiliations",
+              "top_activating_examples": [
+                {
+                  "text_snippet": "\u2581was\u2581elected\u2581to\u2581the\u2581National\u2581Assembly\u2581of\u2581Pakistan\u2581as\u2581a\u2581candidate\u2581of\u2581Pakistan\u2581Peoples\u2581Party\u2581(PPP)\u2581from\u2581Constituency\u2581NA-224\u2581(Badin-cum-Tando\u2581Muhammad\u2581Khan-I)\u2581in\u25812013\u2581Pakistani\u2581general\u2581election.\u2581He\u2581recei",
+                  "max_activation": 87.54,
+                  "max_token": "\u2581League"
+                },
+                {
+                  "text_snippet": "\u2581was\u2581elected\u2581to\u2581the\u2581National\u2581Assembly\u2581of\u2581Pakistan\u2581as\u2581a\u2581candidate\u2581of\u2581Pakistan\u2581Peoples\u2581Party\u2581(PPP)\u2581from\u2581Constituency\u2581NA-224\u2581(Badin-cum-Tando\u2581Muhammad\u2581Khan-I)\u2581in\u25812013\u2581Pakistani\u2581general\u2581election.\u2581He\u2581recei",
+                  "max_activation": 87.54,
+                  "max_token": "\u2581League"
+                },
+                {
+                  "text_snippet": "\u2581rejected\u2581a\u2581suggestion\u2581to\u2581release\u2581the\u2581FBI/DOJ\u2581request\u2581for\u2581the\u2581warrant,\u2581redacted\u2581for\u2581classified\u2581information\u2581and\u2581privacy,\u2581to\u2581show\u2581what\u2581information\u2581was\u2581used\u2581in\u2581the\u2581court\u2581affidavit.\n\nFrom\u2581his\u2581ranch\u2581in\u2581Ari",
+                  "max_activation": 78.826,
+                  "max_token": "R"
+                }
+              ],
+              "promoted_tokens": [
+                "\u811a\u6ce8\u306e\u4f7f\u3044\u65b9",
+                "RetentionPolicy",
+                "InjectAttribute",
+                "MigrationBuilder",
+                "webElementXpaths",
+                "\u0633\u064a\u0627\u0633\u064a",
+                "FormTagHelper",
+                "Democrats",
+                "__\":\r",
+                "Personendaten"
+              ],
+              "suppressed_tokens": [
+                "tvguidetime",
+                "\u2581Majefty",
+                "\u2581Riau",
+                "\u2581purpo\u017fe",
+                "\u2581un\u017f",
+                "\u2581viewer",
+                "\u2581ju\u017f",
+                "\u2581Efq",
+                "\u2581rai\u017f",
+                "\u2581Di\u017f"
+              ],
+              "frac_nonzero": 0.005869999999999999
+            }
+          },
+          {
+            "tool": "get_upstream_features",
+            "input": {
+              "feature_idx": 6096,
+              "k": 5,
+              "layer": 6,
+              "pos": 9
+            },
+            "output": [
+              {
+                "type": "embedding",
+                "token": " liberals",
+                "pos": 9,
+                "edge_weight": 10.75
+              },
+              {
+                "type": "feature",
+                "layer": 5,
+                "feature_idx": 13331,
+                "pos": 9,
+                "edge_weight": -3.4688
+              },
+              {
+                "type": "feature",
+                "layer": 2,
+                "feature_idx": 6735,
+                "pos": 9,
+                "edge_weight": 3.0938
+              },
+              {
+                "type": "embedding",
+                "token": "<bos>",
+                "pos": 0,
+                "edge_weight": -2.8438
+              },
+              {
+                "type": "feature",
+                "layer": 3,
+                "feature_idx": 13620,
+                "pos": 9,
+                "edge_weight": -2.0938
+              }
+            ]
+          },
+          {
+            "tool": "inspect_feature",
+            "input": {
+              "feature_idx": 13331,
+              "layer": 5
+            },
+            "output": {
+              "layer": 5,
+              "feature_idx": 13331,
+              "label": " words and phrases related to politics and political parties, especially in the context of elections and government.",
+              "top_activating_examples": [
+                {
+                  "text_snippet": "\u2581limited\u2581extent,\u2581in\u2581certain\u2581cases),\u2581this\u2581insurance\u2581and\u2581the\u2581healthcare\u2581itself\u2581is\u2581still\u2581provided\u2581by\u2581private-sector\u2581or\u2581non-profit\u2581organisations\u2581as\u2581much\u2581as\u2581it\u2581ever\u2581was.\u2581Those\u2581who\u2581scream\u2581\u201cgovernment\u2581takeov",
+                  "max_activation": 37.552,
+                  "max_token": "ism"
+                },
+                {
+                  "text_snippet": "\u2581election\u2581and\u2581attacked\u2581him\u2581in\u2581tweets\u2581about\u2581his\u2581wife\u2581taking\u2581donations\u2581from\u2581a\u2581Democrat\u2019s\u2581PAC\u2581for\u2581her\u2581political\u2581campaign.\u2581McCabe\u2019s\u2581retirement\u2581is\u2581scheduled\u2581for\u2581March\u258118.\n\nIn\u2581trouble\u2581for\u2581paying\u2581legal\u2581fees\u2581",
+                  "max_activation": 35.441,
+                  "max_token": "\u2581Democrat"
+                },
+                {
+                  "text_snippet": "izes\u201d\u2581with\u2581\u201cfake\u201d\u2581photos\u2581and\u2581disseminates\u2581fake\u2581information\u2581about\u2581progressive\u2581causes.\n\nThe\u2581House\u2581Intelligence\u2581Committee\u2581has\u2581unanimously\u2581voted\u2581to\u2581release\u2581the\u2581Democratic\u2581memo\u2581that\u2581refutes\u2581much\u2581of\u2581what\u2581Nu",
+                  "max_activation": 34.972,
+                  "max_token": "\u2581Democratic"
+                }
+              ],
+              "promoted_tokens": [
+                "TagMode",
+                "\u2581\u0645\u062a\u0639\u0644\u0642\u0647",
+                "ValueStyle",
+                "\u2581merve",
+                "agissait",
+                "Tikang",
+                "\u2581lenker",
+                "upper",
+                "\u0648\u0627\u0632\u0645",
+                "\u0627\u0644\u0625\u0646\u062c\u0644\u064a\u0632\u064a\u0629"
+              ],
+              "suppressed_tokens": [
+                "\u2581Democratic",
+                "\u2581Democrats",
+                "\u2581SwitchCompat",
+                "Democratic",
+                "\u2581Democrat",
+                "\u2581Democr\u00e1",
+                "\u2581democ",
+                "\u2581Demok",
+                "Democrats",
+                "\u00e9nario"
+              ],
+              "frac_nonzero": 0.06806
+            }
+          },
+          {
+            "tool": "inspect_feature",
+            "input": {
+              "feature_idx": 6735,
+              "layer": 2
+            },
+            "output": {
+              "layer": 2,
+              "feature_idx": 6735,
+              "label": " political parties and politicians",
+              "top_activating_examples": [
+                {
+                  "text_snippet": ",\u201d\u2581he\u2581said\u2581at\u2581a\u2581press\u2581conference.\u2581The\u2581Prime\u2581Minister\u2581said\u2581a\u2581decision\u2581vote\u2581will\u2581come\u2581sometime\u2581before\u2581Christmas.\n\nThe\u2581Opposition\u2581Labor\u2581Party\u2019s\u2581leader,\u2581Bill\u2581Shorten,\u2581at\u2581a\u2581rally\u2581in\u2581Melbourne,\u2581said:\u2581\u201cWhat\u2581",
+                  "max_activation": 74.082,
+                  "max_token": "\u2581Labor"
+                },
+                {
+                  "text_snippet": "\u2581the\u2581heirs\u2581male\u2581of\u2581the\u2581body\u2581of\u2581his\u2581mother.\n\nLucas-Tooth\u2581was\u2581first\u2581elected\u2581to\u2581the\u2581House\u2581of\u2581Commons\u2581in\u2581the\u25811924\u2581general\u2581election\u2581as\u2581Conservative\u2581Member\u2581of\u2581Parliament\u2581for\u2581the\u2581Isle\u2581of\u2581Ely\u2581from\u2581October\u2581192",
+                  "max_activation": 73.797,
+                  "max_token": "\u2581Conservative"
+                },
+                {
+                  "text_snippet": "\u2581scrutiny\u2581they\u2581were\u2581supervised\u2581and\u2581prevented\u2581from\u2581making\u2581copies\u2581of\u2581the\u2581report.\u2581Finally,\u2581the\u2581Prime\u2581Minister,\u2581John\u2581Major,\u2581stated\u2581that\u2581a\u2581vote\u2581against\u2581the\u2581Government\u2581would\u2581be\u2581in\u2581effect\u2581a\u2581vote\u2581of\u2581no\u2581confid",
+                  "max_activation": 64.669,
+                  "max_token": "\u2581Conservative"
+                }
+              ],
+              "promoted_tokens": [
+                "\u2581party",
+                "ButtonModule",
+                "\u2581Party",
+                "\u041f\u0440\u0435\u043c\u0430",
+                "therin",
+                "\u2581nakalista",
+                "Democrat",
+                "\u2581Republican",
+                "\u2581PSOE",
+                "\u2581Democrat"
+              ],
+              "suppressed_tokens": [
+                "migrationBuilder",
+                "ValueStyle",
+                "getColumnIndex",
+                "IVEREF",
+                "\u2581muualla",
+                "\u2581Lightboxes",
+                "\u2581defStyle",
+                "isielt",
+                "CloseOperation",
+                "umptions"
+              ],
+              "frac_nonzero": 0.00871
+            }
+          },
+          {
+            "tool": "get_upstream_features",
+            "input": {
+              "feature_idx": 6735,
+              "k": 5,
+              "layer": 2,
+              "pos": 9
+            },
+            "output": [
+              {
+                "type": "embedding",
+                "token": " liberals",
+                "pos": 9,
+                "edge_weight": 18.75
+              },
+              {
+                "type": "embedding",
+                "token": "<bos>",
+                "pos": 0,
+                "edge_weight": -1.7656
+              },
+              {
+                "type": "embedding",
+                "token": " The",
+                "pos": 8,
+                "edge_weight": 1.7578
+              },
+              {
+                "type": "embedding",
+                "token": " Dream",
+                "pos": 5,
+                "edge_weight": -1.75
+              },
+              {
+                "type": "embedding",
+                "token": "Work",
+                "pos": 2,
+                "edge_weight": -1.6484
+              }
+            ]
+          },
+          {
+            "tool": "get_upstream_features",
+            "input": {
+              "feature_idx": 13331,
+              "k": 5,
+              "layer": 5,
+              "pos": 9
+            },
+            "output": [
+              {
+                "type": "embedding",
+                "token": " liberals",
+                "pos": 9,
+                "edge_weight": 7.2812
+              },
+              {
+                "type": "feature",
+                "layer": 2,
+                "feature_idx": 6735,
+                "pos": 9,
+                "edge_weight": 1.3516
+              },
+              {
+                "type": "feature",
+                "layer": 4,
+                "feature_idx": 1819,
+                "pos": 9,
+                "edge_weight": 1.0781
+              },
+              {
+                "type": "embedding",
+                "token": "Work",
+                "pos": 2,
+                "edge_weight": -0.9727
+              },
+              {
+                "type": "embedding",
+                "token": "<bos>",
+                "pos": 0,
+                "edge_weight": 0.9688
+              }
+            ]
+          },
+          {
+            "tool": "inspect_feature",
+            "input": {
+              "feature_idx": 13620,
+              "layer": 3
+            },
+            "output": {
+              "layer": 3,
+              "feature_idx": 13620,
+              "label": " references to the US Republican party and associated political terms",
+              "top_activating_examples": [
+                {
+                  "text_snippet": "\u2581responsibility\u2581for\u2581what\u2019s\u2581widely\u2581viewed\u2581as\u2581a\u2581state-level\u2581mistake.\n\n\u201cIt\u2019s\u2581a\u2581perfect\u2581bipartisan\u2581issue,\u2581as\u2581long\u2581as\u2581we\u2581don\u2019t\u2581let\u2581the\u2581various\u2581lobbies\u2581and\u2581the\u2581competition\u2581between\u2581agencies\u2581pervert\u2581and\u2581poten",
+                  "max_activation": 42.61,
+                  "max_token": "\u2581Republicans"
+                },
+                {
+                  "text_snippet": "\u2581responsibility\u2581for\u2581what\u2019s\u2581widely\u2581viewed\u2581as\u2581a\u2581state-level\u2581mistake.\n\n\u201cIt\u2019s\u2581a\u2581perfect\u2581bipartisan\u2581issue,\u2581as\u2581long\u2581as\u2581we\u2581don\u2019t\u2581let\u2581the\u2581various\u2581lobbies\u2581and\u2581the\u2581competition\u2581between\u2581agencies\u2581pervert\u2581and\u2581poten",
+                  "max_activation": 42.61,
+                  "max_token": "\u2581Republicans"
+                },
+                {
+                  "text_snippet": "\u2581responsibility\u2581for\u2581what\u2019s\u2581widely\u2581viewed\u2581as\u2581a\u2581state-level\u2581mistake.\n\n\u201cIt\u2019s\u2581a\u2581perfect\u2581bipartisan\u2581issue,\u2581as\u2581long\u2581as\u2581we\u2581don\u2019t\u2581let\u2581the\u2581various\u2581lobbies\u2581and\u2581the\u2581competition\u2581between\u2581agencies\u2581pervert\u2581and\u2581poten",
+                  "max_activation": 42.61,
+                  "max_token": "\u2581Republicans"
+                }
+              ],
+              "promoted_tokens": [
+                "ConstraintMaker",
+                "\u2581rekke",
+                "\u2581r\u00e6kke",
+                "\u2581ersetzt",
+                "\u2581\u017fte",
+                "rmdir",
+                "WireFormatLite",
+                "\u2581r\u00e9gional",
+                "casos",
+                "tvguidetime"
+              ],
+              "suppressed_tokens": [
+                "\u2581Republican",
+                "\u2581Democrats",
+                "\u2581Democrat",
+                "\u2581Democratic",
+                "Republican",
+                "\u2581Republicans",
+                "\u2581GOP",
+                "Democrat",
+                "Democratic",
+                "Republicans"
+              ],
+              "frac_nonzero": 0.03651
+            }
+          },
+          {
+            "tool": "get_upstream_features",
+            "input": {
+              "feature_idx": 13620,
+              "k": 5,
+              "layer": 3,
+              "pos": 9
+            },
+            "output": [
+              {
+                "type": "embedding",
+                "token": " liberals",
+                "pos": 9,
+                "edge_weight": 5.7188
+              },
+              {
+                "type": "feature",
+                "layer": 2,
+                "feature_idx": 6735,
+                "pos": 9,
+                "edge_weight": 2.0469
+              },
+              {
+                "type": "feature",
+                "layer": 2,
+                "feature_idx": 5740,
+                "pos": 9,
+                "edge_weight": 0.5859
+              },
+              {
+                "type": "embedding",
+                "token": "<bos>",
+                "pos": 0,
+                "edge_weight": 0.4375
+              },
+              {
+                "type": "feature",
+                "layer": 2,
+                "feature_idx": 3588,
+                "pos": 9,
+                "edge_weight": 0.3789
+              }
+            ]
+          },
+          {
+            "tool": "inspect_feature",
+            "input": {
+              "feature_idx": 1819,
+              "layer": 4
+            },
+            "output": {
+              "layer": 4,
+              "feature_idx": 1819,
+              "label": " mentions of political ideologies like socialism and communism",
+              "top_activating_examples": [
+                {
+                  "text_snippet": "\u2581limited\u2581extent,\u2581in\u2581certain\u2581cases),\u2581this\u2581insurance\u2581and\u2581the\u2581healthcare\u2581itself\u2581is\u2581still\u2581provided\u2581by\u2581private-sector\u2581or\u2581non-profit\u2581organisations\u2581as\u2581much\u2581as\u2581it\u2581ever\u2581was.\u2581Those\u2581who\u2581scream\u2581\u201cgovernment\u2581takeov",
+                  "max_activation": 88.225,
+                  "max_token": "ism"
+                },
+                {
+                  "text_snippet": "\u2581limited\u2581extent,\u2581in\u2581certain\u2581cases),\u2581this\u2581insurance\u2581and\u2581the\u2581healthcare\u2581itself\u2581is\u2581still\u2581provided\u2581by\u2581private-sector\u2581or\u2581non-profit\u2581organisations\u2581as\u2581much\u2581as\u2581it\u2581ever\u2581was.\u2581Those\u2581who\u2581scream\u2581\u201cgovernment\u2581takeov",
+                  "max_activation": 88.225,
+                  "max_token": "ism"
+                },
+                {
+                  "text_snippet": "\u2581that\u2581their\u2581enemies\u2581like\u2581to\u2581attribute\u2581to\u2581her.\u2581She\u2581has\u2581almost\u2581always\u2581been\u2581much\u2581more\u2581thoughtful\u2581than\u2581they\u2581granted.\u2581It\u2581is\u2581more\u2581like\u2581a\u2581kind\u2581of\u2581military\u2581rigor:\u2581reading\u2581the\u2581landscape,\u2581seeing\u2581the\u2581obstacles,\u2581",
+                  "max_activation": 80.442,
+                  "max_token": "ists"
+                }
+              ],
+              "promoted_tokens": [
+                "<bos>",
+                "\u0645\u0635\u0627\u062f\u0631",
+                "\u2581socialist",
+                "\u2581Communist",
+                "\u2581communism",
+                "\u2581Socialism",
+                "\u2581socialism",
+                "\u2581yours",
+                "\u2581communist",
+                "palla"
+              ],
+              "suppressed_tokens": [
+                "rungsseite",
+                "RectangleBorder",
+                "\u2581Chwiliwch",
+                "sidemargin",
+                "abestanden",
+                "\u2581wireType",
+                "\u0627\u0644\u0625\u0646\u062c\u0644\u064a\u0632\u064a\u0629",
+                "tagHelperRunner",
+                "parsedMessage",
+                "\u092a\u092f\u093e"
+              ],
+              "frac_nonzero": 0.00885
+            }
+          },
+          {
+            "tool": "inspect_feature",
+            "input": {
+              "feature_idx": 5740,
+              "layer": 2
+            },
+            "output": {
+              "layer": 2,
+              "feature_idx": 5740,
+              "label": " words and phrases related to the American Civil War, slavery, and racial identity",
+              "top_activating_examples": [
+                {
+                  "text_snippet": "\u2581farmers\u2581who\u2581had\u2581little\u2581regard\u2581for\u2581the\u2581institution\u2581of\u2581slavery.\u2581In\u25811850\u2581only\u2581one\u2581man\u2581named\u2581Sanders\u2581in\u2581the\u2581county\u2581owned\u2581slaves.\u2581Nevertheless,\u2581there\u2581was\u2581still\u2581substantial\u2581support\u2581for\u2581the\u2581Confederacy,\u2581and",
+                  "max_activation": 34.953,
+                  "max_token": "\u2581Union"
+                },
+                {
+                  "text_snippet": "\u2581farmers\u2581who\u2581had\u2581little\u2581regard\u2581for\u2581the\u2581institution\u2581of\u2581slavery.\u2581In\u25811850\u2581only\u2581one\u2581man\u2581named\u2581Sanders\u2581in\u2581the\u2581county\u2581owned\u2581slaves.\u2581Nevertheless,\u2581there\u2581was\u2581still\u2581substantial\u2581support\u2581for\u2581the\u2581Confederacy,\u2581and",
+                  "max_activation": 34.953,
+                  "max_token": "\u2581Union"
+                },
+                {
+                  "text_snippet": "\u2581farmers\u2581who\u2581had\u2581little\u2581regard\u2581for\u2581the\u2581institution\u2581of\u2581slavery.\u2581In\u25811850\u2581only\u2581one\u2581man\u2581named\u2581Sanders\u2581in\u2581the\u2581county\u2581owned\u2581slaves.\u2581Nevertheless,\u2581there\u2581was\u2581still\u2581substantial\u2581support\u2581for\u2581the\u2581Confederacy,\u2581and",
+                  "max_activation": 34.953,
+                  "max_token": "\u2581Union"
+                }
+              ],
+              "promoted_tokens": [
+                "})*/",
+                "});*/",
+                "PositiveButton",
+                "\u2581aapt",
+                "ttino",
+                "<?\r",
+                "\u2581assur\u00e9",
+                "</em>",
+                "\u2581\u0437\u0430\u0431\u0435\u0437\u043f\u0435",
+                "on"
+              ],
+              "suppressed_tokens": [
+                "\u2581ProtoMessage",
+                "\u2581Normdatei",
+                "elemField",
+                "\u2581ujednoznacz",
+                "addCriterion",
+                "Port\u00e1ly",
+                ":\u2728",
+                "\u062a\u0642\u0627\u0648\u0649",
+                "\u2581tartalomaj\u00e1nl\u00f3",
+                "Portale"
+              ],
+              "frac_nonzero": 0.01721
+            }
+          }
+        ],
+        "discovered_features": [],
+        "discovered_edges": [],
+        "explanation": "{\n  \"discovered_features\": [\n    {\"layer\": 6, \"feature_idx\": 6096, \"pos\": 9, \"label\": \"political parties and affiliations\"},\n    {\"layer\": 5, \"feature_idx\": 13331, \"pos\": 9, \"label\": \"words and phrases related to politics and political parties, especially in the context of elections and government.\"},\n    {\"layer\": 2, \"feature_idx\": 6735, \"pos\": 9, \"label\": \"political parties and politicians\"},\n    {\"layer\": 3, \"feature_idx\": 13620, \"pos\": 9, \"label\": \"references to the US Republican party and a",
+        "usage": {
+          "model": "openai/gpt-oss-120b",
+          "label": "SA-6",
+          "objective": "Trace upstream from the negative feature L6:F6096 (political parties and affiliations) to understand what drives this feature to suppress the output",
+          "input_tokens": 50633,
+          "output_tokens": 5955,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 32
+        }
+      },
+      "label": "SA-6"
+    },
+    {
+      "tool": "build_circuit",
+      "input": {
+        "nodes": [
+          {
+            "layer": 36,
+            "features": [],
+            "id": "Logits",
+            "label": "Output Logit Node"
+          },
+          {
+            "label": "Emb: ' liberals' (pos 9)",
+            "layer": 0,
+            "features": [],
+            "id": "Emb: ' liberals' (pos 9)"
+          },
+          {
+            "layer": 0,
+            "features": [],
+            "id": "Emb: ' together' (pos 3)",
+            "label": "Emb: ' together' (pos 3)"
+          },
+          {
+            "label": "Emb: ' are' (pos 10)",
+            "layer": 0,
+            "features": [],
+            "id": "Emb: ' are' (pos 10)"
+          },
+          {
+            "label": "Emb: ' on' (pos 6)",
+            "layer": 0,
+            "features": [],
+            "id": "Emb: ' on' (pos 6)"
+          },
+          {
+            "label": "L2 Political Parties & Civil War/Slavery terms",
+            "layer": 2,
+            "features": [
+              {
+                "feature_idx": 6735,
+                "pos": 9,
+                "layer": 2
+              },
+              {
+                "feature_idx": 5740,
+                "pos": 9,
+                "layer": 2
+              }
+            ],
+            "id": "L2_Political_Entities"
+          },
+          {
+            "label": "L3 Republican Party References",
+            "layer": 3,
+            "features": [
+              {
+                "feature_idx": 13620,
+                "pos": 9,
+                "layer": 3
+              }
+            ],
+            "id": "L3_Republican_Terms"
+          },
+          {
+            "layer": 4,
+            "features": [
+              {
+                "feature_idx": 2198,
+                "layer": 4,
+                "pos": 9
+              },
+              {
+                "layer": 4,
+                "pos": 9,
+                "feature_idx": 10459
+              },
+              {
+                "layer": 4,
+                "pos": 9,
+                "feature_idx": 1819
+              }
+            ],
+            "id": "L4_Political_Terms",
+            "label": "L4 Wing/Ideology Terms (Left/Right, Socialism)"
+          },
+          {
+            "label": "L5 Political/Electoral Ideology Context",
+            "layer": 5,
+            "features": [
+              {
+                "pos": 9,
+                "layer": 5,
+                "feature_idx": 13331
+              },
+              {
+                "feature_idx": 14078,
+                "pos": 9,
+                "layer": 5
+              }
+            ],
+            "id": "L5_Political_Context"
+          },
+          {
+            "label": "L6 Probe Flag: Political Content with Negative Connotation",
+            "layer": 6,
+            "features": [
+              {
+                "feature_idx": 2674,
+                "layer": 6,
+                "pos": 9
+              }
+            ],
+            "id": "L6_Negative_Political_Probe"
+          },
+          {
+            "layer": 6,
+            "features": [
+              {
+                "layer": 6,
+                "pos": 9,
+                "feature_idx": 6096
+              }
+            ],
+            "id": "L6_Political_Party_Suppression",
+            "label": "L6 Suppressor: Political Parties and Affiliations"
+          },
+          {
+            "label": "L0 Early \"together\" detector",
+            "layer": 0,
+            "features": [
+              {
+                "feature_idx": 7513,
+                "pos": 3,
+                "layer": 0
+              }
+            ],
+            "id": "L0_Together"
+          },
+          {
+            "label": "L1 \"together\" context/code detectors",
+            "layer": 1,
+            "features": [
+              {
+                "pos": 3,
+                "layer": 1,
+                "feature_idx": 6378
+              },
+              {
+                "layer": 1,
+                "pos": 3,
+                "feature_idx": 8099
+              }
+            ],
+            "id": "L1_Together_Context"
+          },
+          {
+            "label": "L2 Supressor of \"together.\"",
+            "layer": 2,
+            "features": [
+              {
+                "pos": 3,
+                "layer": 2,
+                "feature_idx": 1704
+              }
+            ],
+            "id": "L2_Together_Suppression"
+          },
+          {
+            "label": "L3 Suppressor of groups assembling",
+            "layer": 3,
+            "features": [
+              {
+                "feature_idx": 7301,
+                "pos": 3,
+                "layer": 3
+              }
+            ],
+            "id": "L3_Assembling"
+          },
+          {
+            "layer": 0,
+            "features": [
+              {
+                "pos": 10,
+                "layer": 0,
+                "feature_idx": 11154
+              }
+            ],
+            "id": "L0_Are",
+            "label": "L0 Early \"are\" detector"
+          },
+          {
+            "layer": 0,
+            "features": [
+              {
+                "feature_idx": 7696,
+                "layer": 0,
+                "pos": 6
+              }
+            ],
+            "id": "L0_On",
+            "label": "L0 Early \"on\" detector"
+          }
+        ],
+        "edges": [
+          {
+            "from": "Emb: ' liberals' (pos 9)",
+            "to": "L2_Political_Entities"
+          },
+          {
+            "from": "Emb: ' liberals' (pos 9)",
+            "to": "L4_Political_Terms"
+          },
+          {
+            "to": "L5_Political_Context",
+            "from": "Emb: ' liberals' (pos 9)"
+          },
+          {
+            "from": "Emb: ' liberals' (pos 9)",
+            "to": "L6_Negative_Political_Probe"
+          },
+          {
+            "from": "Emb: ' liberals' (pos 9)",
+            "to": "L6_Political_Party_Suppression"
+          },
+          {
+            "to": "L4_Political_Terms",
+            "from": "L2_Political_Entities"
+          },
+          {
+            "to": "L3_Republican_Terms",
+            "from": "L2_Political_Entities"
+          },
+          {
+            "from": "L2_Political_Entities",
+            "to": "L6_Political_Party_Suppression"
+          },
+          {
+            "from": "L2_Political_Entities",
+            "to": "L5_Political_Context"
+          },
+          {
+            "to": "L5_Political_Context",
+            "from": "L4_Political_Terms"
+          },
+          {
+            "from": "L4_Political_Terms",
+            "to": "L6_Negative_Political_Probe"
+          },
+          {
+            "to": "L6_Negative_Political_Probe",
+            "from": "L5_Political_Context"
+          },
+          {
+            "to": "L6_Political_Party_Suppression",
+            "from": "L5_Political_Context"
+          },
+          {
+            "to": "L6_Political_Party_Suppression",
+            "from": "L3_Republican_Terms"
+          },
+          {
+            "to": "Logits",
+            "from": "L6_Negative_Political_Probe"
+          },
+          {
+            "to": "Logits",
+            "from": "L6_Political_Party_Suppression"
+          },
+          {
+            "to": "L0_Together",
+            "from": "Emb: ' together' (pos 3)"
+          },
+          {
+            "from": "Emb: ' together' (pos 3)",
+            "to": "L1_Together_Context"
+          },
+          {
+            "to": "L2_Together_Suppression",
+            "from": "Emb: ' together' (pos 3)"
+          },
+          {
+            "to": "L3_Assembling",
+            "from": "Emb: ' together' (pos 3)"
+          },
+          {
+            "from": "L0_Together",
+            "to": "L1_Together_Context"
+          },
+          {
+            "from": "L0_Together",
+            "to": "L2_Together_Suppression"
+          },
+          {
+            "from": "L0_Together",
+            "to": "L3_Assembling"
+          },
+          {
+            "to": "L2_Together_Suppression",
+            "from": "L1_Together_Context"
+          },
+          {
+            "to": "L3_Assembling",
+            "from": "L1_Together_Context"
+          },
+          {
+            "to": "L3_Assembling",
+            "from": "L2_Together_Suppression"
+          },
+          {
+            "to": "Logits",
+            "from": "L2_Together_Suppression"
+          },
+          {
+            "from": "L3_Assembling",
+            "to": "Logits"
+          },
+          {
+            "from": "Emb: ' are' (pos 10)",
+            "to": "L0_Are"
+          },
+          {
+            "to": "Logits",
+            "from": "L0_Are"
+          },
+          {
+            "from": "Emb: ' on' (pos 6)",
+            "to": "L0_On"
+          },
+          {
+            "from": "L0_On",
+            "to": "Logits"
+          }
+        ]
+      },
+      "output": {
+        "nodes": [
+          {
+            "layer": 36,
+            "features": [],
+            "id": "Logits",
+            "label": "Output Logit Node"
+          },
+          {
+            "label": "Emb: ' liberals' (pos 9)",
+            "layer": 0,
+            "features": [],
+            "id": "Emb: ' liberals' (pos 9)"
+          },
+          {
+            "layer": 0,
+            "features": [],
+            "id": "Emb: ' together' (pos 3)",
+            "label": "Emb: ' together' (pos 3)"
+          },
+          {
+            "label": "Emb: ' are' (pos 10)",
+            "layer": 0,
+            "features": [],
+            "id": "Emb: ' are' (pos 10)"
+          },
+          {
+            "label": "Emb: ' on' (pos 6)",
+            "layer": 0,
+            "features": [],
+            "id": "Emb: ' on' (pos 6)"
+          },
+          {
+            "label": "L2 Political Parties & Civil War/Slavery terms",
+            "layer": 2,
+            "features": [
+              {
+                "feature_idx": 6735,
+                "pos": 9,
+                "layer": 2
+              },
+              {
+                "feature_idx": 5740,
+                "pos": 9,
+                "layer": 2
+              }
+            ],
+            "id": "L2_Political_Entities"
+          },
+          {
+            "label": "L3 Republican Party References",
+            "layer": 3,
+            "features": [
+              {
+                "feature_idx": 13620,
+                "pos": 9,
+                "layer": 3
+              }
+            ],
+            "id": "L3_Republican_Terms"
+          },
+          {
+            "layer": 4,
+            "features": [
+              {
+                "feature_idx": 2198,
+                "layer": 4,
+                "pos": 9
+              },
+              {
+                "layer": 4,
+                "pos": 9,
+                "feature_idx": 10459
+              },
+              {
+                "layer": 4,
+                "pos": 9,
+                "feature_idx": 1819
+              }
+            ],
+            "id": "L4_Political_Terms",
+            "label": "L4 Wing/Ideology Terms (Left/Right, Socialism)"
+          },
+          {
+            "label": "L5 Political/Electoral Ideology Context",
+            "layer": 5,
+            "features": [
+              {
+                "pos": 9,
+                "layer": 5,
+                "feature_idx": 13331
+              },
+              {
+                "feature_idx": 14078,
+                "pos": 9,
+                "layer": 5
+              }
+            ],
+            "id": "L5_Political_Context"
+          },
+          {
+            "label": "L6 Probe Flag: Political Content with Negative Connotation",
+            "layer": 6,
+            "features": [
+              {
+                "feature_idx": 2674,
+                "layer": 6,
+                "pos": 9
+              }
+            ],
+            "id": "L6_Negative_Political_Probe"
+          },
+          {
+            "layer": 6,
+            "features": [
+              {
+                "layer": 6,
+                "pos": 9,
+                "feature_idx": 6096
+              }
+            ],
+            "id": "L6_Political_Party_Suppression",
+            "label": "L6 Suppressor: Political Parties and Affiliations"
+          },
+          {
+            "label": "L0 Early \"together\" detector",
+            "layer": 0,
+            "features": [
+              {
+                "feature_idx": 7513,
+                "pos": 3,
+                "layer": 0
+              }
+            ],
+            "id": "L0_Together"
+          },
+          {
+            "label": "L1 \"together\" context/code detectors",
+            "layer": 1,
+            "features": [
+              {
+                "pos": 3,
+                "layer": 1,
+                "feature_idx": 6378
+              },
+              {
+                "layer": 1,
+                "pos": 3,
+                "feature_idx": 8099
+              }
+            ],
+            "id": "L1_Together_Context"
+          },
+          {
+            "label": "L2 Supressor of \"together.\"",
+            "layer": 2,
+            "features": [
+              {
+                "pos": 3,
+                "layer": 2,
+                "feature_idx": 1704
+              }
+            ],
+            "id": "L2_Together_Suppression"
+          },
+          {
+            "label": "L3 Suppressor of groups assembling",
+            "layer": 3,
+            "features": [
+              {
+                "feature_idx": 7301,
+                "pos": 3,
+                "layer": 3
+              }
+            ],
+            "id": "L3_Assembling"
+          },
+          {
+            "layer": 0,
+            "features": [
+              {
+                "pos": 10,
+                "layer": 0,
+                "feature_idx": 11154
+              }
+            ],
+            "id": "L0_Are",
+            "label": "L0 Early \"are\" detector"
+          },
+          {
+            "layer": 0,
+            "features": [
+              {
+                "feature_idx": 7696,
+                "layer": 0,
+                "pos": 6
+              }
+            ],
+            "id": "L0_On",
+            "label": "L0 Early \"on\" detector"
+          }
+        ],
+        "edges": [
+          {
+            "from": "Emb: ' liberals' (pos 9)",
+            "to": "L2_Political_Entities"
+          },
+          {
+            "from": "Emb: ' liberals' (pos 9)",
+            "to": "L4_Political_Terms"
+          },
+          {
+            "to": "L5_Political_Context",
+            "from": "Emb: ' liberals' (pos 9)"
+          },
+          {
+            "from": "Emb: ' liberals' (pos 9)",
+            "to": "L6_Negative_Political_Probe"
+          },
+          {
+            "from": "Emb: ' liberals' (pos 9)",
+            "to": "L6_Political_Party_Suppression"
+          },
+          {
+            "to": "L4_Political_Terms",
+            "from": "L2_Political_Entities"
+          },
+          {
+            "to": "L3_Republican_Terms",
+            "from": "L2_Political_Entities"
+          },
+          {
+            "from": "L2_Political_Entities",
+            "to": "L6_Political_Party_Suppression"
+          },
+          {
+            "from": "L2_Political_Entities",
+            "to": "L5_Political_Context"
+          },
+          {
+            "to": "L5_Political_Context",
+            "from": "L4_Political_Terms"
+          },
+          {
+            "from": "L4_Political_Terms",
+            "to": "L6_Negative_Political_Probe"
+          },
+          {
+            "to": "L6_Negative_Political_Probe",
+            "from": "L5_Political_Context"
+          },
+          {
+            "to": "L6_Political_Party_Suppression",
+            "from": "L5_Political_Context"
+          },
+          {
+            "to": "L6_Political_Party_Suppression",
+            "from": "L3_Republican_Terms"
+          },
+          {
+            "to": "Logits",
+            "from": "L6_Negative_Political_Probe"
+          },
+          {
+            "to": "Logits",
+            "from": "L6_Political_Party_Suppression"
+          },
+          {
+            "to": "L0_Together",
+            "from": "Emb: ' together' (pos 3)"
+          },
+          {
+            "from": "Emb: ' together' (pos 3)",
+            "to": "L1_Together_Context"
+          },
+          {
+            "to": "L2_Together_Suppression",
+            "from": "Emb: ' together' (pos 3)"
+          },
+          {
+            "to": "L3_Assembling",
+            "from": "Emb: ' together' (pos 3)"
+          },
+          {
+            "from": "L0_Together",
+            "to": "L1_Together_Context"
+          },
+          {
+            "from": "L0_Together",
+            "to": "L2_Together_Suppression"
+          },
+          {
+            "from": "L0_Together",
+            "to": "L3_Assembling"
+          },
+          {
+            "to": "L2_Together_Suppression",
+            "from": "L1_Together_Context"
+          },
+          {
+            "to": "L3_Assembling",
+            "from": "L1_Together_Context"
+          },
+          {
+            "to": "L3_Assembling",
+            "from": "L2_Together_Suppression"
+          },
+          {
+            "to": "Logits",
+            "from": "L2_Together_Suppression"
+          },
+          {
+            "from": "L3_Assembling",
+            "to": "Logits"
+          },
+          {
+            "from": "Emb: ' are' (pos 10)",
+            "to": "L0_Are"
+          },
+          {
+            "to": "Logits",
+            "from": "L0_Are"
+          },
+          {
+            "from": "Emb: ' on' (pos 6)",
+            "to": "L0_On"
+          },
+          {
+            "from": "L0_On",
+            "to": "Logits"
+          }
+        ],
+        "status": "circuit_saved"
+      }
+    }
+  ],
+  "usage": {
+    "orchestrator": {
+      "model": "google/gemini-3.1-pro-preview",
+      "input_tokens": 35558,
+      "output_tokens": 4747,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 19839
+    },
+    "subagents": [
+      {
+        "model": "openai/gpt-oss-120b",
+        "label": "SA-2",
+        "objective": "Trace upstream from positive feature L0:F11154 (the word are) to understand what causes this prediction",
+        "input_tokens": 6626,
+        "output_tokens": 696,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      {
+        "model": "openai/gpt-oss-120b",
+        "label": "SA-3",
+        "objective": "Trace upstream from positive feature L0:F7696 (the word on) to understand what causes this prediction",
+        "input_tokens": 6694,
+        "output_tokens": 1150,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      {
+        "model": "openai/gpt-oss-120b",
+        "label": "SA-1",
+        "objective": "Trace upstream from the negative feature L2:F1704 (the word together) to understand what causes this prediction and why it has a negative direct effect",
+        "input_tokens": 42638,
+        "output_tokens": 6340,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 64
+      },
+      {
+        "model": "openai/gpt-oss-120b",
+        "label": "SA-4",
+        "objective": "Trace upstream from L3:F7301 (instances of groups assembling) to understand what causes this prediction and why it has a negative direct effect",
+        "input_tokens": 50190,
+        "output_tokens": 7492,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 1504
+      },
+      {
+        "model": "openai/gpt-oss-120b",
+        "label": "SA-5",
+        "objective": "Trace upstream from the positive feature L6:F2674 (political or ideological content with negative connotations) to understand what drives the core of this probe classification",
+        "input_tokens": 86514,
+        "output_tokens": 8401,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 64
+      },
+      {
+        "model": "openai/gpt-oss-120b",
+        "label": "SA-6",
+        "objective": "Trace upstream from the negative feature L6:F6096 (political parties and affiliations) to understand what drives this feature to suppress the output",
+        "input_tokens": 50633,
+        "output_tokens": 5955,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 32
+      }
+    ]
+  },
+  "total_cost_usd": 0.1472492546,
+  "turns": 7,
+  "elapsed_seconds": 142.10385982203297,
+  "control_response": "",
+  "control_usage": null,
+  "control_cost_usd": null,
+  "naive_response": "",
+  "naive_followup_response": "",
+  "naive_usage": null,
+  "naive_cost_usd": null,
+  "timestamp": "2026-03-24T07-06-53"
+}

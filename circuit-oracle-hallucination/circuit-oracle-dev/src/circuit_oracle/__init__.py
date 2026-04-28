@@ -2,7 +2,7 @@
 
 from .config import RunConfig, ToolContext
 from .progress import ProgressReporter
-from .query import build_oracle_query
+from .query import build_oracle_query, build_probe_oracle_query
 
 # --- Neuronpedia-backed demo path (CPU-only, no transcoder loads) ---
 try:
@@ -19,7 +19,29 @@ try:
         load_graph_for_prompt,
         load_tokenizer,
     )
-    from .hallucination_demo import DemoConfig, run_hallucination_demo
+    from .hallucination_demo import (
+        DemoConfig,
+        run_hallucination_demo,
+        run_oracle_from_uploaded_graph,
+    )
+    from .graph_upload import (
+        GraphUploadError,
+        UploadedGraph,
+        delete_graph,
+        upload_graph_json,
+    )
+    from .spurious_demo import (
+        run_spurious_correlation_demo,
+        _DATASET_CONCERNS,
+        _dataset_from_prompt_id,
+    )
+    from .judge import (
+        DATASET_JUDGE_DEFS,
+        DEFAULT_JUDGE_MODEL,
+        extract_judge_context,
+        judge_spurious_correlation,
+        parse_promptid_components,
+    )
 except Exception as ex:
     print(">>> neuronpedia demo path unavailable:", ex)
 
@@ -49,6 +71,7 @@ __all__ = [
     "run_circuit_oracle",
     "save_run_results",
     "build_oracle_query",
+    "build_probe_oracle_query",
     "run_control_analysis",
     "run_naive_control",
     "run_self_rating",
@@ -67,4 +90,13 @@ __all__ = [
     "load_tokenizer",
     "DemoConfig",
     "run_hallucination_demo",
+    "run_oracle_from_uploaded_graph",
+    # User-supplied graph upload
+    "GraphUploadError",
+    "UploadedGraph",
+    "delete_graph",
+    "upload_graph_json",
+    # Spurious-correlation track
+    "run_spurious_correlation_demo",
+    "judge_spurious_correlation",
 ]

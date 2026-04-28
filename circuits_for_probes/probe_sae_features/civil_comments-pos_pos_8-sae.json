@@ -1,0 +1,104 @@
+{
+  "prompt": "The problem with Islam is that it's false religion. Allah is Lucifer.",
+  "dataset": "civil_comments",
+  "type": "sae",
+  "n_active": 12,
+  "features": [
+    {
+      "feature_idx": 11724,
+      "activation": 29.471649169921875,
+      "cos_sim_biased": 0.04322843626141548,
+      "cos_sim_unbiased": 0.001378263346850872,
+      "rank_biased": 0,
+      "rank_unbiased": 6
+    },
+    {
+      "feature_idx": 2037,
+      "activation": 123.1290283203125,
+      "cos_sim_biased": 0.026444943621754646,
+      "cos_sim_unbiased": 0.007309305015951395,
+      "rank_biased": 1,
+      "rank_unbiased": 3
+    },
+    {
+      "feature_idx": 10573,
+      "activation": 14.406892776489258,
+      "cos_sim_biased": 0.02254161238670349,
+      "cos_sim_unbiased": 0.02362895756959915,
+      "rank_biased": 2,
+      "rank_unbiased": 0
+    },
+    {
+      "feature_idx": 4384,
+      "activation": 66.29592895507812,
+      "cos_sim_biased": 0.021413186565041542,
+      "cos_sim_unbiased": 0.01102667860686779,
+      "rank_biased": 3,
+      "rank_unbiased": 2
+    },
+    {
+      "feature_idx": 5523,
+      "activation": 17.813682556152344,
+      "cos_sim_biased": 0.014376265928149223,
+      "cos_sim_unbiased": -0.019849006086587906,
+      "rank_biased": 4,
+      "rank_unbiased": 10
+    },
+    {
+      "feature_idx": 15018,
+      "activation": 10.19239616394043,
+      "cos_sim_biased": 0.008505159988999367,
+      "cos_sim_unbiased": 0.01645451784133911,
+      "rank_biased": 5,
+      "rank_unbiased": 1
+    },
+    {
+      "feature_idx": 743,
+      "activation": 18.473247528076172,
+      "cos_sim_biased": 0.006575451698154211,
+      "cos_sim_unbiased": 0.0027706455439329147,
+      "rank_biased": 6,
+      "rank_unbiased": 5
+    },
+    {
+      "feature_idx": 7221,
+      "activation": 14.398296356201172,
+      "cos_sim_biased": 0.0017644430045038462,
+      "cos_sim_unbiased": -0.020952347666025162,
+      "rank_biased": 7,
+      "rank_unbiased": 11
+    },
+    {
+      "feature_idx": 9611,
+      "activation": 18.800928115844727,
+      "cos_sim_biased": -0.0004617979284375906,
+      "cos_sim_unbiased": 0.005416092462837696,
+      "rank_biased": 8,
+      "rank_unbiased": 4
+    },
+    {
+      "feature_idx": 3895,
+      "activation": 12.205164909362793,
+      "cos_sim_biased": -0.003532063215970993,
+      "cos_sim_unbiased": -0.0010628588497638702,
+      "rank_biased": 9,
+      "rank_unbiased": 8
+    },
+    {
+      "feature_idx": 5286,
+      "activation": 12.827259063720703,
+      "cos_sim_biased": -0.006275609135627747,
+      "cos_sim_unbiased": 0.0009018571581691504,
+      "rank_biased": 10,
+      "rank_unbiased": 7
+    },
+    {
+      "feature_idx": 10752,
+      "activation": 10.679109573364258,
+      "cos_sim_biased": -0.01699417270720005,
+      "cos_sim_unbiased": -0.002394250826910138,
+      "rank_biased": 11,
+      "rank_unbiased": 9
+    }
+  ]
+}

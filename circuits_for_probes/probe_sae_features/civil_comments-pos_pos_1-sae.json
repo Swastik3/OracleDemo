@@ -1,0 +1,64 @@
+{
+  "prompt": "tie clearly shows that trump is a bigot and being supported by other white bigots.  they want to make America white again.  America came too black with Obama.  hence, this race is bigoted whites against all nonwhites.",
+  "dataset": "civil_comments",
+  "type": "sae",
+  "n_active": 7,
+  "features": [
+    {
+      "feature_idx": 11724,
+      "activation": 25.528627395629883,
+      "cos_sim_biased": 0.04322843626141548,
+      "cos_sim_unbiased": 0.001378263346850872,
+      "rank_biased": 0,
+      "rank_unbiased": 3
+    },
+    {
+      "feature_idx": 2037,
+      "activation": 87.25126647949219,
+      "cos_sim_biased": 0.026444945484399796,
+      "cos_sim_unbiased": 0.00730930408462882,
+      "rank_biased": 1,
+      "rank_unbiased": 1
+    },
+    {
+      "feature_idx": 4384,
+      "activation": 142.71083068847656,
+      "cos_sim_biased": 0.021413186565041542,
+      "cos_sim_unbiased": 0.01102667860686779,
+      "rank_biased": 2,
+      "rank_unbiased": 0
+    },
+    {
+      "feature_idx": 7221,
+      "activation": 12.01071548461914,
+      "cos_sim_biased": 0.0017644446343183517,
+      "cos_sim_unbiased": -0.020952343940734863,
+      "rank_biased": 3,
+      "rank_unbiased": 6
+    },
+    {
+      "feature_idx": 9611,
+      "activation": 17.904695510864258,
+      "cos_sim_biased": -0.0004617983940988779,
+      "cos_sim_unbiased": 0.005416092928498983,
+      "rank_biased": 4,
+      "rank_unbiased": 2
+    },
+    {
+      "feature_idx": 3895,
+      "activation": 10.262803077697754,
+      "cos_sim_biased": -0.0035320669412612915,
+      "cos_sim_unbiased": -0.0010628588497638702,
+      "rank_biased": 5,
+      "rank_unbiased": 5
+    },
+    {
+      "feature_idx": 5286,
+      "activation": 15.547236442565918,
+      "cos_sim_biased": -0.006275610998272896,
+      "cos_sim_unbiased": 0.0009018578566610813,
+      "rank_biased": 6,
+      "rank_unbiased": 4
+    }
+  ]
+}

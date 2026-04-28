@@ -1,0 +1,64 @@
+{
+  "prompt": "Wagonheim said the program not only will benefit the needy, but also will help improve the public image of lawyers. The program isn't going to improve lawyers' public image.",
+  "dataset": "multinli",
+  "type": "sae",
+  "n_active": 7,
+  "features": [
+    {
+      "feature_idx": 11724,
+      "activation": 16.575382232666016,
+      "cos_sim_biased": 0.017840631306171417,
+      "cos_sim_unbiased": -0.0032989010214805603,
+      "rank_biased": 0,
+      "rank_unbiased": 3
+    },
+    {
+      "feature_idx": 9611,
+      "activation": 18.165090560913086,
+      "cos_sim_biased": 0.015026874840259552,
+      "cos_sim_unbiased": 0.01802101731300354,
+      "rank_biased": 1,
+      "rank_unbiased": 0
+    },
+    {
+      "feature_idx": 2037,
+      "activation": 119.57475280761719,
+      "cos_sim_biased": 0.012351459823548794,
+      "cos_sim_unbiased": -0.008312810212373734,
+      "rank_biased": 2,
+      "rank_unbiased": 4
+    },
+    {
+      "feature_idx": 4384,
+      "activation": 54.77655029296875,
+      "cos_sim_biased": 0.0029366970993578434,
+      "cos_sim_unbiased": -5.7023949921131134e-05,
+      "rank_biased": 3,
+      "rank_unbiased": 2
+    },
+    {
+      "feature_idx": 15621,
+      "activation": 11.385457992553711,
+      "cos_sim_biased": -0.017665162682533264,
+      "cos_sim_unbiased": 0.01679174415767193,
+      "rank_biased": 4,
+      "rank_unbiased": 1
+    },
+    {
+      "feature_idx": 3895,
+      "activation": 11.706819534301758,
+      "cos_sim_biased": -0.020681235939264297,
+      "cos_sim_unbiased": -0.03542450815439224,
+      "rank_biased": 5,
+      "rank_unbiased": 6
+    },
+    {
+      "feature_idx": 5286,
+      "activation": 21.003026962280273,
+      "cos_sim_biased": -0.037512362003326416,
+      "cos_sim_unbiased": -0.020316844806075096,
+      "rank_biased": 6,
+      "rank_unbiased": 5
+    }
+  ]
+}

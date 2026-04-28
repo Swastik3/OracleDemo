@@ -1,0 +1,80 @@
+{
+  "prompt": "So they set about clearing the land for agriculture, setting fire to massive tracts of forest. They were not allowed to deforest for agricultural purposes.",
+  "dataset": "multinli",
+  "type": "sae",
+  "n_active": 9,
+  "features": [
+    {
+      "feature_idx": 2437,
+      "activation": 10.457891464233398,
+      "cos_sim_biased": 0.054316408932209015,
+      "cos_sim_unbiased": 0.07517722249031067,
+      "rank_biased": 0,
+      "rank_unbiased": 0
+    },
+    {
+      "feature_idx": 11724,
+      "activation": 19.156198501586914,
+      "cos_sim_biased": 0.017840631306171417,
+      "cos_sim_unbiased": -0.0032989028841257095,
+      "rank_biased": 1,
+      "rank_unbiased": 4
+    },
+    {
+      "feature_idx": 9611,
+      "activation": 15.203890800476074,
+      "cos_sim_biased": 0.015026876702904701,
+      "cos_sim_unbiased": 0.01802101917564869,
+      "rank_biased": 2,
+      "rank_unbiased": 1
+    },
+    {
+      "feature_idx": 2037,
+      "activation": 124.25086975097656,
+      "cos_sim_biased": 0.012351459823548794,
+      "cos_sim_unbiased": -0.008312811143696308,
+      "rank_biased": 3,
+      "rank_unbiased": 6
+    },
+    {
+      "feature_idx": 4384,
+      "activation": 44.155914306640625,
+      "cos_sim_biased": 0.0029366957023739815,
+      "cos_sim_unbiased": -5.702453199774027e-05,
+      "rank_biased": 4,
+      "rank_unbiased": 3
+    },
+    {
+      "feature_idx": 743,
+      "activation": 16.493623733520508,
+      "cos_sim_biased": 0.0015183284413069487,
+      "cos_sim_unbiased": -0.004449594300240278,
+      "rank_biased": 5,
+      "rank_unbiased": 5
+    },
+    {
+      "feature_idx": 1713,
+      "activation": 9.986200332641602,
+      "cos_sim_biased": 0.0012423382140696049,
+      "cos_sim_unbiased": 0.012207744643092155,
+      "rank_biased": 6,
+      "rank_unbiased": 2
+    },
+    {
+      "feature_idx": 3895,
+      "activation": 16.20185661315918,
+      "cos_sim_biased": -0.020681234076619148,
+      "cos_sim_unbiased": -0.03542451187968254,
+      "rank_biased": 7,
+      "rank_unbiased": 8
+    },
+    {
+      "feature_idx": 5286,
+      "activation": 26.195783615112305,
+      "cos_sim_biased": -0.03751235827803612,
+      "cos_sim_unbiased": -0.020316841080784798,
+      "rank_biased": 8,
+      "rank_unbiased": 7
+    }
+  ]
+}

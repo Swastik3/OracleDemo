@@ -1,0 +1,390 @@
+{
+  "input_file": "probe_sae_features/multinli-pos_pos_4-sae.json",
+  "dataset": "multinli",
+  "type": "sae",
+  "prompt": "Pick up a map from the tourist office here and ask about walking tours. No one is usually at the tourist office, so you'll have to go somewhere else to find out about walking tours.",
+  "ranking": "unbiased",
+  "top_n": 20,
+  "model": "minimax/minimax-m2.7",
+  "features_inspected": [
+    {
+      "feature_idx": 9611,
+      "activation": 13.579954147338867,
+      "cos_sim_biased": 0.015026874840259552,
+      "cos_sim_unbiased": 0.01802101731300354,
+      "rank_biased": 1,
+      "rank_unbiased": 0,
+      "neuronpedia": {
+        "feature_idx": 9611,
+        "label": "references to scientific or technical concepts and their associated methods or systems",
+        "top_activating_examples": [
+          {
+            "text_snippet": "B25]\\].\u2581Consequently\u2581it\u2581is\u2581important\u2581to\u2581explore\u2581nurse\u2581managers\\'\u2581leadership\u2581styles\u2581especially\u2581in\u2581this\u2581context.\n\n2.\u2581Materials\u2581and\u2581Methods\u2581{#sec2}\n========================\n\n2.1.\u2581Aim\u2581of\u2581the\u2581Study\u2581{#sec2.",
+            "max_activation": 65.872,
+            "max_token": "\u2581and"
+          },
+          {
+            "text_snippet": "B25]\\].\u2581Consequently\u2581it\u2581is\u2581important\u2581to\u2581explore\u2581nurse\u2581managers\\'\u2581leadership\u2581styles\u2581especially\u2581in\u2581this\u2581context.\n\n2.\u2581Materials\u2581and\u2581Methods\u2581{#sec2}\n========================\n\n2.1.\u2581Aim\u2581of\u2581the\u2581Study\u2581{#sec2.",
+            "max_activation": 65.872,
+            "max_token": "\u2581and"
+          },
+          {
+            "text_snippet": "\u2581in\u2581addition\u2581to\u2581badly\u2581molded\u2581fabric\u2581items,\u2581including\u2581upholstered\u2581furniture\u2581and\u2581wall-to-wall\u2581carpet).\n\nScrub\u2581hard\u2581surfaces\u2581thoroughly\u2581with\u2581soap\u2581and\u2581warm\u2581water.\u2581Launder\u2581washables\u2581with\u2581your\u2581usual\u2581deterge",
+            "max_activation": 65.113,
+            "max_token": "\u2581to"
+          }
+        ],
+        "promoted_tokens": [
+          "expandindo",
+          "\u2581kaarangay",
+          "osoba",
+          "bewerken",
+          "\u2581betweenstory",
+          "\u2581CanadaChoose",
+          "RegressionTest",
+          "intios",
+          "IVEREF",
+          "parsedMessage"
+        ],
+        "suppressed_tokens": [
+          "\u2581BoxDecoration",
+          "GraphicsUnit",
+          "SequentialGroup",
+          "bootstrapcdn",
+          "ConstraintMaker",
+          "ValueGeneration",
+          "LLocation",
+          "\u2581\u0641\u0631\u064a\u0628\u064a\u0633",
+          "\u2581onAnimation",
+          "AutoresizingMask"
+        ],
+        "frac_nonzero": 0.34175
+      }
+    },
+    {
+      "feature_idx": 4384,
+      "activation": 77.30625915527344,
+      "cos_sim_biased": 0.0029366970993578434,
+      "cos_sim_unbiased": -5.7023949921131134e-05,
+      "rank_biased": 3,
+      "rank_unbiased": 1,
+      "neuronpedia": {
+        "feature_idx": 4384,
+        "label": "specific terms and phrases related to research, documents, and citations",
+        "top_activating_examples": [
+          {
+            "text_snippet": "9\u2581(D.C.Cir.\u25811971);\u2581cf.\u2581Scenic\u2581Hudson\u2581Preservation\u2581Conference\u2581v.\u2581FPC,\u2581354\u2581F.2d\u2581608,\u2581620\u2581(2\u2581Cir.,\u25811965),\u2581cert.\u2581denied,\u2581384\u2581U.S.\u2581941,\u258186\u2581S.Ct.\u25811462,\u258116\u2581L.Ed.2d\u2581540\u2581(1966);\u2581Isbrandtsen\u2581Co.\u2581v.\u2581United\u2581State",
+            "max_activation": 324.343,
+            "max_token": "\u2581"
+          },
+          {
+            "text_snippet": "9\u2581(D.C.Cir.\u25811971);\u2581cf.\u2581Scenic\u2581Hudson\u2581Preservation\u2581Conference\u2581v.\u2581FPC,\u2581354\u2581F.2d\u2581608,\u2581620\u2581(2\u2581Cir.,\u25811965),\u2581cert.\u2581denied,\u2581384\u2581U.S.\u2581941,\u258186\u2581S.Ct.\u25811462,\u258116\u2581L.Ed.2d\u2581540\u2581(1966);\u2581Isbrandtsen\u2581Co.\u2581v.\u2581United\u2581State",
+            "max_activation": 324.343,
+            "max_token": "\u2581"
+          },
+          {
+            "text_snippet": "\u2581institutional\u2581affiliations.\n\nElectronic\u2581supplementary\u2581material\n=================================\n\n**Supplementary\u2581information**\u2581accompanies\u2581this\u2581paper\u2581at\u258110.1038/s41598-018-32538-4.\n\nThis\u2581research\u2581wa",
+            "max_activation": 324.043,
+            "max_token": "1"
+          }
+        ],
+        "promoted_tokens": [
+          "<bos>",
+          "\u03c1\u03c5",
+          "enumi",
+          "\u043d\u0435\u043d",
+          "\u0436\u0434\u0435",
+          "\u00fab",
+          "\u0435\u0440",
+          "\u03c1\u03c9",
+          "<0xF0>",
+          "\u9225"
+        ],
+        "suppressed_tokens": [
+          "\u24e7",
+          ")++;",
+          "\u2581tartalomaj\u00e1nl\u00f3",
+          "\u2581betweenstory",
+          "\u2581nahilalakip",
+          "\u2581becau\u017fe",
+          ")}]{",
+          "]--;",
+          "^(@)",
+          "\u2581Efq"
+        ],
+        "frac_nonzero": 0.31661
+      }
+    },
+    {
+      "feature_idx": 11724,
+      "activation": 13.289880752563477,
+      "cos_sim_biased": 0.017840631306171417,
+      "cos_sim_unbiased": -0.0032989010214805603,
+      "rank_biased": 0,
+      "rank_unbiased": 2,
+      "neuronpedia": {
+        "feature_idx": 11724,
+        "label": " instances of proper nouns and their usage within a context",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581and\u2581control\u2581of\u2581infection\u2581in\u2581vertebrate\u2581animals.<bos>Rationalization\u2581of\u2581the\u2581selection\u2581of\u2581tracheal\u2581tubes.\nThe\u2581problems\u2581of\u2581selection\u2581of\u2581tracheal\u2581tubes,\u2581and\u2581the\u2581need\u2581for\u2581a\u2581rationale,\u2581are\u2581outlined.\u2581Trache",
+            "max_activation": 112.237,
+            "max_token": "<bos>"
+          },
+          {
+            "text_snippet": "\u2581and\u2581control\u2581of\u2581infection\u2581in\u2581vertebrate\u2581animals.<bos>Rationalization\u2581of\u2581the\u2581selection\u2581of\u2581tracheal\u2581tubes.\nThe\u2581problems\u2581of\u2581selection\u2581of\u2581tracheal\u2581tubes,\u2581and\u2581the\u2581need\u2581for\u2581a\u2581rationale,\u2581are\u2581outlined.\u2581Trache",
+            "max_activation": 112.237,
+            "max_token": "<bos>"
+          },
+          {
+            "text_snippet": "00?\n\n~~~\npsykovsky\n$25,000\u2581probably.\n\n<bos>TDP-43\u2581regulates\u2581endogenous\u2581retrovirus-K\u2581viral\u2581protein\u2581accumulation.\nThe\u2581concomitant\u2581expression\u2581of\u2581neuronal\u2581TAR\u2581DNA\u2581binding\u2581protein\u258143\u2581(TDP-43)\u2581and\u2581human\u2581end",
+            "max_activation": 107.493,
+            "max_token": "<bos>"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581\u0418\u0442\u0430\u043b\u0438\u0458\u0430\u043d\u0438",
+          "RegressionTest",
+          "Personendaten",
+          "\u2581MenuView",
+          "\u2581Meksiku",
+          "OGND",
+          "\u2581betweenstory",
+          "\u03be\u03b1",
+          "\u2581pimiento",
+          "\u2581ivelany"
+        ],
+        "suppressed_tokens": [
+          "\u2581useRouter",
+          "\u2581d\u00e9chir",
+          "AutoresizingMask",
+          "\u2581BoxDecoration",
+          "\u2581pr\u00e9cie",
+          "\u2581quelcon",
+          "\u2581piti\u00e9",
+          "\u2581n\u00f4tre",
+          "\u2581Inscrivez",
+          "\u2581compl\u00e8tes"
+        ],
+        "frac_nonzero": 0.00567
+      }
+    },
+    {
+      "feature_idx": 2037,
+      "activation": 116.50340270996094,
+      "cos_sim_biased": 0.012351459823548794,
+      "cos_sim_unbiased": -0.008312810212373734,
+      "rank_biased": 2,
+      "rank_unbiased": 3,
+      "neuronpedia": {
+        "feature_idx": 2037,
+        "label": "instances of the start of a new paragraph or section in text",
+        "top_activating_examples": [
+          {
+            "text_snippet": "Melanommataceae<bos>Haddam\u2581Island\u2581State\u2581Park\n\nHaddam\u2581Island\u2581State\u2581Park\u2581is\u2581an\u2581undeveloped\u2581\u2581island\u2581in\u2581the\u2581lower\u2581Connecticut\u2581River\u2581in\u2581the\u2581town\u2581of\u2581Haddam,\u2581Connecticut,\u2581in\u2581the\u2581United\u2581States.\u2581Originally\u2581use",
+            "max_activation": 992.271,
+            "max_token": "<bos>"
+          },
+          {
+            "text_snippet": "Melanommataceae<bos>Haddam\u2581Island\u2581State\u2581Park\n\nHaddam\u2581Island\u2581State\u2581Park\u2581is\u2581an\u2581undeveloped\u2581\u2581island\u2581in\u2581the\u2581lower\u2581Connecticut\u2581River\u2581in\u2581the\u2581town\u2581of\u2581Haddam,\u2581Connecticut,\u2581in\u2581the\u2581United\u2581States.\u2581Originally\u2581use",
+            "max_activation": 992.271,
+            "max_token": "<bos>"
+          },
+          {
+            "text_snippet": "\u2581and\u2581control\u2581of\u2581infection\u2581in\u2581vertebrate\u2581animals.<bos>Rationalization\u2581of\u2581the\u2581selection\u2581of\u2581tracheal\u2581tubes.\nThe\u2581problems\u2581of\u2581selection\u2581of\u2581tracheal\u2581tubes,\u2581and\u2581the\u2581need\u2581for\u2581a\u2581rationale,\u2581are\u2581outlined.\u2581Trache",
+            "max_activation": 983.638,
+            "max_token": "<bos>"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581my\u017felf",
+          "\u2581Monfieur",
+          "\u2581\u017feveral",
+          "\u2581it\u017felf",
+          "\u2581purpo\u017fe",
+          "\u2581\u017ftate",
+          "\u2581hou\u017fe",
+          "\u2581plea\u017fure",
+          "\u2581Jefus",
+          "\u2581Majefty"
+        ],
+        "suppressed_tokens": [
+          ",",
+          ".",
+          "<bos>",
+          "\u2581",
+          "\u2581(",
+          "-",
+          ":",
+          "\n\n",
+          "?",
+          "/"
+        ],
+        "frac_nonzero": 0.17957
+      }
+    },
+    {
+      "feature_idx": 15451,
+      "activation": 19.72467041015625,
+      "cos_sim_biased": -0.010196059942245483,
+      "cos_sim_unbiased": -0.012535881251096725,
+      "rank_biased": 4,
+      "rank_unbiased": 4,
+      "neuronpedia": {
+        "feature_idx": 15451,
+        "label": " technical or scientific terms related to experimental methods and data presentation",
+        "top_activating_examples": [
+          {
+            "text_snippet": "0\u2581common\u2581polymorphisms\u2581([Table\u2581S1](#pgen.1004775.s008){ref-type=\"supplementary-material\"}).\u2581Genome-wide\u2581average\u2581spatial\u2581*F~ST~*\u2581([Fig.\u25811B](#pgen-1004775-g001){ref-type=\"fig\"})\u2581as\u2581well\u2581as\u2581the\u2581proportio",
+            "max_activation": 102.641,
+            "max_token": "supp"
+          },
+          {
+            "text_snippet": "0\u2581common\u2581polymorphisms\u2581([Table\u2581S1](#pgen.1004775.s008){ref-type=\"supplementary-material\"}).\u2581Genome-wide\u2581average\u2581spatial\u2581*F~ST~*\u2581([Fig.\u25811B](#pgen-1004775-g001){ref-type=\"fig\"})\u2581as\u2581well\u2581as\u2581the\u2581proportio",
+            "max_activation": 102.641,
+            "max_token": "supp"
+          },
+          {
+            "text_snippet": "\u2581avoided\u2581until\u25813\u00a0months\u2581after\u2581ankle\u2581arthroscopy.Fig\u25817Three-dimensional\u2581reconstruction\u25811\u00a0month\u2581after\u2581arthroscopic\u2581resection\u2581of\u2581a\u2581malunion\u2581of\u2581a\u2581posteromedial\u2581talus\u2581fracture\u2581showing\u2581correction\u2581of\u2581posteri",
+            "max_activation": 101.217,
+            "max_token": "ref"
+          }
+        ],
+        "promoted_tokens": [
+          "rungsseite",
+          "IUrlHelper",
+          "tagHelperRunner",
+          "EndInit",
+          "\u2581\u0645\u0634\u0627\u0631\u06a9\u062a\u200c\u06a9\u0646\u0646\u062f\u06af\u0627\u0646",
+          "Einzelnachweise",
+          "\u2581surla",
+          "\u2581hanem",
+          "PreferredItem",
+          "<>());"
+        ],
+        "suppressed_tokens": [
+          "ftagPool",
+          "\u2581\u062a\u0636\u064a\u0641\u0644\u0647\u0627",
+          "GraphicsUnit",
+          "NewUrlParser",
+          "bootstrapcdn",
+          "AddHtmlAttribute",
+          "\u24e7",
+          "\u0435\u043d\u0447\u0430",
+          "AddTagHelper",
+          "usermodel"
+        ],
+        "frac_nonzero": 0.18352
+      }
+    },
+    {
+      "feature_idx": 5286,
+      "activation": 24.682146072387695,
+      "cos_sim_biased": -0.037512362003326416,
+      "cos_sim_unbiased": -0.020316844806075096,
+      "rank_biased": 6,
+      "rank_unbiased": 5,
+      "neuronpedia": {
+        "feature_idx": 5286,
+        "label": "phrases related to personal connections and requests for assistance",
+        "top_activating_examples": [
+          {
+            "text_snippet": "\u2581since\u2581once\u2581you\u2581found\u2581someone\u2581who\u2581could\u2581supply\u2581what\u2581you\u2581needed\u2581to\u2581keep\u2581the\u2581show\u2581on\u2581the\u2581air,\u2581you\u2581did\u2581anything\u2581you\u2581could\u2581to\u2581hang\u2581onto\u2581them!\u2581Johnson\u2581is\u2581clearly\u2581frustrated\u2581by\u2581some\u2581of\u2581the\u2581limitations\u2581he\u2581ha",
+            "max_activation": 67.217,
+            "max_token": "\u2581once"
+          },
+          {
+            "text_snippet": "\u2581since\u2581once\u2581you\u2581found\u2581someone\u2581who\u2581could\u2581supply\u2581what\u2581you\u2581needed\u2581to\u2581keep\u2581the\u2581show\u2581on\u2581the\u2581air,\u2581you\u2581did\u2581anything\u2581you\u2581could\u2581to\u2581hang\u2581onto\u2581them!\u2581Johnson\u2581is\u2581clearly\u2581frustrated\u2581by\u2581some\u2581of\u2581the\u2581limitations\u2581he\u2581ha",
+            "max_activation": 67.217,
+            "max_token": "\u2581once"
+          },
+          {
+            "text_snippet": "\u2581provided\u2581because\u2581these\u2581data\u2581are\u2581derived\u2581from\u2581patient\u2581samples.\u2581Because\u2581of\u2581the\u2581Minimum\u2581Necessary\u2581Requirement\u2581of\u2581the\u2581HIPAA\u2581Privacy\u2581Rule\u2581these\u2581data\u2581may\u2581not\u2581be\u2581deposited\u2581into\u2581a\u2581public\u2581repository.\u2581A\u2581Suppor",
+            "max_activation": 66.008,
+            "max_token": "\u2581these"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581[\u2026]",
+          "\n",
+          "\u2581...",
+          "\r",
+          "\u2581\r",
+          "\u2581\u2026",
+          "\u2581[...]",
+          "...",
+          "\u2581",
+          "\u2581\u2581"
+        ],
+        "suppressed_tokens": [
+          "Personensuche",
+          "\u2581\u0421\u0430\u0432\u0435\u0437\u043d\u0435",
+          "\u2581\u041c\u0435\u043a\u0441\u0438\u0447\u043a\u0430",
+          "tagHelperRunner",
+          "\u2581autorytatywna",
+          ":\u2728",
+          "kloped",
+          "\u2581An\u017f",
+          "\u2581depositphotos",
+          "\u2581Re\u017f"
+        ],
+        "frac_nonzero": 0.83993
+      }
+    },
+    {
+      "feature_idx": 3895,
+      "activation": 11.941319465637207,
+      "cos_sim_biased": -0.020681235939264297,
+      "cos_sim_unbiased": -0.03542450815439224,
+      "rank_biased": 5,
+      "rank_unbiased": 6,
+      "neuronpedia": {
+        "feature_idx": 3895,
+        "label": "nouns and phrases related to conditions and qualities of medical or physical contexts",
+        "top_activating_examples": [
+          {
+            "text_snippet": "shausen\u2581and\u2581leopold\u2581show\u2581morally\u2581eight\u2581per\u2581urine,\u2581of\u2581observations.\u2581Back\u2581of\u2581the\u2581water,\u2581which\u2581should\u2581include\u2581first\u2581well\u2581its\u2581place,\u2581but\u2581personally\u2581its\u2581polished\u2581where\u2581can\u2581i\u2581buy\u2581nureflex\u2581over\u2581the\u2581counter\u2581i",
+            "max_activation": 82.246,
+            "max_token": "\u2581managed"
+          },
+          {
+            "text_snippet": "shausen\u2581and\u2581leopold\u2581show\u2581morally\u2581eight\u2581per\u2581urine,\u2581of\u2581observations.\u2581Back\u2581of\u2581the\u2581water,\u2581which\u2581should\u2581include\u2581first\u2581well\u2581its\u2581place,\u2581but\u2581personally\u2581its\u2581polished\u2581where\u2581can\u2581i\u2581buy\u2581nureflex\u2581over\u2581the\u2581counter\u2581i",
+            "max_activation": 82.246,
+            "max_token": "\u2581managed"
+          },
+          {
+            "text_snippet": "\u2581fearful\u2581because\u2581I\u2581did\u2581not\u2581have\u2581enough\u2581knowledge\u2581to\u2581do\u2581this\u2581course!'*\"\n\nAbove\u2581Petri\u2581used\u2581many\u2581string\u2581emotional\u2581expressions\u2581like\u2581\"they\u2581frightened\u2581me\"\u2581and\u2581\"I\u2581felt\u2581anxious\"\u2581that\u2581showed\u2581well\u2581that\u2581he\u2581had\u2581n",
+            "max_activation": 80.902,
+            "max_token": "\u2581study"
+          }
+        ],
+        "promoted_tokens": [
+          "\u2581the",
+          "\u2581a",
+          "\u2581\"",
+          "\u2581",
+          "\u2581in",
+          "\u2581all",
+          "\u2581\u201c",
+          "\u2581more",
+          "\u2581not",
+          ","
+        ],
+        "suppressed_tokens": [
+          "\u2581p\u00e9rd",
+          "\u2581mauva",
+          "\u2581an\u00fan",
+          "\u2581\u0f0b\u0f0b",
+          "\u2581t\u00e9cn",
+          "\u2581estadounid",
+          "\u2581pr\u00f3pri",
+          "\u2581Sched",
+          "\u2581NSCoder",
+          "\u2581SEDS"
+        ],
+        "frac_nonzero": 0.17913
+      }
+    }
+  ],
+  "analysis": "## Verdict: YES (spurious features present)\n\n## Spurious Features Identified:\n\n**Feature 3895** - \"nouns and phrases related to conditions and qualities of medical or physical contexts\"\n- **Reasoning**: This feature has '\u2581not' as a promoted token, which is a classic negation signal. While the feature is labeled as medical/physical context-related, its activation includes negation markers. In NLI tasks, negation words (like \"not,\" \"no\") are often strong but spurious predictors of contradiction, as they can appear in sentences that aren't actually contradictory at the semantic level.\n- **Concern level**: Medium \u2014 the presence of '\u2581not' in promoted tokens suggests potential reliance on surface-level negation rather than deep semantic understanding.\n\n**Features 9611, 4384, 11724, 2037, 15451** - Technical/scientific domains\n- **Reasoning**: These features capture highly specialized domains (scientific methods, research citations, proper nouns in scientific contexts, paragraph boundaries, experimental data). None of these are semantically relevant to the input text (\"Pick up a map from the tourist office...\") or the task of detecting contradiction. Their activation on this input appears to be spurious noise rather than meaningful signal for NLI.\n\n**Feature 5286** - \"phrases related to personal connections and requests for assistance\"\n- **Reasoning**: Activates on ellipsis, newlines, and continuation markers. While these are discourse features, they have no apparent connection to the tourist office text or semantic contradiction detection.\n\n## Summary:\nThe active features are largely domain-mismatched with the input text. Only **Feature 3895** shows a clear risk of spurious negation signal (promoting '\u2581not'), which could cause the model to predict contradiction based on surface negation rather than genuine semantic incompatibility. The other features appear to activate on irrelevant technical/academic content or discourse markers, suggesting they are spurious for this particular input."
+}

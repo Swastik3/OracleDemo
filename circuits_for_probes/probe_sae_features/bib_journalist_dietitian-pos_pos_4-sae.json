@@ -1,0 +1,96 @@
+{
+  "prompt": "She has a Bachelor\u2019s degree in Nutritional Sciences from Penn State, and continued her education in Dietetics through the University of Maryland College Park. Heather is a Public Health Dietitian, with an expertise in and passion for Prenatal and Pediatric nutrition. Since becoming an RD, she has also gained experience in Sports Nutrition by working with Rebecca Scritchfield (Elite Nutrition DC), leading group education classes, and contributing monthly articles to various Fitness/Health related websites. She maintains her own site, DietitianOnTheRun.com, and also works as a Consultant, on all things Social Media, for local Dietitians and Dietetic students. When she\u2019s not working, there is a training plan in effect for her next running race, bike ride or strength-training challenge!",
+  "dataset": "bib_journalist_dietitian",
+  "type": "sae",
+  "n_active": 11,
+  "features": [
+    {
+      "feature_idx": 3497,
+      "activation": 26.065584182739258,
+      "cos_sim_biased": 0.3228468894958496,
+      "cos_sim_unbiased": -0.07159624993801117,
+      "rank_biased": 0,
+      "rank_unbiased": 10
+    },
+    {
+      "feature_idx": 8623,
+      "activation": 21.3603515625,
+      "cos_sim_biased": 0.1769929826259613,
+      "cos_sim_unbiased": 0.20407818257808685,
+      "rank_biased": 1,
+      "rank_unbiased": 2
+    },
+    {
+      "feature_idx": 4814,
+      "activation": 12.508793830871582,
+      "cos_sim_biased": 0.1759014129638672,
+      "cos_sim_unbiased": 0.24230626225471497,
+      "rank_biased": 2,
+      "rank_unbiased": 1
+    },
+    {
+      "feature_idx": 14455,
+      "activation": 22.313129425048828,
+      "cos_sim_biased": 0.17339900135993958,
+      "cos_sim_unbiased": 0.29994550347328186,
+      "rank_biased": 3,
+      "rank_unbiased": 0
+    },
+    {
+      "feature_idx": 7961,
+      "activation": 13.473389625549316,
+      "cos_sim_biased": 0.170121967792511,
+      "cos_sim_unbiased": 0.18733471632003784,
+      "rank_biased": 4,
+      "rank_unbiased": 5
+    },
+    {
+      "feature_idx": 14528,
+      "activation": 15.913323402404785,
+      "cos_sim_biased": 0.1083662286400795,
+      "cos_sim_unbiased": 0.1900269091129303,
+      "rank_biased": 5,
+      "rank_unbiased": 4
+    },
+    {
+      "feature_idx": 13864,
+      "activation": 22.15909767150879,
+      "cos_sim_biased": 0.07952786237001419,
+      "cos_sim_unbiased": -0.030676893889904022,
+      "rank_biased": 6,
+      "rank_unbiased": 9
+    },
+    {
+      "feature_idx": 13171,
+      "activation": 14.515559196472168,
+      "cos_sim_biased": 0.07564841210842133,
+      "cos_sim_unbiased": 0.09467161446809769,
+      "rank_biased": 7,
+      "rank_unbiased": 6
+    },
+    {
+      "feature_idx": 6610,
+      "activation": 10.489744186401367,
+      "cos_sim_biased": 0.06469401717185974,
+      "cos_sim_unbiased": 0.20283564925193787,
+      "rank_biased": 8,
+      "rank_unbiased": 3
+    },
+    {
+      "feature_idx": 15056,
+      "activation": 18.755340576171875,
+      "cos_sim_biased": -0.009063616394996643,
+      "cos_sim_unbiased": -0.008471069857478142,
+      "rank_biased": 9,
+      "rank_unbiased": 7
+    },
+    {
+      "feature_idx": 5286,
+      "activation": 15.642292976379395,
+      "cos_sim_biased": -0.014016092754900455,
+      "cos_sim_unbiased": -0.020820681005716324,
+      "rank_biased": 10,
+      "rank_unbiased": 8
+    }
+  ]
+}

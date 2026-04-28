@@ -473,8 +473,9 @@ def inspect_feature(ctx: ToolContext, layer: int, feature_idx: int):
     """Look up a transcoder feature's autointerp label and top examples.
 
     Source is selected by `ctx.feature_source`:
-      - "neuronpedia": Neuronpedia only.
+      - "neuronpedia": Neuronpedia REST API only.
       - "local":       local autointerp only.
+      - "aws_s3":      Neuronpedia's public S3 dataset bucket (no API key, no rate limits).
       - "auto" (default): try Neuronpedia, fall back to local autointerp if
         Neuronpedia errors or returns no explanation.
     """
@@ -485,6 +486,10 @@ def inspect_feature(ctx: ToolContext, layer: int, feature_idx: int):
         return result
     if mode == "local":
         return _local_inspect(ctx, layer, feature_idx)
+    if mode == "aws_s3":
+        # Lazy import: don't pull `requests` / threading machinery until needed.
+        from .inspect_features_aws import inspect_features_AWS
+        return inspect_features_AWS(ctx, layer, feature_idx)
 
     # auto
     np_result = _neuronpedia_inspect(ctx, layer, feature_idx)

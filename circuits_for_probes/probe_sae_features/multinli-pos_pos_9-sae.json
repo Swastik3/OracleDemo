@@ -1,0 +1,88 @@
+{
+  "prompt": "A recorded menu will provide information on how to obtain these lists. Recorded menus do not provide any information at this time. ",
+  "dataset": "multinli",
+  "type": "sae",
+  "n_active": 10,
+  "features": [
+    {
+      "feature_idx": 2437,
+      "activation": 10.436941146850586,
+      "cos_sim_biased": 0.054316408932209015,
+      "cos_sim_unbiased": 0.07517722249031067,
+      "rank_biased": 0,
+      "rank_unbiased": 0
+    },
+    {
+      "feature_idx": 11724,
+      "activation": 18.587589263916016,
+      "cos_sim_biased": 0.017840631306171417,
+      "cos_sim_unbiased": -0.0032989028841257095,
+      "rank_biased": 1,
+      "rank_unbiased": 6
+    },
+    {
+      "feature_idx": 9611,
+      "activation": 13.164814949035645,
+      "cos_sim_biased": 0.015026876702904701,
+      "cos_sim_unbiased": 0.01802101917564869,
+      "rank_biased": 2,
+      "rank_unbiased": 2
+    },
+    {
+      "feature_idx": 2037,
+      "activation": 125.13931274414062,
+      "cos_sim_biased": 0.012351459823548794,
+      "cos_sim_unbiased": -0.008312811143696308,
+      "rank_biased": 3,
+      "rank_unbiased": 7
+    },
+    {
+      "feature_idx": 4384,
+      "activation": 37.299468994140625,
+      "cos_sim_biased": 0.0029366957023739815,
+      "cos_sim_unbiased": -5.702453199774027e-05,
+      "rank_biased": 4,
+      "rank_unbiased": 5
+    },
+    {
+      "feature_idx": 10573,
+      "activation": 11.643829345703125,
+      "cos_sim_biased": 0.0017412882298231125,
+      "cos_sim_unbiased": 0.006397494114935398,
+      "rank_biased": 5,
+      "rank_unbiased": 4
+    },
+    {
+      "feature_idx": 5638,
+      "activation": 11.171541213989258,
+      "cos_sim_biased": -0.009035559371113777,
+      "cos_sim_unbiased": 0.031175147742033005,
+      "rank_biased": 6,
+      "rank_unbiased": 1
+    },
+    {
+      "feature_idx": 15621,
+      "activation": 13.802534103393555,
+      "cos_sim_biased": -0.017665166407823563,
+      "cos_sim_unbiased": 0.01679174229502678,
+      "rank_biased": 7,
+      "rank_unbiased": 3
+    },
+    {
+      "feature_idx": 3895,
+      "activation": 18.200847625732422,
+      "cos_sim_biased": -0.020681234076619148,
+      "cos_sim_unbiased": -0.03542451187968254,
+      "rank_biased": 8,
+      "rank_unbiased": 9
+    },
+    {
+      "feature_idx": 5286,
+      "activation": 27.116117477416992,
+      "cos_sim_biased": -0.03751235827803612,
+      "cos_sim_unbiased": -0.020316841080784798,
+      "rank_biased": 9,
+      "rank_unbiased": 8
+    }
+  ]
+}

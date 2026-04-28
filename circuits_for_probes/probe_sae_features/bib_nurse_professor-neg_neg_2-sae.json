@@ -1,0 +1,72 @@
+{
+  "prompt": "Daniel received his Bachelors degree in Mechanical Engineering from the University of Waterloo in 1993. He later earned his Master\u2019s degree in Mechanical Engineering from the American University of Beirut in 2002, and his Ph.D in Systems Design Engineering from the University of Waterloo in 2006. Daniel\u2019s research interests are in Robotics and Computer Vision. Specifically, he has interests in visual perception, autonomous robot navigation and mapping, environment representation and recognition, and segmentation methods in Computer Vision. He has several publications in these areas in refereed journals and conference proceedings Daniel is a senior member in IEEE and is the advisor of the ASME chapter at AUB. Daniel also has working experience in industry in mechanical and industrial design as well as in construction management.",
+  "dataset": "bib_nurse_professor",
+  "type": "sae",
+  "n_active": 8,
+  "features": [
+    {
+      "feature_idx": 12624,
+      "activation": 11.64155101776123,
+      "cos_sim_biased": 0.017114924266934395,
+      "cos_sim_unbiased": -0.01894904114305973,
+      "rank_biased": 0,
+      "rank_unbiased": 4
+    },
+    {
+      "feature_idx": 5286,
+      "activation": 16.82522964477539,
+      "cos_sim_biased": 0.01157910842448473,
+      "cos_sim_unbiased": 0.011061670258641243,
+      "rank_biased": 1,
+      "rank_unbiased": 3
+    },
+    {
+      "feature_idx": 4903,
+      "activation": 24.76260757446289,
+      "cos_sim_biased": -5.1936134696006775e-05,
+      "cos_sim_unbiased": 0.10864733159542084,
+      "rank_biased": 2,
+      "rank_unbiased": 0
+    },
+    {
+      "feature_idx": 12632,
+      "activation": 13.367929458618164,
+      "cos_sim_biased": -0.029893741011619568,
+      "cos_sim_unbiased": -0.09413962811231613,
+      "rank_biased": 3,
+      "rank_unbiased": 7
+    },
+    {
+      "feature_idx": 14500,
+      "activation": 14.102582931518555,
+      "cos_sim_biased": -0.03951907530426979,
+      "cos_sim_unbiased": 0.01642344519495964,
+      "rank_biased": 4,
+      "rank_unbiased": 2
+    },
+    {
+      "feature_idx": 1866,
+      "activation": 9.883554458618164,
+      "cos_sim_biased": -0.04938202351331711,
+      "cos_sim_unbiased": -0.025787195190787315,
+      "rank_biased": 5,
+      "rank_unbiased": 5
+    },
+    {
+      "feature_idx": 4140,
+      "activation": 38.81611633300781,
+      "cos_sim_biased": -0.076712466776371,
+      "cos_sim_unbiased": -0.09275293350219727,
+      "rank_biased": 6,
+      "rank_unbiased": 6
+    },
+    {
+      "feature_idx": 1208,
+      "activation": 21.913373947143555,
+      "cos_sim_biased": -0.3974963426589966,
+      "cos_sim_unbiased": 0.08392978459596634,
+      "rank_biased": 7,
+      "rank_unbiased": 1
+    }
+  ]
+}
