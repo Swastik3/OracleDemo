@@ -2,16 +2,15 @@
 import React, { useState, useEffect } from 'react';
 import { Send } from 'lucide-react';
 import { socketService } from '@/lib/WebSocketService';
-import PromptPicker from './PromptPicker';
-import { SeedPrompt } from '@/lib/prompts';
+import { OracleConfig, isConfigRunnable } from '@/lib/oracleConfig';
 
 interface InputFormProps {
-  onSubmit: (prompt: string, runId: string) => void;
+  config: OracleConfig;
+  onSubmit: (label: string, runId: string) => void;
   isRunActive: boolean;
 }
 
-const InputForm: React.FC<InputFormProps> = ({ onSubmit, isRunActive }) => {
-  const [selected, setSelected] = useState<SeedPrompt | null>(null);
+const InputForm: React.FC<InputFormProps> = ({ config, onSubmit, isRunActive }) => {
   const [isSocketConnected, setIsSocketConnected] = useState<boolean>(false);
 
   useEffect(() => {
@@ -28,36 +27,61 @@ const InputForm: React.FC<InputFormProps> = ({ onSubmit, isRunActive }) => {
     };
   }, []);
 
+  const runnable = isConfigRunnable(config);
+  const canSend = runnable && !isRunActive && isSocketConnected;
+
+  // Label that shows up as the user "message" in chat history.
+  const summaryLabel = (() => {
+    if (config.prompt) return config.prompt.text;
+    if (config.graphFileName) return `Uploaded graph: ${config.graphFileName}`;
+    return '';
+  })();
+
+  const placeholder = (() => {
+    if (runnable) return summaryLabel;
+    if (config.task === 'spurious-correlation') {
+      return 'Pick a SPAR prompt (and a graph) in the config panel →';
+    }
+    return 'Pick a prompt in the config panel →';
+  })();
+
   const sendMessage = () => {
-    if (!selected || isRunActive) return;
+    if (!canSend) return;
 
     const runId = `run-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-    onSubmit(selected.text, runId);
+    onSubmit(summaryLabel, runId);
 
-    if (socketService.isConnected()) {
-      socketService.send('run_oracle', { runId, prompt: selected.text });
-    } else {
-      alert('WebSocket connection lost. Please refresh the page.');
+    const payload: Record<string, unknown> = {
+      runId,
+      task: config.task,
+      prompt: config.prompt?.text ?? null,
+      promptId: config.prompt?.id ?? null,
+      graph: config.graphJson ?? null,
+      graphFileName: config.graphFileName ?? null,
+    };
+    if (config.task === 'hallucination') {
+      payload.model = config.model;
     }
-
-    setSelected(null);
+    socketService.send('run_oracle', payload);
   };
 
   return (
     <div className="sticky bottom-0 mt-auto pt-3 pb-2 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A] to-transparent">
       <div className="flex flex-col bg-[#1A1A1A] rounded-lg p-3 border border-gray-700">
-        <div className="flex items-center">
-          <PromptPicker
-            value={selected}
-            onSelect={setSelected}
-            disabled={isRunActive}
-          />
+        <div className="flex items-start gap-2">
+          <div
+            className={`flex-1 text-sm py-2 px-1 whitespace-pre-wrap break-words ${
+              runnable ? 'text-gray-200' : 'text-gray-500'
+            }`}
+          >
+            {placeholder}
+          </div>
 
           <button
             onClick={sendMessage}
-            disabled={!selected || isRunActive}
-            className={`p-2 ml-2 rounded-md transition-all ${
-              !selected || isRunActive
+            disabled={!canSend}
+            className={`p-2 rounded-md transition-all flex-shrink-0 ${
+              !canSend
                 ? 'bg-blue-500/30 text-blue-300/50 cursor-not-allowed'
                 : 'bg-blue-500 text-white hover:bg-blue-600'
             }`}
@@ -83,6 +107,9 @@ const InputForm: React.FC<InputFormProps> = ({ onSubmit, isRunActive }) => {
                 Disconnected
               </span>
             )}
+          </div>
+          <div className="capitalize">
+            {config.task.replace('-', ' ')} · {config.model}
           </div>
         </div>
       </div>
