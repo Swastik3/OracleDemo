@@ -1,5 +1,12 @@
-import React, { useState } from 'react';
-import { ExternalLink, ChevronDown, ChevronRight } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import {
+  ExternalLink,
+  ChevronDown,
+  ChevronRight,
+  Maximize2,
+  Download,
+  X,
+} from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { JudgeFeature, JudgeResult, OracleResultPayload } from '@/lib/oracleEvents';
@@ -56,32 +63,15 @@ const SpuriousFractionBar: React.FC<{ value: number | null | undefined }> = ({ v
       </div>
     );
   }
-  const pct = Math.max(0, Math.min(1, value)) * 100;
-  // Color by which side of the 0.5 threshold we're on. >0.5 = spurious-leaning.
-  const fillColor = value >= 0.5 ? 'bg-orange-500/70' : 'bg-emerald-500/70';
+  const dotColor = value >= 0.5 ? 'bg-orange-400' : 'bg-emerald-400';
   return (
-    <div className="space-y-1">
-      <div className="flex items-baseline justify-between text-xs text-gray-400">
-        <span>
-          Spurious fraction:{' '}
-          <span className="font-mono text-gray-200">{value.toFixed(2)}</span>{' '}
-          <span className="text-gray-500">({Math.round(pct)}%)</span>
-        </span>
-        <span className="text-gray-600">threshold 0.50</span>
-      </div>
-      <div className="relative h-2 rounded-full bg-[#0d0d0d] border border-gray-800 overflow-hidden">
-        <div
-          className={`absolute inset-y-0 left-0 ${fillColor} transition-all`}
-          style={{ width: `${pct}%` }}
-        />
-        {/* threshold marker at 50% */}
-        <div className="absolute inset-y-0 w-px bg-gray-500/80" style={{ left: '50%' }} />
-      </div>
-      <div className="flex justify-between text-[10px] text-gray-600 font-mono">
-        <span>0 (causal)</span>
-        <span>0.5</span>
-        <span>1 (spurious)</span>
-      </div>
+    <div className="flex items-center gap-2 text-xs text-gray-400">
+      <span className={`w-1.5 h-1.5 rounded-full ${dotColor}`} />
+      <span>
+        Spurious fraction{' '}
+        <span className="font-mono text-gray-200">{value.toFixed(2)}</span>
+        <span className="text-gray-600"> / 0.50</span>
+      </span>
     </div>
   );
 };
@@ -138,12 +128,79 @@ const isSpuriousRun = (result: OracleResultPayload): boolean =>
   (!!result.judge && result.judge.judge_skipped !== true) ||
   typeof result.spuriousFraction === 'number';
 
+const downloadSvg = (svg: string, filename: string) => {
+  const blob = new Blob([svg], { type: 'image/svg+xml' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+};
+
+const SvgModal: React.FC<{
+  svg: string;
+  filename: string;
+  onClose: () => void;
+}> = ({ svg, filename, onClose }) => {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [onClose]);
+
+  return (
+    <div
+      className="fixed inset-0 z-50 bg-black/80 flex flex-col"
+      onClick={onClose}
+    >
+      <div className="flex items-center justify-end gap-2 p-3">
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            downloadSvg(svg, filename);
+          }}
+          className="flex items-center gap-1.5 text-sm px-3 py-1.5 rounded-md bg-[#1A1A1A] border border-gray-700 text-gray-200 hover:bg-[#222]"
+        >
+          <Download size={14} />
+          Download
+        </button>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close"
+          className="p-1.5 rounded-md bg-[#1A1A1A] border border-gray-700 text-gray-200 hover:bg-[#222]"
+        >
+          <X size={16} />
+        </button>
+      </div>
+      <div
+        className="flex-1 overflow-auto bg-white m-4 rounded-md p-4 [&>svg]:max-w-full [&>svg]:h-auto"
+        onClick={(e) => e.stopPropagation()}
+        dangerouslySetInnerHTML={{ __html: svg }}
+      />
+    </div>
+  );
+};
+
 const OracleResultCard: React.FC<OracleResultCardProps> = ({ result }) => {
   const [svgOpen, setSvgOpen] = useState<boolean>(true);
+  const [svgFullscreen, setSvgFullscreen] = useState<boolean>(false);
   const confidencePct = Math.round(result.confidence * 100);
   const spurious = isSpuriousRun(result);
   const judge: JudgeResult | undefined = result.judge;
   const dominant = result.judgeDominant ?? judge?.dominant;
+  const svgFilename = `circuit-${result.runId ?? result.promptId ?? 'oracle'}.svg`;
 
   return (
     <div className="bg-[#121212] border border-gray-800 rounded-lg p-5 space-y-4">
@@ -334,22 +391,56 @@ const OracleResultCard: React.FC<OracleResultCardProps> = ({ result }) => {
 
       {result.circuitSvg && (
         <div className="border border-gray-800 rounded-md overflow-hidden">
-          <button
-            type="button"
-            onClick={() => setSvgOpen((v) => !v)}
-            className="w-full flex items-center gap-2 px-4 py-2 bg-[#181818] hover:bg-[#1e1e1e] transition-colors text-sm text-gray-300"
-          >
-            {svgOpen ? (
-              <ChevronDown size={14} className="text-gray-500" />
-            ) : (
-              <ChevronRight size={14} className="text-gray-500" />
-            )}
-            <span>Attribution circuit</span>
-          </button>
+          <div className="flex items-center bg-[#181818]">
+            <button
+              type="button"
+              onClick={() => setSvgOpen((v) => !v)}
+              className="flex-1 flex items-center gap-2 px-4 py-2 hover:bg-[#1e1e1e] transition-colors text-sm text-gray-300"
+            >
+              {svgOpen ? (
+                <ChevronDown size={14} className="text-gray-500" />
+              ) : (
+                <ChevronRight size={14} className="text-gray-500" />
+              )}
+              <span>Attribution circuit</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setSvgFullscreen(true)}
+              title="Expand"
+              aria-label="Expand circuit"
+              className="px-2 py-2 text-gray-400 hover:text-gray-200 hover:bg-[#1e1e1e] transition-colors"
+            >
+              <Maximize2 size={14} />
+            </button>
+            <button
+              type="button"
+              onClick={() => downloadSvg(result.circuitSvg!, svgFilename)}
+              title="Download SVG"
+              aria-label="Download circuit SVG"
+              className="px-3 py-2 text-gray-400 hover:text-gray-200 hover:bg-[#1e1e1e] transition-colors"
+            >
+              <Download size={14} />
+            </button>
+          </div>
           {svgOpen && (
             <div
-              className="bg-white p-4 overflow-auto max-h-[32rem] [&>svg]:max-w-full [&>svg]:h-auto"
+              role="button"
+              tabIndex={0}
+              onClick={() => setSvgFullscreen(true)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') setSvgFullscreen(true);
+              }}
+              title="Click to expand"
+              className="bg-white p-4 max-h-[32rem] overflow-auto cursor-zoom-in [&>svg]:max-w-full [&>svg]:h-auto"
               dangerouslySetInnerHTML={{ __html: result.circuitSvg }}
+            />
+          )}
+          {svgFullscreen && (
+            <SvgModal
+              svg={result.circuitSvg}
+              filename={svgFilename}
+              onClose={() => setSvgFullscreen(false)}
             />
           )}
         </div>

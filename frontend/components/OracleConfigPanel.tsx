@@ -58,13 +58,8 @@ const OracleConfigPanel: React.FC<OracleConfigPanelProps> = ({
       onChange({ ...config, prompt: p });
       return;
     }
-    // Spurious-correlation: try to auto-load the bundled graph. If the user
-    // already uploaded a graph, leave it in place — upload overrides bundled.
+    // Spurious-correlation: auto-load the bundled graph for the picked prompt.
     setGraphError(null);
-    if (graphSource === 'uploaded' && config.graphJson) {
-      onChange({ ...config, prompt: p });
-      return;
-    }
     try {
       const r = await fetch(`/spurious_examples/${p.id}.json`);
       if (!r.ok) {
@@ -100,8 +95,27 @@ const OracleConfigPanel: React.FC<OracleConfigPanelProps> = ({
     try {
       const text = await file.text();
       const parsed = JSON.parse(text);
+      // Both tasks: derive the prompt from the graph's metadata so the user
+      // can see what's being analyzed and the backend has a promptId for
+      // routing. Hallucination uses metadata.prompt as the user message;
+      // spurious's `_dataset_from_prompt_id` uses longest-prefix match on
+      // the filename-sans-.json.
+      const rawPrompt: string =
+        (parsed?.metadata?.prompt as string | undefined) ?? '';
+      if (!rawPrompt) {
+        setGraphError('Graph JSON is missing metadata.prompt.');
+        return;
+      }
+      const promptText = rawPrompt.replace(/^<bos>\s*/, '');
+      const promptId = file.name.replace(/\.json$/i, '');
+      const synthPrompt: SeedPrompt = {
+        id: promptId,
+        title: promptId,
+        text: promptText,
+      };
       onChange({
         ...config,
+        prompt: synthPrompt,
         graphFileName: file.name,
         graphJson: parsed,
       });
@@ -111,22 +125,29 @@ const OracleConfigPanel: React.FC<OracleConfigPanelProps> = ({
     }
   };
 
-  const clearGraph = () => {
-    onChange({ ...config, graphFileName: null, graphJson: null });
+  const clearAll = () => {
+    onChange({
+      ...config,
+      prompt: null,
+      graphFileName: null,
+      graphJson: null,
+    });
     setGraphError(null);
     setGraphSource(null);
     if (fileInputRef.current) fileInputRef.current.value = '';
   };
 
+  const openFilePicker = () => fileInputRef.current?.click();
+
   const isSpurious = config.task === 'spurious-correlation';
   const prompts = isSpurious ? SPURIOUS_PROMPTS : SEED_PROMPTS;
   const promptEmptyLabel = isSpurious
-    ? 'Pick a SPAR prompt…'
+    ? 'Pick a prompt…'
     : 'Pick a sample prompt…';
 
   if (collapsed) {
     return (
-      <aside className="flex-shrink-0 self-start sticky top-4 ml-6 mr-2 mt-2">
+      <aside className="flex-shrink-0 self-start sticky top-4">
         <button
           type="button"
           onClick={() => setCollapsed(false)}
@@ -141,7 +162,7 @@ const OracleConfigPanel: React.FC<OracleConfigPanelProps> = ({
   }
 
   return (
-    <aside className="w-80 flex-shrink-0 self-start sticky top-4 ml-6 mr-2 mt-2">
+    <aside className="w-80 flex-shrink-0 self-start sticky top-4">
       <div className="rounded-lg border border-gray-700 bg-[#141414] p-4">
         <button
           type="button"
@@ -205,81 +226,128 @@ const OracleConfigPanel: React.FC<OracleConfigPanelProps> = ({
           </select>
         </div>
 
-        {/* Prompt */}
-        <div className="mb-4">
+        {/* Pick a prompt OR upload a graph. Both tasks share the same UX:
+            picking a prompt runs the default flow (hallucination generates
+            the graph via Neuronpedia; spurious auto-loads its bundled probe
+            graph). Uploading a graph skips attribution and derives the
+            prompt from `metadata.prompt`. */}
+        <div className="mb-1">
           <label className="block text-xs uppercase tracking-wide text-gray-500 mb-1.5">
-            Prompt
+            Prompt &amp; graph
           </label>
-          <PromptPicker
-            value={config.prompt}
-            onSelect={handleSelectPrompt}
-            prompts={prompts}
-            disabled={disabled}
-            emptyLabel={promptEmptyLabel}
-          />
-        </div>
 
-        {/* Graph upload — only when spurious correlation */}
-        {isSpurious && (
-          <div className="mb-1">
-            <div className="flex items-center justify-between mb-1.5">
-              <label className="text-xs uppercase tracking-wide text-gray-500">
-                Graph
-              </label>
-              {config.graphFileName && (
+          {graphSource === 'uploaded' ? (
+            <>
+              <div className="flex items-center justify-between gap-2 text-xs px-3 py-2 rounded-md border border-gray-700 bg-[#151515] text-gray-300">
+                <span className="truncate">
+                  <span className="text-gray-500">Uploaded · </span>
+                  {config.graphFileName}
+                </span>
                 <button
                   type="button"
-                  onClick={clearGraph}
+                  onClick={clearAll}
                   disabled={disabled}
-                  className="text-gray-500 hover:text-red-400 disabled:opacity-50"
+                  className="text-gray-500 hover:text-red-400 disabled:opacity-50 flex-shrink-0"
                   aria-label="Remove graph"
                 >
                   <X size={14} />
                 </button>
-              )}
-            </div>
-
-            {config.graphFileName ? (
-              <div className="text-xs px-3 py-2 rounded-md border border-gray-700 bg-[#151515] text-gray-300 truncate">
-                {graphSource === 'bundled' ? 'Bundled · ' : 'Uploaded · '}
-                {config.graphFileName}
               </div>
-            ) : (
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
+              {config.prompt?.text && (
+                <p className="mt-2 text-xs text-gray-400">
+                  <span className="text-gray-500">Prompt: </span>
+                  {config.prompt.text}
+                </p>
+              )}
+            </>
+          ) : (
+            <>
+              <PromptPicker
+                value={config.prompt}
+                onSelect={handleSelectPrompt}
+                prompts={prompts}
                 disabled={disabled}
-                className={`w-full flex items-center justify-center gap-2 text-sm px-3 py-2 rounded-md border border-dashed transition-colors ${
-                  disabled
-                    ? 'border-gray-800 text-gray-600 cursor-not-allowed'
-                    : 'border-gray-700 text-gray-400 hover:border-blue-500 hover:text-blue-300'
-                }`}
-              >
-                <Upload size={14} />
-                Upload graph JSON
-              </button>
-            )}
+                emptyLabel={promptEmptyLabel}
+              />
 
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="application/json,.json"
-              className="hidden"
-              onChange={(e) => {
-                const f = e.target.files?.[0];
-                if (f) handleGraphFile(f);
-              }}
-            />
+              {isSpurious && config.prompt && config.graphJson && config.graphFileName && (
+                <div className="mt-1.5 flex items-center justify-between gap-2 text-xs px-3 py-2 rounded-md border border-gray-700 bg-[#151515] text-gray-400">
+                  <span className="truncate">
+                    Bundled · {config.graphFileName}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={clearAll}
+                    disabled={disabled}
+                    className="text-gray-500 hover:text-red-400 disabled:opacity-50 flex-shrink-0"
+                    aria-label="Clear selection"
+                  >
+                    <X size={14} />
+                  </button>
+                </div>
+              )}
 
-            {graphError && (
-              <p className="mt-1.5 text-xs text-red-400">{graphError}</p>
-            )}
-            <p className="mt-2 text-xs text-gray-500">
-              Picking a prompt loads its bundled graph. Upload a JSON to use
-              your own.
-            </p>
-          </div>
-        )}
+              {!config.prompt && (
+                <>
+                  <div className="my-2 flex items-center gap-2 text-xs text-gray-600">
+                    <div className="flex-1 h-px bg-gray-800" />
+                    <span>or</span>
+                    <div className="flex-1 h-px bg-gray-800" />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={openFilePicker}
+                    disabled={disabled}
+                    className={`w-full flex items-center justify-center gap-2 text-sm px-3 py-2 rounded-md border border-dashed transition-colors ${
+                      disabled
+                        ? 'border-gray-800 text-gray-600 cursor-not-allowed'
+                        : 'border-gray-700 text-gray-400 hover:border-blue-500 hover:text-blue-300'
+                    }`}
+                  >
+                    <Upload size={14} />
+                    Upload graph JSON
+                  </button>
+                </>
+              )}
+
+              {config.prompt && !config.graphJson && (
+                <button
+                  type="button"
+                  onClick={openFilePicker}
+                  disabled={disabled}
+                  className={`mt-1.5 w-full flex items-center justify-center gap-2 text-sm px-3 py-2 rounded-md border border-dashed transition-colors ${
+                    disabled
+                      ? 'border-gray-800 text-gray-600 cursor-not-allowed'
+                      : 'border-gray-700 text-gray-400 hover:border-blue-500 hover:text-blue-300'
+                  }`}
+                >
+                  <Upload size={14} />
+                  Upload graph JSON
+                </button>
+              )}
+            </>
+          )}
+
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="application/json,.json"
+            className="hidden"
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              if (f) handleGraphFile(f);
+            }}
+          />
+
+          {graphError && (
+            <p className="mt-1.5 text-xs text-red-400">{graphError}</p>
+          )}
+          <p className="mt-2 text-xs text-gray-500">
+            {isSpurious
+              ? <>Pick a prompt to load its bundled graph, or upload your own graph JSON (prompt is read from <code>metadata.prompt</code>).</>
+              : <>Pick a prompt to generate a graph via Neuronpedia, or upload your own graph JSON to skip attribution (prompt is read from <code>metadata.prompt</code>).</>}
+          </p>
+        </div>
       </div>
     </aside>
   );

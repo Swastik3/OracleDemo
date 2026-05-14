@@ -2,7 +2,7 @@
 'use client';
 
 import './globals.css';
-import { useState, useRef, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import ChatMessages from '@/components/ChatMessages';
 import InputForm from '@/components/InputForm';
 import OracleConfigPanel from '@/components/OracleConfigPanel';
@@ -30,16 +30,6 @@ export default function Home() {
   const [items, setItems] = useState<ChatItem[]>([]);
   const [activeRunId, setActiveRunId] = useState<string | null>(null);
   const [config, setConfig] = useState<OracleConfig>(DEFAULT_ORACLE_CONFIG);
-
-  const messagesEndRef = useRef<HTMLDivElement>(null);
-
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  useEffect(() => {
-    scrollToBottom();
-  }, [items]);
 
   const handleSubmit = useCallback((label: string, runId: string) => {
     const now = Date.now();
@@ -104,27 +94,35 @@ export default function Home() {
   const isRunActive = activeRunId !== null;
 
   return (
-    <div className="flex min-h-screen bg-[#0A0A0A] text-gray-100 justify-center">
-      <div className="flex flex-col p-4 max-w-5xl w-4/5">
-        <div className="flex justify-center items-center mb-8">
-          <h1 className="text-3xl font-bold text-center text-white">Circuit Oracle</h1>
+    <div className="bg-[#0A0A0A] text-gray-100 h-screen overflow-hidden">
+      <div className="mx-auto max-w-7xl flex gap-6 p-4 h-screen">
+        <div className="flex-1 min-w-0 flex flex-col h-full">
+          <div className="flex justify-center items-center mb-8">
+            <h1 className="text-3xl font-bold text-center text-white">Circuit Oracle</h1>
+          </div>
+          <div className="border-b border-gray-600 mb-8"></div>
+
+          {/* Internal scroll on the chat list so InputForm stays pinned at
+              the bottom of the column without relying on document scroll. */}
+          <div className="flex-1 min-h-0 overflow-y-auto -mr-2 pr-2">
+            <ChatMessages items={items} />
+          </div>
+
+          <InputForm
+            config={config}
+            onSubmit={handleSubmit}
+            isRunActive={isRunActive}
+          />
         </div>
-        <div className="border-b border-gray-600 mb-8"></div>
 
-        <ChatMessages items={items} messagesEndRef={messagesEndRef} />
-
-        <InputForm
-          config={config}
-          onSubmit={handleSubmit}
-          isRunActive={isRunActive}
-        />
+        <div className="self-start max-h-full overflow-y-auto">
+          <OracleConfigPanel
+            config={config}
+            onChange={setConfig}
+            disabled={isRunActive}
+          />
+        </div>
       </div>
-
-      <OracleConfigPanel
-        config={config}
-        onChange={setConfig}
-        disabled={isRunActive}
-      />
     </div>
   );
 }

@@ -261,26 +261,22 @@ def run_oracle_from_uploaded_graph(
     neuronpedia_api_key: str | None = None,
     progress: ProgressReporter | None = None,
     cleanup: bool = True,
+    upload_to_neuronpedia: bool = False,
 ) -> dict:
     """Run the hallucination oracle on a user-supplied attribution graph.
 
-    This is the upload-side counterpart to `run_hallucination_demo`. Instead
-    of asking Neuronpedia to compute a graph for a prompt, the caller hands
-    in an already-computed graph (e.g. produced by running circuit-tracer
-    locally on a custom prompt). We:
+    This is the upload-side counterpart to `run_hallucination_demo`. The
+    caller hands in an already-computed graph (e.g. produced by running
+    circuit-tracer locally on a custom prompt) and we skip the Neuronpedia
+    `/api/graph/generate` call entirely.
 
-      1. Validate the JSON has the metadata fields Neuronpedia requires.
-      2. Upload it via the 3-step `signed-put` -> S3 PUT -> `save-to-db`
-         dance (see graph_upload.upload_graph_json).
-      3. Adapt the JSON into a Graph-shaped object (same code path as
-         the generate flow, just skipping the network round-trip).
-      4. Build a ToolContext keyed on `metadata.scan` so `inspect_feature`
-         resolves to the same source-set the uploaded graph was traced
-         against.
-      5. Run the unchanged orchestrator.
-      6. Best-effort delete the uploaded graph (only if `cleanup=True`
-         and Neuronpedia exposes the delete endpoint, which it does as
-         `POST /api/graph/delete`).
+    By default the run is purely in-process: feature lookups go through
+    `inspect_features_AWS` against the public S3 bucket so no API key is
+    required and no graph is registered remotely. Set
+    `upload_to_neuronpedia=True` if you want a "View on Neuronpedia" viewer
+    URL on the result card; that path uploads the graph (3-step
+    `signed-put` -> S3 PUT -> `save-to-db`), runs the oracle, and best-effort
+    deletes the graph afterwards.
 
     Args:
         graph_json: parsed dict, path to a `.json` file, or a raw JSON string.
@@ -289,71 +285,95 @@ def run_oracle_from_uploaded_graph(
         cfg: orchestrator/subagent model/provider knobs. The graph_params
              on `cfg` are ignored — model+source-set come from the JSON.
         api_key: LLM provider key (OpenRouter/Anthropic). Falls back to env.
-        neuronpedia_api_key: Neuronpedia upload key. Falls back to
-                             `NEURONPEDIA_API_KEY` env var; raises if neither
-                             is set.
+        neuronpedia_api_key: only used when `upload_to_neuronpedia=True`.
+                             Falls back to the `NEURONPEDIA_API_KEY` env var.
         progress: ProgressReporter for SocketIO event forwarding.
-        cleanup: whether to delete the uploaded graph after the run.
-                 Cleanup failures are logged as warnings (best-effort).
+        cleanup: when `upload_to_neuronpedia=True`, whether to delete the
+                 uploaded graph after the run. Ignored otherwise.
+        upload_to_neuronpedia: opt-in flag for the upload-then-delete path.
+            Default is **False** — the demo runs purely in-process. Feature
+            lookups go through `inspect_features_AWS` against the public S3
+            bucket so no API key is required and no graph is registered
+            remotely.
 
     Returns:
         Same dict shape as `run_hallucination_demo`, with two extras:
-          - "uploaded_slug": slug we uploaded under (== metadata.slug).
-          - "uploaded_model_id": model_id we registered against (== metadata.scan).
+          - "uploaded_slug": slug we uploaded under (None when not uploading).
+          - "uploaded_model_id": model_id we registered against (None when not uploading).
     """
     cfg = cfg or DemoConfig()
     _load_env_file()
 
-    np_api_key = neuronpedia_api_key or os.environ.get("NEURONPEDIA_API_KEY")
-    if not np_api_key:
-        raise RuntimeError(
-            "NEURONPEDIA_API_KEY is required to upload user-supplied graphs. "
-            "Set it in the environment or pass `neuronpedia_api_key=...`."
-        )
-
     graph_dict = _coerce_graph_input(graph_json)
+    metadata = graph_dict.get("metadata", {}) or {}
+    declared_model = str(metadata.get("scan", "")).strip()
 
-    # Step 1: upload. Emits the same `graph_*` phases the generate path does
-    # so the frontend's progress UI reuses its existing bindings.
-    if progress is not None:
-        progress.emit(
-            "graph_generating",  # frontend already binds this label; reuse it.
-            mode="upload",
-            modelId=str(graph_dict.get("metadata", {}).get("scan", "")),
-            slug=str(graph_dict.get("metadata", {}).get("slug", "")),
-        )
+    # Step 1 (optional): upload to Neuronpedia. Skipped by default — feature
+    # lookups go through the public S3 bucket via inspect_features_AWS, so we
+    # don't need a registered slug. Callers who want a viewer URL can pass
+    # `upload_to_neuronpedia=True` and provide a `NEURONPEDIA_API_KEY`.
+    uploaded: UploadedGraph | None = None
+    np_api_key: str | None = None
+    if upload_to_neuronpedia:
+        np_api_key = neuronpedia_api_key or os.environ.get("NEURONPEDIA_API_KEY")
+        if not np_api_key:
+            raise RuntimeError(
+                "upload_to_neuronpedia=True requires NEURONPEDIA_API_KEY. "
+                "Set it in the environment or pass `neuronpedia_api_key=...`. "
+                "Or leave upload_to_neuronpedia=False to run purely in-process."
+            )
+        if progress is not None:
+            progress.emit(
+                "graph_generating",  # frontend already binds this label; reuse it.
+                mode="upload",
+                modelId=declared_model,
+                slug=str(metadata.get("slug", "")),
+            )
+        try:
+            uploaded = upload_graph_json(
+                graph_dict, api_key=np_api_key, base_url=NEURONPEDIA_BASE_URL,
+            )
+        except GraphUploadError as ex:
+            logger.exception("Graph upload failed at step=%s", ex.step)
+            raise
+        if progress is not None:
+            progress.emit(
+                "graph_generated",
+                slug=uploaded.slug,
+                modelId=uploaded.model_id,
+                viewerUrl=uploaded.viewer_url,
+                uploaded=True,
+            )
+    else:
+        # No upload — emit a dedicated `graph_received` phase so the user
+        # never sees "Requesting attribution graph from Neuronpedia" for a
+        # graph we already have in hand. Distinct from the upload-mode
+        # graph_generating/graph_generated pair.
+        if progress is not None:
+            progress.emit(
+                "graph_received",
+                modelId=declared_model or cfg.graph_params.model_id,
+                slug=str(metadata.get("slug", "")),
+                source="upload",
+            )
+
+    # Step 2: load tokenizer and adapt the JSON. Use the uploaded model id
+    # when we registered remotely; otherwise fall back to metadata.scan and
+    # finally to the demo's pinned default (qwen3-4b).
+    model_id = (uploaded.model_id if uploaded else declared_model) or cfg.graph_params.model_id
     try:
-        uploaded: UploadedGraph = upload_graph_json(
-            graph_dict, api_key=np_api_key, base_url=NEURONPEDIA_BASE_URL,
-        )
-    except GraphUploadError as ex:
-        logger.exception("Graph upload failed at step=%s", ex.step)
-        raise
-
-    if progress is not None:
-        progress.emit(
-            "graph_generated",
-            slug=uploaded.slug,
-            modelId=uploaded.model_id,
-            viewerUrl=uploaded.viewer_url,
-            uploaded=True,
-        )
-
-    # Step 2: load tokenizer and adapt the JSON into a Graph. This is a pure
-    # in-process transform; no second download from S3.
-    try:
-        tokenizer = load_tokenizer(_hf_repo_for(uploaded.model_id))
+        tokenizer = load_tokenizer(_hf_repo_for(model_id))
     except ValueError:
         # Unknown model id -> caller has to extend _MODEL_ID_TO_HF_REPO. Fail
         # loud rather than guessing.
-        if cleanup:
+        if uploaded is not None and cleanup and np_api_key:
             _try_delete(uploaded, np_api_key)
         raise
     if progress is not None:
-        progress.emit("tokenizer_loaded", repo=_hf_repo_for(uploaded.model_id))
+        progress.emit("tokenizer_loaded", repo=_hf_repo_for(model_id))
 
     graph = graph_from_neuronpedia_json(
-        graph_dict, tokenizer, model_id=uploaded.model_id,
+        graph_dict, tokenizer, model_id=model_id,
     )
     if progress is not None:
         progress.emit(
@@ -364,13 +384,13 @@ def run_oracle_from_uploaded_graph(
             nLayers=graph.cfg.n_layers,
         )
 
-    # Step 3: ToolContext. Pin model_id from the uploaded graph so
+    # Step 3: ToolContext. Pin model_id (uploaded or declared) so
     # inspect_feature looks up features under the right S3 prefix.
     ctx = ToolContext(
         graph=graph,
         tokenizer=tokenizer,
         feature_source="aws_s3",
-        neuronpedia_model_id=uploaded.model_id,
+        neuronpedia_model_id=model_id,
     )
 
     # Decoded top-1 logit acts as the "model response" for the oracle query.
@@ -381,7 +401,7 @@ def run_oracle_from_uploaded_graph(
     else:
         top_tok_id, top_prob, top_token = 0, 0.0, ""
 
-    user_prompt = str(graph_dict.get("metadata", {}).get("prompt", "")) or graph.input_string
+    user_prompt = str(metadata.get("prompt", "")) or graph.input_string
     oracle_query = build_oracle_query(
         user_message=user_prompt,
         full_response=top_token,
@@ -403,7 +423,7 @@ def run_oracle_from_uploaded_graph(
             progress=progress,
         )
     finally:
-        if cleanup:
+        if uploaded is not None and cleanup and np_api_key:
             _try_delete(uploaded, np_api_key)
 
     try:
@@ -414,7 +434,12 @@ def run_oracle_from_uploaded_graph(
         score = None
 
     tool_calls = result.get("tool_calls", [])
-    graph_url = build_neuronpedia_url(uploaded.viewer_url, tool_calls)
+    # Only pin the result-card's "View on Neuronpedia" URL when we actually
+    # uploaded the graph. Otherwise no slug is registered remotely, so we
+    # leave graph_url empty and the frontend will hide the link.
+    graph_url = (
+        build_neuronpedia_url(uploaded.viewer_url, tool_calls) if uploaded else ""
+    )
 
     circuit_svg = ""
     try:
@@ -429,6 +454,7 @@ def run_oracle_from_uploaded_graph(
     except Exception:
         circuit_svg = ""
 
+    local_slug = str(metadata.get("slug", "")) or ""
     return {
         "score": score,
         "response": result.get("response", ""),
@@ -436,14 +462,14 @@ def run_oracle_from_uploaded_graph(
         "usage": result.get("usage", {}),
         "turns": result.get("turns", 0),
         "elapsed_seconds": result.get("elapsed_seconds", 0.0),
-        "slug": uploaded.slug,
+        "slug": uploaded.slug if uploaded else local_slug,
         "graph_url": graph_url,
-        "s3url": uploaded.s3_url,
+        "s3url": uploaded.s3_url if uploaded else "",
         "top_logit_token": top_token,
         "top_logit_prob": top_prob,
         "circuit_svg": circuit_svg,
-        "uploaded_slug": uploaded.slug,
-        "uploaded_model_id": uploaded.model_id,
+        "uploaded_slug": uploaded.slug if uploaded else None,
+        "uploaded_model_id": uploaded.model_id if uploaded else None,
     }
 
 

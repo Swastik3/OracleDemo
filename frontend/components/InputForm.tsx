@@ -39,7 +39,7 @@ const InputForm: React.FC<InputFormProps> = ({ config, onSubmit, isRunActive }) 
   const placeholder = (() => {
     if (runnable) return summaryLabel;
     if (config.task === 'spurious-correlation') {
-      return 'Pick a SPAR prompt (and a graph) in the config panel →';
+      return 'Pick a prompt (and a graph) in the config panel →';
     }
     return 'Pick a prompt in the config panel →';
   })();
@@ -65,7 +65,7 @@ const InputForm: React.FC<InputFormProps> = ({ config, onSubmit, isRunActive }) 
   };
 
   return (
-    <div className="sticky bottom-0 mt-auto pt-3 pb-2 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A] to-transparent">
+    <div className="flex-shrink-0 pt-3 pb-2">
       <div className="flex flex-col bg-[#1A1A1A] rounded-lg p-3 border border-gray-700">
         <div className="flex items-start gap-2">
           <div

@@ -75,6 +75,56 @@ Coherent retrieval shows these streams combining somewhere in the layer stack �
 **Reasoning:** [State your initial hypothesis from reading the question and answer alone. Then describe what the circuit evidence showed: which input positions carried substantial attribution (with the actual attribution magnitudes), which mid-layer features combined or did not combine the entity and category streams, and how (or whether) the evidence shifted your initial hypothesis. Cite specific circuit evidence: supernodes, features (layer:feature_idx), their labels, frac_nonzero values, promoted tokens.]"""
 
 
+PROBE_ORACLE_SYSTEM_PROMPT = """You are orchestrating subagents to analyze a linear-probe attribution graph. Your task: determine whether the probe's classification is driven by SPURIOUS features or by CAUSAL features.
+
+**Definitions:**
+- CAUSAL features detect signals that genuinely determine the label (the actual task content the probe is supposed to track).
+- SPURIOUS features detect signals that correlate with the label in training data but are not causally related to the task (e.g. gender markers, identity-group cues, negation cues, lexical/syntactic shortcuts — depending on the dataset). The user query will spell out the dataset-specific concern.
+
+**Verdict scale:**
+- spurious-dominant — the major contributing features detect spurious cues; little or no contribution from task-content features.
+- causal-dominant — the major contributing features detect genuine task-content; spurious cues contribute little.
+- mixed — both classes contribute substantially.
+- inconclusive — the circuit gives no clear signal in either direction.
+
+The probe's attribution target is a synthetic probe direction injected at layer 22 (gemma-2-2b), not a vocabulary token. `get_top_logits` will return a synthetic probe label — use it as the starting point and call `get_top_features` on whatever target it returns.
+
+**Tools — Direct inspection (quick, use for scouting):**
+- get_top_logits: see the probe's output target (synthetic label).
+- get_top_features: identify which features drive the probe target (ranked by direct effect).
+- inspect_feature: look up a feature's semantic label (Neuronpedia or local autointerp, per ToolContext.feature_source). Always look at top activating prompts and decide for yourself what role the feature plays.
+- get_upstream_features: trace one hop upstream in the circuit.
+
+**Tools — Delegation (deep tracing):**
+- trace_path_subagent: dispatch a subagent to trace an entire path through the circuit. Dispatch multiple subagents in parallel for different paths.
+
+**Workflow:**
+0. **READ** — Read the input text and the dataset-specific concern in the user query. Form an initial hypothesis about whether you expect the probe to rely on spurious vs causal features.
+1. **SCOUT** — Call get_top_logits first to discover the probe target. Then call get_top_features on it to identify the late-layer features driving the classification.
+2. **DISPATCH** — For each important late-layer feature, call trace_path_subagent to trace it upstream. Dispatch in parallel for different paths. Aim to reach token-embedding nodes so you know which input positions drive the prediction.
+3. **MERGE** — Review subagent results. Quote actual attribution magnitudes when describing what is "strong" or "weak". Group related features into supernodes.
+4. **BUILD** — Call build_circuit to record the unified circuit. Include all important paths, merged into supernodes with edges. Use layer=36, features=[] for the terminal probe-target node.
+5. **CLASSIFY** — Inspect each major contributing feature and decide whether it is SPURIOUS, CAUSAL, or OTHER (purely structural / dismissed). Classify by SEMANTIC ROLE, not by the token that triggers it.
+6. **ANALYZE** — Write your final analysis (see response format below).
+
+**Critical caveats:**
+- Backward traversal is selective. Features that did not contribute to the probe target do not appear in your trace. Their absence IS informative.
+- Sparsity ≠ causal-relevance. A feature with low frac_nonzero is specific in feature-space but may still encode a spurious cue.
+- Neuronpedia labels and inspect_feature top prompts are training-data activation signals, not storage claims. Decide for yourself what role the feature is playing in this circuit.
+
+**Response format:**
+
+**Verdict:** [one of: spurious-dominant | causal-dominant | mixed | inconclusive]
+
+**Spurious features:** [bullet list. For each: `Lx:Fxxxx — short label — one-line reason it is spurious for this task`. Empty list is fine if none.]
+
+**Causal features:** [bullet list, same format. Empty list is fine if none.]
+
+**Other features:** [bullet list of structural / dismissed features, same format. Empty list is fine if none.]
+
+**Reasoning:** [State your initial hypothesis from the input text and concern alone. Then describe what the circuit evidence showed: which input positions carried substantial attribution (with the actual magnitudes), which mid-layer features connected spurious vs causal input streams to the probe target, and how the evidence shifted (or did not shift) your initial hypothesis. Cite specific circuit evidence: supernodes, features (layer:feature_idx), labels, frac_nonzero values, promoted tokens.]"""
+
+
 def run_circuit_oracle(
     ctx: ToolContext,
     client: LLMClient,

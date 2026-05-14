@@ -43,7 +43,7 @@ from .neuronpedia_graph import (
     graph_from_neuronpedia_json,
     load_tokenizer,
 )
-from .orchestrator import run_circuit_oracle
+from .orchestrator import PROBE_ORACLE_SYSTEM_PROMPT, run_circuit_oracle
 from .progress import ProgressReporter
 from .query import build_probe_oracle_query
 from .viz import build_attribution_data, create_circuit_svg
@@ -295,6 +295,7 @@ def run_spurious_correlation_demo(
             subagent_model=cfg.subagent_model,
             max_subagent_hops=cfg.max_subagent_hops,
             verbose=cfg.verbose,
+            system_prompt=PROBE_ORACLE_SYSTEM_PROMPT,
             excluded_tools=_DEMO_EXCLUDED_TOOLS,
             progress=progress,
         )

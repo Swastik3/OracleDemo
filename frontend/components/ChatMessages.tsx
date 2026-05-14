@@ -6,10 +6,9 @@ import OracleResultCard from './OracleResultCard';
 
 interface ChatMessagesProps {
   items: ChatItem[];
-  messagesEndRef: React.RefObject<HTMLDivElement>;
 }
 
-const ChatMessages: React.FC<ChatMessagesProps> = ({ items, messagesEndRef }) => {
+const ChatMessages: React.FC<ChatMessagesProps> = ({ items }) => {
   return (
     <div className="flex-1 mb-4 space-y-4">
       {items.map((item) => {
@@ -44,8 +43,6 @@ const ChatMessages: React.FC<ChatMessagesProps> = ({ items, messagesEndRef }) =>
           </div>
         );
       })}
-
-      <div ref={messagesEndRef}></div>
     </div>
   );
 };
